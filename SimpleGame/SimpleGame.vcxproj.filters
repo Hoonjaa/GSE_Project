@@ -391,6 +391,10 @@
     <None Include="Assets\UI\teal-brass\panel.png"><Filter>리소스 파일</Filter></None>
     <None Include="Assets\UI\teal-brass\compass.png"><Filter>리소스 파일</Filter></None>
     <None Include="Assets\UI\teal-brass\skin.json"><Filter>리소스 파일</Filter></None>
+    <None Include="Dependencies\GLFW\include\GLFW\glfw3.h" />
+    <None Include="Dependencies\GLFW\include\GLFW\glfw3native.h" />
+    <None Include="Dependencies\GLFW\LICENSE.md" />
+    <None Include="Dependencies\GLEW\LICENSE.txt" />
     <None Include="Monitor\index.html">
       <Filter>리소스 파일</Filter>
     </None>

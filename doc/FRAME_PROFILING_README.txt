@@ -31,9 +31,9 @@ Renderer::Begin에서 초기화하며 Renderer::End 이후 DrawCallCount로 전�
 새 glDrawElements/인스턴싱 등의 경로를 추가할 때에도 RenderStatistics에 해당
 래퍼를 추가하고 실제 호출마다 한 번씩 카운트해야 한다.
 FrameProfiler.h: steady_clock 기반 FPS와 프레임별 draw call 집계/출력.
-SimpleGame.cpp: RenderScene에서 렌더링 전과 glutSwapBuffers 후에 프로파일러를 호출한다.
+SimpleGame.cpp의 RenderScene은 렌더링 전과 glfwSwapBuffers 후에 프로파일러를 호출한다.
 
-FPS에는 기존 16ms 업데이트 타이머, VSync/버퍼 교환 대기, 콘솔 출력 비용이 포함된다.
+FPS에는 16ms 프레임 제한, 버퍼 교환 대기, 콘솔 출력 비용이 포함된다. GLFW의 스왑 간격은 0으로 요청한다.
 따라서 GPU 단독 처리 성능이나 무제한 렌더링 FPS를 의미하지 않는다.
 glFinish 같은 강제 GPU 동기화나 GPU 시간 쿼리는 추가하지 않았다.
 

@@ -8,30 +8,37 @@ This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY.
 */
 #include "stdafx.h"
-#include "Dependencies/glew.h"
-#include "Dependencies/freeglut.h"
 #include "Renderer.h"
+#define GLFW_INCLUDE_NONE
+#include "Dependencies/GLFW/include/GLFW/glfw3.h"
 #include "Prototype.h"
 #include "FrameProfiler.h"
 #include "Diagnostics.h"
 #include "MonitorServer.h"
 #include <chrono>
+#include <cmath>
 #include <iostream>
 #include <memory>
-#include <cstdint>
+#define WIN32_LEAN_AND_MEAN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include <mmsystem.h>
 
 namespace
 {
+    using Clock = std::chrono::steady_clock;
+    constexpr auto FrameInterval = std::chrono::milliseconds(16);
     std::unique_ptr<Renderer> renderer;
     std::unique_ptr<Prototype> game;
-    std::uint32_t previousTick = 0;
     FrameProfiler frameProfiler;
     MonitorServer monitor;
-    std::chrono::steady_clock::time_point nextMonitorSample;
+    Clock::time_point nextMonitorSample;
 
     void UpdateMonitor()
     {
-        const auto now = std::chrono::steady_clock::now();
+        const auto now = Clock::now();
         if (monitor.Running() && now >= nextMonitorSample)
         {
             monitor.Publish(game->MonitorSnapshot());
@@ -39,163 +46,265 @@ namespace
         }
     }
 
-    void RenderScene()
+    void RenderScene(GLFWwindow* window)
     {
-        if (!renderer || !game)
-        {
-            return;
-        }
         frameProfiler.BeginFrame();
         game->Render(*renderer);
         frameProfiler.RenderFinished();
-        glutSwapBuffers();
+        glfwSwapBuffers(window);
         frameProfiler.EndFrame(*renderer, game->ActorCount(), game->LoadedChunkCount(), std::cout);
     }
 
-    void Resize(int w, int h)
+    void Resize(GLFWwindow*, int width, int height)
     {
-        if (renderer)
+        if (width > 0 && height > 0 && (width != renderer->Width() || height != renderer->Height()))
         {
-            renderer->Resize(w, h);
+            renderer->Resize(width, height);
         }
     }
 
-    void Close()
+    unsigned char GameKey(int key)
     {
-        monitor.Stop();
-        // Free GPU objects while this window's OpenGL context is still current.
-        game.reset();
-        renderer.reset();
+        if (key >= GLFW_KEY_A && key <= GLFW_KEY_Z)
+        {
+            return static_cast<unsigned char>('a' + key - GLFW_KEY_A);
+        }
+        if (key >= GLFW_KEY_0 && key <= GLFW_KEY_9)
+        {
+            return static_cast<unsigned char>('0' + key - GLFW_KEY_0);
+        }
+        if (key >= GLFW_KEY_KP_0 && key <= GLFW_KEY_KP_9)
+        {
+            return static_cast<unsigned char>('0' + key - GLFW_KEY_KP_0);
+        }
+        switch (key)
+        {
+            case GLFW_KEY_SPACE:
+                return ' ';
+            case GLFW_KEY_TAB:
+                return '\t';
+            case GLFW_KEY_ENTER:
+            case GLFW_KEY_KP_ENTER:
+                return '\r';
+            case GLFW_KEY_MINUS:
+            case GLFW_KEY_KP_SUBTRACT:
+                return '-';
+            case GLFW_KEY_KP_ADD:
+                return '+';
+            case GLFW_KEY_EQUAL:
+                return '=';
+            case GLFW_KEY_LEFT_BRACKET:
+                return '[';
+            case GLFW_KEY_RIGHT_BRACKET:
+                return ']';
+            default:
+                return 0;
+        }
     }
 
-    void Tick(int)
+    void Key(GLFWwindow* window, int key, int, int action, int)
     {
-        if (!game || !renderer)
+        if (action == GLFW_REPEAT)
         {
             return;
         }
-        const auto now = static_cast<std::uint32_t>(glutGet(GLUT_ELAPSED_TIME));
-        const double dt = static_cast<double>(now - previousTick) / 1000.0;
-        previousTick = now;
-        const auto updateStart = std::chrono::steady_clock::now();
-        game->Update(dt, renderer->Width(), renderer->Height());
-        frameProfiler.RecordUpdate(
-            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - updateStart)
-                .count());
-        UpdateMonitor();
-        glutPostRedisplay();
-        glutTimerFunc(16, Tick, 0);
-    }
-
-    void KeyDown(unsigned char key, int, int)
-    {
-        if (key == 27)
+        if (const auto mapped = GameKey(key))
         {
-            if (game)
+            game->Key(mapped, action == GLFW_PRESS);
+        }
+        else if (action == GLFW_PRESS)
+        {
+            if (key == GLFW_KEY_ESCAPE)
             {
                 game->Escape();
             }
-            return;
-        }
-        if (game)
-        {
-            game->Key(key, true);
-            if (game->ExitRequested())
+            else if (key == GLFW_KEY_F10)
             {
-                glutLeaveMainLoop();
+                game->OpenTestPanel();
             }
-        }
-    }
-
-    void SpecialDown(int key, int, int)
-    {
-        if (game && key == GLUT_KEY_F10)
-        {
-            game->OpenTestPanel();
-            return;
-        }
-        if (game && key >= GLUT_KEY_F1 && key <= GLUT_KEY_F8 && game->SelectTestIsland(key - GLUT_KEY_F1))
-        {
-            return;
-        }
+            else if (key >= GLFW_KEY_F1 && key <= GLFW_KEY_F8 && game->SelectTestIsland(key - GLFW_KEY_F1))
+            {
+                return;
+            }
 #ifdef _DEBUG
-        if (game && key >= GLUT_KEY_F6 && key <= GLUT_KEY_F8)
-        {
-            game->DebugSeaThreat(key - GLUT_KEY_F6 + 1);
-        }
-#else
-        (void)key;
-#endif
-    }
-
-    void KeyUp(unsigned char key, int, int)
-    {
-        if (game)
-        {
-            game->Key(key, false);
-        }
-    }
-
-    void Wheel(int, int direction, int, int)
-    {
-        if (game)
-        {
-            game->Zoom(direction);
-        }
-    }
-
-    void Mouse(int button, int state, int x, int y)
-    {
-        if (game && renderer && button == GLUT_LEFT_BUTTON && state == GLUT_DOWN)
-        {
-            game->MouseAttack(x, y, *renderer);
-            if (game->ExitRequested())
+            else if (key >= GLFW_KEY_F6 && key <= GLFW_KEY_F8)
             {
-                glutLeaveMainLoop();
+                game->DebugSeaThreat(key - GLFW_KEY_F6 + 1);
+            }
+#endif
+        }
+        if (game->ExitRequested())
+        {
+            glfwSetWindowShouldClose(window, GLFW_TRUE);
+        }
+    }
+
+    void Scroll(GLFWwindow*, double, double vertical)
+    {
+        if (vertical != 0)
+        {
+            game->Zoom(vertical > 0 ? 1 : -1);
+        }
+    }
+
+    void Mouse(GLFWwindow* window, int button, int action, int)
+    {
+        if (button != GLFW_MOUSE_BUTTON_LEFT || action != GLFW_PRESS)
+        {
+            return;
+        }
+        int width, height;
+        glfwGetWindowSize(window, &width, &height);
+        if (width <= 0 || height <= 0)
+        {
+            return;
+        }
+        double x, y;
+        glfwGetCursorPos(window, &x, &y);
+        // GLFW reports window coordinates. The HUD and picking use framebuffer pixels.
+        game->MouseAttack(
+            static_cast<int>(x * renderer->Width() / width),
+            static_cast<int>(y * renderer->Height() / height),
+            *renderer);
+        if (game->ExitRequested())
+        {
+            glfwSetWindowShouldClose(window, GLFW_TRUE);
+        }
+    }
+
+    void ClearInputOnLeave(GLFWwindow*, int active)
+    {
+        if (!active)
+        {
+            game->ClearInput();
+        }
+    }
+
+    void Iconify(GLFWwindow*, int iconified)
+    {
+        Diagnostics::Get().Event("window_iconified=" + std::to_string(iconified) + " fps_window_reset=1");
+        frameProfiler.Reset();
+        if (iconified)
+        {
+            game->ClearInput();
+        }
+    }
+
+    void WaitForFrame(HANDLE timer, Clock::duration remaining)
+    {
+        if (timer)
+        {
+            using TimerTicks = std::chrono::duration<LONGLONG, std::ratio<1, 10000000>>;
+            LARGE_INTEGER due{};
+            due.QuadPart = -1 - std::chrono::duration_cast<TimerTicks>(remaining).count();
+            if (SetWaitableTimer(timer, &due, 0, nullptr, nullptr, FALSE))
+            {
+                const auto ready =
+                    MsgWaitForMultipleObjectsEx(1, &timer, INFINITE, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
+                if (ready == WAIT_OBJECT_0 + 1)
+                {
+                    glfwPollEvents();
+                }
+                if (ready == WAIT_OBJECT_0 || ready == WAIT_OBJECT_0 + 1)
+                {
+                    return;
+                }
             }
         }
+
+        // GLFW's Win32 wait truncates its timeout to milliseconds.
+        const double remainingMs = std::chrono::duration<double, std::milli>(remaining).count();
+        glfwWaitEventsTimeout(std::ceil(remainingMs) / 1000.0);
     }
 
-    void Entry(int state)
+    void Run(GLFWwindow* window)
     {
-        if (game && state == GLUT_LEFT)
+        // Wait for the deadline or input without depending on the system's coarse default timer.
+        HANDLE timer = CreateWaitableTimerExW(
+            nullptr,
+            nullptr,
+            CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
+            TIMER_MODIFY_STATE | SYNCHRONIZE);
+        const bool preciseFallback = !timer && timeBeginPeriod(1) == TIMERR_NOERROR;
+        Diagnostics::Get().Event(
+            timer ? "frame_wait=win32_high_resolution"
+                  : (preciseFallback ? "frame_wait=glfw_1ms" : "frame_wait=glfw_system"));
+        auto previousFrame = Clock::now();
+        auto nextFrame = previousFrame;
+        while (!glfwWindowShouldClose(window))
         {
-            game->ClearInput();
+            const auto now = Clock::now();
+            if (now < nextFrame)
+            {
+                WaitForFrame(timer, nextFrame - now);
+                continue;
+            }
+            glfwPollEvents();
+            if (glfwWindowShouldClose(window))
+            {
+                break;
+            }
+            const auto updateStart = Clock::now();
+            const double dt = std::chrono::duration<double>(updateStart - previousFrame).count();
+            previousFrame = updateStart;
+            // Include update and rendering in the frame budget. Late frames never queue catch-up work.
+            nextFrame = updateStart + FrameInterval;
+            game->Update(dt, renderer->Width(), renderer->Height());
+            const auto updateTime = Clock::now() - updateStart;
+            UpdateMonitor();
+
+            if (!glfwGetWindowAttrib(window, GLFW_ICONIFIED))
+            {
+                frameProfiler.RecordUpdate(std::chrono::duration<double, std::milli>(updateTime).count());
+                RenderScene(window);
+            }
         }
-    }
-
-    void Visibility(int state)
-    {
-        Diagnostics::Get().Event("visibility=" + std::to_string(state) + " fps_window_reset=1");
-        // Hidden-window pauses should not skew the next visible FPS sample.
-        frameProfiler.Reset();
-        if (game && state != GLUT_VISIBLE)
+        if (timer)
         {
-            game->ClearInput();
+            CloseHandle(timer);
+        }
+        if (preciseFallback)
+        {
+            timeEndPeriod(1);
         }
     }
 }
 
-int main(int argc, char** argv)
+int main()
 {
-    glutInit(&argc, argv);
-    glutInitContextVersion(3, 3);
-    glutInitContextProfile(GLUT_CORE_PROFILE);
-    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA | GLUT_DEPTH | GLUT_MULTISAMPLE);
-    glutInitWindowSize(1280, 800);
-    glutInitWindowPosition(80, 50);
-    const int window = glutCreateWindow("Uncharted - OpenGL Rendering Prototype");
-    if (window <= 0)
+    glfwSetErrorCallback(
+        [](int code, const char* description)
+        {
+            std::cerr << "GLFW error " << code << ": " << description << '\n';
+        });
+    if (!glfwInit())
     {
         return 1;
     }
-    glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    glfwWindowHint(GLFW_DOUBLEBUFFER, GLFW_TRUE);
+    glfwWindowHint(GLFW_DEPTH_BITS, 24);
+    glfwWindowHint(GLFW_SAMPLES, 4);
+    glfwWindowHint(GLFW_POSITION_X, 80);
+    glfwWindowHint(GLFW_POSITION_Y, 50);
+    GLFWwindow* window =
+        glfwCreateWindow(1280, 800, "Uncharted - OpenGL Rendering Prototype", nullptr, nullptr);
+    if (!window)
+    {
+        glfwTerminate();
+        return 1;
+    }
+    glfwMakeContextCurrent(window);
+    glfwSwapInterval(0);
     glewExperimental = GL_TRUE;
     const GLenum status = glewInit();
     if (status != GLEW_OK || !GLEW_VERSION_3_3)
     {
         std::cerr << "OpenGL 3.3 is required. GLEW: " << glewGetErrorString(status) << '\n';
-        glutDestroyWindow(window);
+        glfwDestroyWindow(window);
+        glfwTerminate();
         return 1;
     }
     // GLEW probes may leave GL_INVALID_ENUM on a core context.
@@ -217,34 +326,41 @@ int main(int argc, char** argv)
     Diagnostics::Get().Event(
         std::string("GL vendor=") + glInfo(GL_VENDOR) + " renderer=" + glInfo(GL_RENDERER) +
         " version=" + glInfo(GL_VERSION));
-    renderer.reset(new Renderer(1280, 800));
+    Diagnostics::Get().Event(
+        std::string("window_backend=GLFW version=") + glfwGetVersionString() +
+        " frame_budget_ms=" + std::to_string(FrameInterval.count()) + " swap_interval=0");
+
+    int width, height;
+    glfwGetFramebufferSize(window, &width, &height);
+    renderer = std::make_unique<Renderer>(width, height);
     if (!renderer->IsInitialized())
     {
         std::cerr << "Renderer initialization failed. Check the shader error above.\n";
         renderer.reset();
-        glutDestroyWindow(window);
+        glfwDestroyWindow(window);
+        glfwTerminate();
         return 1;
     }
-    game.reset(new Prototype());
+    game = std::make_unique<Prototype>();
     Diagnostics::Get().Event("terrain_seed=" + std::to_string(game->TerrainSeed()));
-    game->Update(0, 1280, 800);
+    game->Update(0, renderer->Width(), renderer->Height());
     monitor.Start();
     UpdateMonitor();
-    glutDisplayFunc(RenderScene);
-    glutReshapeFunc(Resize);
-    glutKeyboardFunc(KeyDown);
-    glutKeyboardUpFunc(KeyUp);
-    glutSpecialFunc(SpecialDown);
-    glutMouseWheelFunc(Wheel);
-    glutMouseFunc(Mouse);
-    glutEntryFunc(Entry);
-    glutVisibilityFunc(Visibility);
-    glutCloseFunc(Close);
-    glutIgnoreKeyRepeat(1);
-    previousTick = static_cast<std::uint32_t>(glutGet(GLUT_ELAPSED_TIME));
-    glutTimerFunc(16, Tick, 0);
-    glutMainLoop();
+
+    glfwSetFramebufferSizeCallback(window, Resize);
+    glfwSetKeyCallback(window, Key);
+    glfwSetScrollCallback(window, Scroll);
+    glfwSetMouseButtonCallback(window, Mouse);
+    glfwSetCursorEnterCallback(window, ClearInputOnLeave);
+    glfwSetWindowFocusCallback(window, ClearInputOnLeave);
+    glfwSetWindowIconifyCallback(window, Iconify);
+    Run(window);
+
     monitor.Stop();
-    // Close callback released the renderer before the window was destroyed.
+    // GPU objects must be destroyed while GLFW's OpenGL context is still current.
+    game.reset();
+    renderer.reset();
+    glfwDestroyWindow(window);
+    glfwTerminate();
     return 0;
 }

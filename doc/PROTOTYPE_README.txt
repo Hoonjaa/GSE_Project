@@ -15,7 +15,7 @@ OpenGL 렌더링 프로토타입 01
 
 포함된 구현
 -----------
-- OpenGL 3.3 Core / GLEW / FreeGLUT 기반 렌더러
+- OpenGL 3.3 Core / GLEW / GLFW 기반 렌더러
 - 고정 아이소메트릭 직교 투영, 깊이 버퍼, 면별 색상 명암
 - 모래 해안, 초록 지면, 야자수, 항구 건물, 등대, 부두
 - 입체 도형으로 구성된 캐릭터, 범선, 시각용 NPC
@@ -42,21 +42,16 @@ Windows 맑은 고딕의 한글을 GDI로 래스터화하고 OpenGL 글꼴 텍�
 
 빌드와 실행
 -----------
-빌드 및 실행 화면 확인은 사용자 담당으로 남겨 두었다.
-이번 작업에서 컴파일, 실행, 성능 측정 또는 화면 캡처는 수행하지 않았다.
-코드 연결과 프로젝트 XML에 대한 정적 확인만 수행했다.
-
 1. Visual Studio에서 SimpleGame.sln을 연다.
-2. Debug / x64 구성을 선택해 빌드한다.
+2. Visual Studio 2022의 C++ 데스크톱 개발 도구와 Windows SDK를 설치한 환경에서 Debug 또는 Release를 빌드한다.
 3. 시작 프로젝트를 SimpleGame으로 지정하고 실행한다.
 
-기존 Win32 및 Release 구성도 유지하며 모든 구성에 OpenGL 링크를 적용했다.
+Win32와 x64를 지원한다. 실행 환경에는 플랫폼에 맞는 MSVC 런타임이 필요하며 Debug 실행은 Visual Studio 개발 환경에서 확인한다.
 OpenGL 3.3 Core를 지원하는 그래픽 드라이버가 필요하다.
-현재 폴더에 포함된 freeglut.dll과 glew32.dll을 해당 플랫폼/구성의
-실행 파일 옆에서 사용할 수 있어야 한다.
-셰이더는 빌드 시 실행 파일 옆 Shaders 폴더로 복사된다.
-실행 디렉터리를 별도로 변경할 필요는 없다.
-커스텀 출력 폴더를 사용하면 해당 비트 수의 DLL도 그 폴더에 배치해야 한다.
+프로젝트 내 GLFW 3.5.1 헤더와 VS2022용 Win32/x64 DLL·가져오기 라이브러리는 SimpleGame/Dependencies/GLFW에 있다.
+GLFW의 공식 배포 페이지는 https://www.glfw.org/download.html 이다. GLEW 2.1.0 DLL과 라이선스는 SimpleGame/Dependencies/GLEW에 있다.
+빌드에서 플랫폼별 glfw3.dll과 glew32.dll, 셰이더, UI 에셋과 모니터 페이지를 실행 파일 옆에 자동으로 복사한다.
+다른 출력 경로를 지정해도 같은 복사 설정이 적용된다.
 
 예상 첫 화면
 ------------
@@ -202,7 +197,7 @@ SimpleGame/Shaders/PostProcess.vs, PostProcess.fs, Blur.fs
   전체 화면 삼각형, 필름형 톤 매핑/비넷/외곽 혼합 및 분리형 블러.
 
 SimpleGame/SimpleGame.cpp
-  창, OpenGL 초기화, 입력/종료 콜백과 타이머 기반 업데이트.
+  GLFW 창과 OpenGL 초기화, 입력 콜백, 프레임 단위 업데이트와 종료 처리.
 
 SimpleGame/Shaders/SolidRect.vs, SolidRect.fs
   투영된 정점과 정점 색상을 출력하는 OpenGL 3.3 Core 셰이더.

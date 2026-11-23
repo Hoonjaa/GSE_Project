@@ -29,10 +29,10 @@ Prototype*.cpp는 현재 3개이며 같은 Prototype 클래스다. GameUi*.cpp�
 ```mermaid
 flowchart TD
     A["main · GL 초기화"] --> B["Renderer / Prototype 생성"]
-    B --> C["GLUT 이벤트 루프"]
+    B --> C["GLFW 이벤트 루프"]
     C --> D["키 → Prototype 우선순위 → GameUi 또는 PlayerController"]
     C --> E["클릭 → GameUi 영역 소비 → PlayerController 공격"]
-    C --> F["타이머 → Prototype::Update"]
+    C --> F["프레임 시작 → Prototype::Update"]
     F --> G["World → 조작 → 전투 타이머 → 해상/낚시 → 몬스터 → NPC → Actor"]
     G --> H["그리기 요청"]
     G --> M["1초마다 상태 JSON → 로컬 HTTP → 브라우저"]
@@ -40,7 +40,7 @@ flowchart TD
     I --> J["월드 오버레이 → UI SceneGraph → 버퍼 교환/계측"]
 ```
 
-타이머는 16ms를 요청하며 고정 60 FPS를 보장하지 않는다. 몬스터·바닥 드랍 등은 System이 직접 Tick하고, 일부 효과·날씨는 SceneGraph의 Actor::Update를 사용한다. enabled=false와 visible=false의 의미는 다르다.
+GLFW 루프는 업데이트와 렌더링을 16ms 프레임 예산에 포함한다. 남는 시간에는 Windows 고해상도 타이머와 입력 메시지를 함께 기다리고, 타이머를 사용할 수 없으면 GLFW의 이벤트 대기를 사용한다. 몬스터·바닥 드랍 등은 System이 직접 Tick하고, 일부 효과·날씨는 SceneGraph의 Actor::Update를 사용한다.
 
 ## 상태 보관과 전환
 
@@ -114,7 +114,7 @@ T 전환 때 GameState와 PlayerCombat::ProgressState, PlayerControlState 및 �
 | [RendererIcon.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/RendererIcon.cpp) | CPU 단위 아이콘을 화면 위치로 변환해 기존 UI 스트림에 추가. |
 | [SceneGraph.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/SceneGraph.cpp) · [SceneGraph.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/SceneGraph.h) | Actor 수명·부모/자식·조회·지연 삭제·Update/Render/Overlay 순회. |
 | [ShipDeck.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/ShipDeck.cpp) · [ShipDeck.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/ShipDeck.h) | 내 배/해적선 갑판 모양·장애물·걷기·승선 지점·타륜과 로컬 좌표 변환/추적. |
-| [SimpleGame.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/SimpleGame.cpp) | 프로그램 시작, GLUT/OpenGL 초기화, 키·마우스·타이머·그리기 콜백과 성능 측정 연결. |
+| [SimpleGame.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/SimpleGame.cpp) | GLFW/OpenGL 초기화, 키·마우스 콜백, 프레임 루프와 성능 측정 연결. |
 | [TownServiceActor.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/TownServiceActor.cpp) · [TownServiceActor.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/TownServiceActor.h) | 상점/조선소 구역 모델과 이름표. |
 | [TradeRules.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/TradeRules.cpp) · [TradeRules.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/TradeRules.h) | 지역/호감도 가격 산식. 현재 상점과 테스트가 사용하는 단일 견적 경로. |
 | [World.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/World.cpp) · [World.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/World.h) | 청크 생성 대기열·로딩/해제, 보행·항해 충돌, 마을 시설, 지도·방문 기록 연결. |
