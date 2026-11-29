@@ -149,11 +149,13 @@ void MonsterSystem::Spawn(Group& group)
     {
         const auto id = MonsterCatalog::ForIsland(info.shape, slot);
         const auto& definition = MonsterCatalog::Get(id);
+        const auto imported = HarborAssets::Monster(id);
         group.monsters.push_back(m_scene
                                      .Create<MonsterActor>(
                                          group.root,
                                          definition,
-                                         m_meshes.Get(id),
+                                         imported ? CachedMesh{} : m_meshes.Get(id),
+                                         imported,
                                          m_meshes.warning,
                                          m_meshes.epicRing,
                                          p)

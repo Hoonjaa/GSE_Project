@@ -1,0 +1,3140 @@
+{
+  "version": 1,
+  "frameRate": 30,
+  "coordinates": {
+    "blenderUp": "+Z",
+    "blenderForward": "-Y",
+    "glbUp": "+Y",
+    "glbForward": "+Z"
+  },
+  "npc": {
+    "file": "NPC_Parts_Animated.glb",
+    "blend": "Harbor_NPC_Rig.blend",
+    "skeleton": "NPC_Common_Rig",
+    "sourceCatalog": "../MeshCatalog.json",
+    "clips": {
+      "Idle": {
+        "action": "NPC_Common__Idle",
+        "frames": [
+          1,
+          53
+        ],
+        "seconds": 1.73333,
+        "loop": true
+      },
+      "Walk": {
+        "action": "NPC_Common__Walk",
+        "frames": [
+          1,
+          35
+        ],
+        "seconds": 1.13333,
+        "loop": true,
+        "metersPerCycle": 0.38965
+      },
+      "Run": {
+        "action": "NPC_Common__Run",
+        "frames": [
+          1,
+          20
+        ],
+        "seconds": 0.63333,
+        "loop": true,
+        "metersPerCycle": 0.89621
+      },
+      "Jump": {
+        "action": "NPC_Common__Jump",
+        "frames": [
+          1,
+          30
+        ],
+        "seconds": 0.96667,
+        "loop": false
+      },
+      "TurnLeft90": {
+        "action": "NPC_Common__TurnLeft90",
+        "frames": [
+          1,
+          26
+        ],
+        "seconds": 0.83333,
+        "loop": false,
+        "headingDegrees": 90
+      },
+      "TurnRight90": {
+        "action": "NPC_Common__TurnRight90",
+        "frames": [
+          1,
+          26
+        ],
+        "seconds": 0.83333,
+        "loop": false,
+        "headingDegrees": -90
+      }
+    },
+    "gait": "biped",
+    "selection": "Enable one mesh for every slot in the NPC preset. Accessory index 0 is empty."
+  },
+  "monsters": [
+    {
+      "id": 0,
+      "form": "Boar",
+      "asset": "MON_00_Boar",
+      "label": "멧돼지",
+      "gait": "quadruped",
+      "epic": false,
+      "mesh": "MON_00_Boar",
+      "file": "Monsters/MON_00_Boar.glb",
+      "triangles": 2018,
+      "bones": 20,
+      "clips": {
+        "Idle": {
+          "action": "MON_00_Boar__Idle",
+          "frames": [
+            1,
+            54
+          ],
+          "seconds": 1.76667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_00_Boar__Walk",
+          "frames": [
+            1,
+            39
+          ],
+          "seconds": 1.26667,
+          "loop": true,
+          "metersPerCycle": 0.6113
+        },
+        "Run": {
+          "action": "MON_00_Boar__Run",
+          "frames": [
+            1,
+            21
+          ],
+          "seconds": 0.66667,
+          "loop": true,
+          "metersPerCycle": 1.5232
+        },
+        "Jump": {
+          "action": "MON_00_Boar__Jump",
+          "frames": [
+            1,
+            32
+          ],
+          "seconds": 1.03333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_00_Boar__TurnLeft90",
+          "frames": [
+            1,
+            32
+          ],
+          "seconds": 1.03333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_00_Boar__TurnRight90",
+          "frames": [
+            1,
+            32
+          ],
+          "seconds": 1.03333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Round",
+      "fastGait": "gallop",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 1,
+      "form": "Wolf",
+      "asset": "MON_01_Wolf",
+      "label": "숲 늑대",
+      "gait": "quadruped",
+      "epic": false,
+      "mesh": "MON_01_Wolf",
+      "file": "Monsters/MON_01_Wolf.glb",
+      "triangles": 1482,
+      "bones": 21,
+      "clips": {
+        "Idle": {
+          "action": "MON_01_Wolf__Idle",
+          "frames": [
+            1,
+            48
+          ],
+          "seconds": 1.56667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_01_Wolf__Walk",
+          "frames": [
+            1,
+            36
+          ],
+          "seconds": 1.16667,
+          "loop": true,
+          "metersPerCycle": 0.58401
+        },
+        "Run": {
+          "action": "MON_01_Wolf__Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true,
+          "metersPerCycle": 1.4552
+        },
+        "Jump": {
+          "action": "MON_01_Wolf__Jump",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_01_Wolf__TurnLeft90",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_01_Wolf__TurnRight90",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Round",
+      "fastGait": "gallop",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 2,
+      "form": "Tree",
+      "asset": "MON_02_Tree",
+      "label": "나무 정령",
+      "gait": "biped",
+      "epic": false,
+      "mesh": "MON_02_Tree",
+      "file": "Monsters/MON_02_Tree.glb",
+      "triangles": 1516,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_02_Tree__Idle",
+          "frames": [
+            1,
+            72
+          ],
+          "seconds": 2.36667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_02_Tree__Walk",
+          "frames": [
+            1,
+            48
+          ],
+          "seconds": 1.56667,
+          "loop": true,
+          "metersPerCycle": 0.6251
+        },
+        "Run": {
+          "action": "MON_02_Tree__Run",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": true,
+          "metersPerCycle": 1.43776
+        },
+        "Jump": {
+          "action": "MON_02_Tree__Jump",
+          "frames": [
+            1,
+            41
+          ],
+          "seconds": 1.33333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_02_Tree__TurnLeft90",
+          "frames": [
+            1,
+            35
+          ],
+          "seconds": 1.13333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_02_Tree__TurnRight90",
+          "frames": [
+            1,
+            35
+          ],
+          "seconds": 1.13333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Round",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 3,
+      "form": "Bee",
+      "asset": "MON_03_Bee",
+      "label": "거대 벌",
+      "gait": "flyer",
+      "epic": false,
+      "mesh": "MON_03_Bee",
+      "file": "Monsters/MON_03_Bee.glb",
+      "triangles": 1136,
+      "bones": 7,
+      "clips": {
+        "Idle": {
+          "action": "MON_03_Bee__Idle",
+          "frames": [
+            1,
+            35
+          ],
+          "seconds": 1.13333,
+          "loop": true
+        },
+        "Fly": {
+          "action": "MON_03_Bee__Fly",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": true
+        },
+        "FlyFast": {
+          "action": "MON_03_Bee__FlyFast",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true
+        },
+        "LiftOff": {
+          "action": "MON_03_Bee__LiftOff",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false
+        },
+        "Land": {
+          "action": "MON_03_Bee__Land",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_03_Bee__TurnLeft90",
+          "frames": [
+            1,
+            22
+          ],
+          "seconds": 0.7,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_03_Bee__TurnRight90",
+          "frames": [
+            1,
+            22
+          ],
+          "seconds": 0.7,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Round"
+    },
+    {
+      "id": 4,
+      "form": "Tree",
+      "asset": "MON_04_AncientTree",
+      "label": "고대 나무 정령",
+      "gait": "biped",
+      "epic": true,
+      "mesh": "MON_04_AncientTree",
+      "file": "Monsters/MON_04_AncientTree.glb",
+      "triangles": 1968,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_04_AncientTree__Idle",
+          "frames": [
+            1,
+            88
+          ],
+          "seconds": 2.9,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_04_AncientTree__Walk",
+          "frames": [
+            1,
+            58
+          ],
+          "seconds": 1.9,
+          "loop": true,
+          "metersPerCycle": 0.9635
+        },
+        "Run": {
+          "action": "MON_04_AncientTree__Run",
+          "frames": [
+            1,
+            33
+          ],
+          "seconds": 1.06667,
+          "loop": true,
+          "metersPerCycle": 2.2161
+        },
+        "Jump": {
+          "action": "MON_04_AncientTree__Jump",
+          "frames": [
+            1,
+            53
+          ],
+          "seconds": 1.73333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_04_AncientTree__TurnLeft90",
+          "frames": [
+            1,
+            43
+          ],
+          "seconds": 1.4,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_04_AncientTree__TurnRight90",
+          "frames": [
+            1,
+            43
+          ],
+          "seconds": 1.4,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Round",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 5,
+      "form": "Hermit",
+      "asset": "MON_05_Hermit",
+      "label": "거대 소라게",
+      "gait": "crawler",
+      "epic": false,
+      "mesh": "MON_05_Hermit",
+      "file": "Monsters/MON_05_Hermit.glb",
+      "triangles": 2270,
+      "bones": 27,
+      "clips": {
+        "Idle": {
+          "action": "MON_05_Hermit__Idle",
+          "frames": [
+            1,
+            51
+          ],
+          "seconds": 1.66667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_05_Hermit__Walk",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": true,
+          "metersPerCycle": 0.29571
+        },
+        "Run": {
+          "action": "MON_05_Hermit__Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true,
+          "metersPerCycle": 0.54134
+        },
+        "Jump": {
+          "action": "MON_05_Hermit__Jump",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_05_Hermit__TurnLeft90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_05_Hermit__TurnRight90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Crescent",
+      "movementAxisGLB": "+X"
+    },
+    {
+      "id": 6,
+      "form": "Crab",
+      "asset": "MON_06_Crab",
+      "label": "해안 게",
+      "gait": "crawler",
+      "epic": false,
+      "mesh": "MON_06_Crab",
+      "file": "Monsters/MON_06_Crab.glb",
+      "triangles": 1708,
+      "bones": 27,
+      "clips": {
+        "Idle": {
+          "action": "MON_06_Crab__Idle",
+          "frames": [
+            1,
+            51
+          ],
+          "seconds": 1.66667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_06_Crab__Walk",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": true,
+          "metersPerCycle": 0.24828
+        },
+        "Run": {
+          "action": "MON_06_Crab__Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true,
+          "metersPerCycle": 0.45452
+        },
+        "Jump": {
+          "action": "MON_06_Crab__Jump",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_06_Crab__TurnLeft90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_06_Crab__TurnRight90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Crescent",
+      "movementAxisGLB": "+X"
+    },
+    {
+      "id": 7,
+      "form": "Jellyfish",
+      "asset": "MON_07_Jellyfish",
+      "label": "해파리 정령",
+      "gait": "hover",
+      "epic": false,
+      "mesh": "MON_07_Jellyfish",
+      "file": "Monsters/MON_07_Jellyfish.glb",
+      "triangles": 1788,
+      "bones": 27,
+      "clips": {
+        "Idle": {
+          "action": "MON_07_Jellyfish__Idle",
+          "frames": [
+            1,
+            58
+          ],
+          "seconds": 1.9,
+          "loop": true
+        },
+        "Glide": {
+          "action": "MON_07_Jellyfish__Glide",
+          "frames": [
+            1,
+            45
+          ],
+          "seconds": 1.46667,
+          "loop": true
+        },
+        "GlideFast": {
+          "action": "MON_07_Jellyfish__GlideFast",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": true
+        },
+        "LiftOff": {
+          "action": "MON_07_Jellyfish__LiftOff",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false
+        },
+        "Land": {
+          "action": "MON_07_Jellyfish__Land",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_07_Jellyfish__TurnLeft90",
+          "frames": [
+            1,
+            37
+          ],
+          "seconds": 1.2,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_07_Jellyfish__TurnRight90",
+          "frames": [
+            1,
+            37
+          ],
+          "seconds": 1.2,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Crescent"
+    },
+    {
+      "id": 8,
+      "form": "Siren",
+      "asset": "MON_08_Siren",
+      "label": "세이렌",
+      "gait": "flyer",
+      "epic": false,
+      "mesh": "MON_08_Siren",
+      "file": "Monsters/MON_08_Siren.glb",
+      "triangles": 1226,
+      "bones": 17,
+      "clips": {
+        "Idle": {
+          "action": "MON_08_Siren__Idle",
+          "frames": [
+            1,
+            48
+          ],
+          "seconds": 1.56667,
+          "loop": true
+        },
+        "Fly": {
+          "action": "MON_08_Siren__Fly",
+          "frames": [
+            1,
+            37
+          ],
+          "seconds": 1.2,
+          "loop": true
+        },
+        "FlyFast": {
+          "action": "MON_08_Siren__FlyFast",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": true
+        },
+        "LiftOff": {
+          "action": "MON_08_Siren__LiftOff",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false
+        },
+        "Land": {
+          "action": "MON_08_Siren__Land",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_08_Siren__TurnLeft90",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_08_Siren__TurnRight90",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Crescent"
+    },
+    {
+      "id": 9,
+      "form": "Pearl",
+      "asset": "MON_09_Pearl",
+      "label": "진주 수호자",
+      "gait": "crawler",
+      "epic": true,
+      "mesh": "MON_09_Pearl",
+      "file": "Monsters/MON_09_Pearl.glb",
+      "triangles": 2376,
+      "bones": 28,
+      "clips": {
+        "Idle": {
+          "action": "MON_09_Pearl__Idle",
+          "frames": [
+            1,
+            72
+          ],
+          "seconds": 2.36667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_09_Pearl__Walk",
+          "frames": [
+            1,
+            48
+          ],
+          "seconds": 1.56667,
+          "loop": true,
+          "metersPerCycle": 0.44077
+        },
+        "Run": {
+          "action": "MON_09_Pearl__Run",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": true,
+          "metersPerCycle": 0.8069
+        },
+        "Jump": {
+          "action": "MON_09_Pearl__Jump",
+          "frames": [
+            1,
+            41
+          ],
+          "seconds": 1.33333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_09_Pearl__TurnLeft90",
+          "frames": [
+            1,
+            43
+          ],
+          "seconds": 1.4,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_09_Pearl__TurnRight90",
+          "frames": [
+            1,
+            43
+          ],
+          "seconds": 1.4,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Crescent",
+      "movementAxisGLB": "+X"
+    },
+    {
+      "id": 10,
+      "form": "WoodGolem",
+      "asset": "MON_10_WoodGolem",
+      "label": "나무 골렘",
+      "gait": "biped",
+      "epic": false,
+      "mesh": "MON_10_WoodGolem",
+      "file": "Monsters/MON_10_WoodGolem.glb",
+      "triangles": 2164,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_10_WoodGolem__Idle",
+          "frames": [
+            1,
+            77
+          ],
+          "seconds": 2.53333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_10_WoodGolem__Walk",
+          "frames": [
+            1,
+            51
+          ],
+          "seconds": 1.66667,
+          "loop": true,
+          "metersPerCycle": 0.7614
+        },
+        "Run": {
+          "action": "MON_10_WoodGolem__Run",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": true,
+          "metersPerCycle": 1.75126
+        },
+        "Jump": {
+          "action": "MON_10_WoodGolem__Jump",
+          "frames": [
+            1,
+            47
+          ],
+          "seconds": 1.53333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_10_WoodGolem__TurnLeft90",
+          "frames": [
+            1,
+            38
+          ],
+          "seconds": 1.23333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_10_WoodGolem__TurnRight90",
+          "frames": [
+            1,
+            38
+          ],
+          "seconds": 1.23333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "UShape",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 11,
+      "form": "Rope",
+      "asset": "MON_11_Rope",
+      "label": "밧줄 괴물",
+      "gait": "biped",
+      "epic": false,
+      "mesh": "MON_11_Rope",
+      "file": "Monsters/MON_11_Rope.glb",
+      "triangles": 2720,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_11_Rope__Idle",
+          "frames": [
+            1,
+            64
+          ],
+          "seconds": 2.1,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_11_Rope__Walk",
+          "frames": [
+            1,
+            42
+          ],
+          "seconds": 1.36667,
+          "loop": true,
+          "metersPerCycle": 0.5499
+        },
+        "Run": {
+          "action": "MON_11_Rope__Run",
+          "frames": [
+            1,
+            24
+          ],
+          "seconds": 0.76667,
+          "loop": true,
+          "metersPerCycle": 1.2648
+        },
+        "Jump": {
+          "action": "MON_11_Rope__Jump",
+          "frames": [
+            1,
+            36
+          ],
+          "seconds": 1.16667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_11_Rope__TurnLeft90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_11_Rope__TurnRight90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "UShape",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 12,
+      "form": "Goblin",
+      "asset": "MON_12_Goblin",
+      "label": "도둑 고블린",
+      "gait": "biped",
+      "epic": false,
+      "mesh": "MON_12_Goblin",
+      "file": "Monsters/MON_12_Goblin.glb",
+      "triangles": 1410,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_12_Goblin__Idle",
+          "frames": [
+            1,
+            47
+          ],
+          "seconds": 1.53333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_12_Goblin__Walk",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": true,
+          "metersPerCycle": 0.4418
+        },
+        "Run": {
+          "action": "MON_12_Goblin__Run",
+          "frames": [
+            1,
+            18
+          ],
+          "seconds": 0.56667,
+          "loop": true,
+          "metersPerCycle": 1.01616
+        },
+        "Jump": {
+          "action": "MON_12_Goblin__Jump",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_12_Goblin__TurnLeft90",
+          "frames": [
+            1,
+            23
+          ],
+          "seconds": 0.73333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_12_Goblin__TurnRight90",
+          "frames": [
+            1,
+            23
+          ],
+          "seconds": 0.73333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "UShape",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 13,
+      "form": "Rat",
+      "asset": "MON_13_Rat",
+      "label": "갑판 쥐",
+      "gait": "quadruped",
+      "epic": false,
+      "mesh": "MON_13_Rat",
+      "file": "Monsters/MON_13_Rat.glb",
+      "triangles": 1696,
+      "bones": 22,
+      "clips": {
+        "Idle": {
+          "action": "MON_13_Rat__Idle",
+          "frames": [
+            1,
+            44
+          ],
+          "seconds": 1.43333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_13_Rat__Walk",
+          "frames": [
+            1,
+            32
+          ],
+          "seconds": 1.03333,
+          "loop": true,
+          "metersPerCycle": 0.38752
+        },
+        "Run": {
+          "action": "MON_13_Rat__Run",
+          "frames": [
+            1,
+            17
+          ],
+          "seconds": 0.53333,
+          "loop": true,
+          "metersPerCycle": 0.9656
+        },
+        "Jump": {
+          "action": "MON_13_Rat__Jump",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_13_Rat__TurnLeft90",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_13_Rat__TurnRight90",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "UShape",
+      "fastGait": "gallop",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 14,
+      "form": "Ghost",
+      "asset": "MON_14_Ghost",
+      "label": "난파선의 망령",
+      "gait": "hover",
+      "epic": true,
+      "mesh": "MON_14_Ghost",
+      "file": "Monsters/MON_14_Ghost.glb",
+      "triangles": 1560,
+      "bones": 23,
+      "clips": {
+        "Idle": {
+          "action": "MON_14_Ghost__Idle",
+          "frames": [
+            1,
+            63
+          ],
+          "seconds": 2.06667,
+          "loop": true
+        },
+        "Glide": {
+          "action": "MON_14_Ghost__Glide",
+          "frames": [
+            1,
+            49
+          ],
+          "seconds": 1.6,
+          "loop": true
+        },
+        "GlideFast": {
+          "action": "MON_14_Ghost__GlideFast",
+          "frames": [
+            1,
+            33
+          ],
+          "seconds": 1.06667,
+          "loop": true
+        },
+        "LiftOff": {
+          "action": "MON_14_Ghost__LiftOff",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false
+        },
+        "Land": {
+          "action": "MON_14_Ghost__Land",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_14_Ghost__TurnLeft90",
+          "frames": [
+            1,
+            39
+          ],
+          "seconds": 1.26667,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_14_Ghost__TurnRight90",
+          "frames": [
+            1,
+            39
+          ],
+          "seconds": 1.26667,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "UShape"
+    },
+    {
+      "id": 15,
+      "form": "Chameleon",
+      "asset": "MON_15_Chameleon",
+      "label": "거대 카멜레온",
+      "gait": "quadruped",
+      "epic": false,
+      "mesh": "MON_15_Chameleon",
+      "file": "Monsters/MON_15_Chameleon.glb",
+      "triangles": 2130,
+      "bones": 23,
+      "clips": {
+        "Idle": {
+          "action": "MON_15_Chameleon__Idle",
+          "frames": [
+            1,
+            56
+          ],
+          "seconds": 1.83333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_15_Chameleon__Walk",
+          "frames": [
+            1,
+            41
+          ],
+          "seconds": 1.33333,
+          "loop": true,
+          "metersPerCycle": 0.5731
+        },
+        "Run": {
+          "action": "MON_15_Chameleon__Run",
+          "frames": [
+            1,
+            22
+          ],
+          "seconds": 0.7,
+          "loop": true,
+          "metersPerCycle": 1.428
+        },
+        "Jump": {
+          "action": "MON_15_Chameleon__Jump",
+          "frames": [
+            1,
+            32
+          ],
+          "seconds": 1.03333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_15_Chameleon__TurnLeft90",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_15_Chameleon__TurnRight90",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Dumbbell",
+      "fastGait": "trot",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 16,
+      "form": "Spider",
+      "asset": "MON_16_Spider",
+      "label": "독거미",
+      "gait": "crawler",
+      "epic": false,
+      "mesh": "MON_16_Spider",
+      "file": "Monsters/MON_16_Spider.glb",
+      "triangles": 2404,
+      "bones": 27,
+      "clips": {
+        "Idle": {
+          "action": "MON_16_Spider__Idle",
+          "frames": [
+            1,
+            51
+          ],
+          "seconds": 1.66667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_16_Spider__Walk",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": true,
+          "metersPerCycle": 0.27618
+        },
+        "Run": {
+          "action": "MON_16_Spider__Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true,
+          "metersPerCycle": 0.50559
+        },
+        "Jump": {
+          "action": "MON_16_Spider__Jump",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_16_Spider__TurnLeft90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_16_Spider__TurnRight90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Dumbbell",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 17,
+      "form": "Vine",
+      "asset": "MON_17_Vine",
+      "label": "덩굴 괴물",
+      "gait": "biped",
+      "epic": false,
+      "mesh": "MON_17_Vine",
+      "file": "Monsters/MON_17_Vine.glb",
+      "triangles": 1356,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_17_Vine__Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "seconds": 2.0,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_17_Vine__Walk",
+          "frames": [
+            1,
+            41
+          ],
+          "seconds": 1.33333,
+          "loop": true,
+          "metersPerCycle": 0.5969
+        },
+        "Run": {
+          "action": "MON_17_Vine__Run",
+          "frames": [
+            1,
+            23
+          ],
+          "seconds": 0.73333,
+          "loop": true,
+          "metersPerCycle": 1.3729
+        },
+        "Jump": {
+          "action": "MON_17_Vine__Jump",
+          "frames": [
+            1,
+            35
+          ],
+          "seconds": 1.13333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_17_Vine__TurnLeft90",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_17_Vine__TurnRight90",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Dumbbell",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 18,
+      "form": "Monkey",
+      "asset": "MON_18_Monkey",
+      "label": "야생 원숭이",
+      "gait": "quadruped",
+      "epic": false,
+      "mesh": "MON_18_Monkey",
+      "file": "Monsters/MON_18_Monkey.glb",
+      "triangles": 1796,
+      "bones": 23,
+      "clips": {
+        "Idle": {
+          "action": "MON_18_Monkey__Idle",
+          "frames": [
+            1,
+            50
+          ],
+          "seconds": 1.63333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_18_Monkey__Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "seconds": 1.2,
+          "loop": true,
+          "metersPerCycle": 0.55672
+        },
+        "Run": {
+          "action": "MON_18_Monkey__Run",
+          "frames": [
+            1,
+            20
+          ],
+          "seconds": 0.63333,
+          "loop": true,
+          "metersPerCycle": 1.3872
+        },
+        "Jump": {
+          "action": "MON_18_Monkey__Jump",
+          "frames": [
+            1,
+            28
+          ],
+          "seconds": 0.9,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_18_Monkey__TurnLeft90",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_18_Monkey__TurnRight90",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Dumbbell",
+      "fastGait": "gallop",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 19,
+      "form": "Chameleon",
+      "asset": "MON_19_PhantomChameleon",
+      "label": "환영의 카멜레온",
+      "gait": "quadruped",
+      "epic": true,
+      "mesh": "MON_19_PhantomChameleon",
+      "file": "Monsters/MON_19_PhantomChameleon.glb",
+      "triangles": 2130,
+      "bones": 23,
+      "clips": {
+        "Idle": {
+          "action": "MON_19_PhantomChameleon__Idle",
+          "frames": [
+            1,
+            63
+          ],
+          "seconds": 2.06667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_19_PhantomChameleon__Walk",
+          "frames": [
+            1,
+            46
+          ],
+          "seconds": 1.5,
+          "loop": true,
+          "metersPerCycle": 0.90604
+        },
+        "Run": {
+          "action": "MON_19_PhantomChameleon__Run",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": true,
+          "metersPerCycle": 2.2576
+        },
+        "Jump": {
+          "action": "MON_19_PhantomChameleon__Jump",
+          "frames": [
+            1,
+            36
+          ],
+          "seconds": 1.16667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_19_PhantomChameleon__TurnLeft90",
+          "frames": [
+            1,
+            38
+          ],
+          "seconds": 1.23333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_19_PhantomChameleon__TurnRight90",
+          "frames": [
+            1,
+            38
+          ],
+          "seconds": 1.23333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Dumbbell",
+      "fastGait": "trot",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 20,
+      "form": "StoneGolem",
+      "asset": "MON_20_StoneGolem",
+      "label": "돌 골렘",
+      "gait": "biped",
+      "epic": false,
+      "mesh": "MON_20_StoneGolem",
+      "file": "Monsters/MON_20_StoneGolem.glb",
+      "triangles": 2068,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_20_StoneGolem__Idle",
+          "frames": [
+            1,
+            84
+          ],
+          "seconds": 2.76667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_20_StoneGolem__Walk",
+          "frames": [
+            1,
+            55
+          ],
+          "seconds": 1.8,
+          "loop": true,
+          "metersPerCycle": 0.752
+        },
+        "Run": {
+          "action": "MON_20_StoneGolem__Run",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": true,
+          "metersPerCycle": 1.72964
+        },
+        "Jump": {
+          "action": "MON_20_StoneGolem__Jump",
+          "frames": [
+            1,
+            50
+          ],
+          "seconds": 1.63333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_20_StoneGolem__TurnLeft90",
+          "frames": [
+            1,
+            41
+          ],
+          "seconds": 1.33333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_20_StoneGolem__TurnRight90",
+          "frames": [
+            1,
+            41
+          ],
+          "seconds": 1.33333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Irregular",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 21,
+      "form": "Bat",
+      "asset": "MON_21_Bat",
+      "label": "수정 박쥐",
+      "gait": "flyer",
+      "epic": false,
+      "mesh": "MON_21_Bat",
+      "file": "Monsters/MON_21_Bat.glb",
+      "triangles": 824,
+      "bones": 7,
+      "clips": {
+        "Idle": {
+          "action": "MON_21_Bat__Idle",
+          "frames": [
+            1,
+            37
+          ],
+          "seconds": 1.2,
+          "loop": true
+        },
+        "Fly": {
+          "action": "MON_21_Bat__Fly",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": true
+        },
+        "FlyFast": {
+          "action": "MON_21_Bat__FlyFast",
+          "frames": [
+            1,
+            20
+          ],
+          "seconds": 0.63333,
+          "loop": true
+        },
+        "LiftOff": {
+          "action": "MON_21_Bat__LiftOff",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false
+        },
+        "Land": {
+          "action": "MON_21_Bat__Land",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_21_Bat__TurnLeft90",
+          "frames": [
+            1,
+            23
+          ],
+          "seconds": 0.73333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_21_Bat__TurnRight90",
+          "frames": [
+            1,
+            23
+          ],
+          "seconds": 0.73333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Irregular"
+    },
+    {
+      "id": 22,
+      "form": "Worm",
+      "asset": "MON_22_Worm",
+      "label": "광석 벌레",
+      "gait": "serpent",
+      "epic": false,
+      "mesh": "MON_22_Worm",
+      "file": "Monsters/MON_22_Worm.glb",
+      "triangles": 1110,
+      "bones": 11,
+      "clips": {
+        "Idle": {
+          "action": "MON_22_Worm__Idle",
+          "frames": [
+            1,
+            51
+          ],
+          "seconds": 1.66667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_22_Worm__Walk",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": true
+        },
+        "Run": {
+          "action": "MON_22_Worm__Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true
+        },
+        "Jump": {
+          "action": "MON_22_Worm__Jump",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_22_Worm__TurnLeft90",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_22_Worm__TurnRight90",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Irregular",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 23,
+      "form": "Troll",
+      "asset": "MON_23_Troll",
+      "label": "동굴 트롤",
+      "gait": "biped",
+      "epic": false,
+      "mesh": "MON_23_Troll",
+      "file": "Monsters/MON_23_Troll.glb",
+      "triangles": 1548,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_23_Troll__Idle",
+          "frames": [
+            1,
+            75
+          ],
+          "seconds": 2.46667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_23_Troll__Walk",
+          "frames": [
+            1,
+            50
+          ],
+          "seconds": 1.63333,
+          "loop": true,
+          "metersPerCycle": 0.7802
+        },
+        "Run": {
+          "action": "MON_23_Troll__Run",
+          "frames": [
+            1,
+            28
+          ],
+          "seconds": 0.9,
+          "loop": true,
+          "metersPerCycle": 1.7945
+        },
+        "Jump": {
+          "action": "MON_23_Troll__Jump",
+          "frames": [
+            1,
+            45
+          ],
+          "seconds": 1.46667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_23_Troll__TurnLeft90",
+          "frames": [
+            1,
+            37
+          ],
+          "seconds": 1.2,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_23_Troll__TurnRight90",
+          "frames": [
+            1,
+            37
+          ],
+          "seconds": 1.2,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Irregular",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 24,
+      "form": "Crystal",
+      "asset": "MON_24_Crystal",
+      "label": "수정 골렘",
+      "gait": "biped",
+      "epic": true,
+      "mesh": "MON_24_Crystal",
+      "file": "Monsters/MON_24_Crystal.glb",
+      "triangles": 2032,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_24_Crystal__Idle",
+          "frames": [
+            1,
+            80
+          ],
+          "seconds": 2.63333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_24_Crystal__Walk",
+          "frames": [
+            1,
+            53
+          ],
+          "seconds": 1.73333,
+          "loop": true,
+          "metersPerCycle": 0.9306
+        },
+        "Run": {
+          "action": "MON_24_Crystal__Run",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": true,
+          "metersPerCycle": 2.14043
+        },
+        "Jump": {
+          "action": "MON_24_Crystal__Jump",
+          "frames": [
+            1,
+            48
+          ],
+          "seconds": 1.56667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_24_Crystal__TurnLeft90",
+          "frames": [
+            1,
+            39
+          ],
+          "seconds": 1.26667,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_24_Crystal__TurnRight90",
+          "frames": [
+            1,
+            39
+          ],
+          "seconds": 1.26667,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Irregular",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 25,
+      "form": "Mandrake",
+      "asset": "MON_25_Mandrake",
+      "label": "맨드레이크",
+      "gait": "biped",
+      "epic": false,
+      "mesh": "MON_25_Mandrake",
+      "file": "Monsters/MON_25_Mandrake.glb",
+      "triangles": 1540,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_25_Mandrake__Idle",
+          "frames": [
+            1,
+            51
+          ],
+          "seconds": 1.66667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_25_Mandrake__Walk",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": true,
+          "metersPerCycle": 0.3807
+        },
+        "Run": {
+          "action": "MON_25_Mandrake__Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true,
+          "metersPerCycle": 0.87563
+        },
+        "Jump": {
+          "action": "MON_25_Mandrake__Jump",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_25_Mandrake__TurnLeft90",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_25_Mandrake__TurnRight90",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Teardrop",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 26,
+      "form": "Flower",
+      "asset": "MON_26_Flower",
+      "label": "꽃 정령",
+      "gait": "biped",
+      "epic": false,
+      "mesh": "MON_26_Flower",
+      "file": "Monsters/MON_26_Flower.glb",
+      "triangles": 2090,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_26_Flower__Idle",
+          "frames": [
+            1,
+            50
+          ],
+          "seconds": 1.63333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_26_Flower__Walk",
+          "frames": [
+            1,
+            33
+          ],
+          "seconds": 1.06667,
+          "loop": true,
+          "metersPerCycle": 0.4559
+        },
+        "Run": {
+          "action": "MON_26_Flower__Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true,
+          "metersPerCycle": 1.04859
+        },
+        "Jump": {
+          "action": "MON_26_Flower__Jump",
+          "frames": [
+            1,
+            28
+          ],
+          "seconds": 0.9,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_26_Flower__TurnLeft90",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_26_Flower__TurnRight90",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Teardrop",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 27,
+      "form": "Butterfly",
+      "asset": "MON_27_Butterfly",
+      "label": "거대 나비",
+      "gait": "flyer",
+      "epic": false,
+      "mesh": "MON_27_Butterfly",
+      "file": "Monsters/MON_27_Butterfly.glb",
+      "triangles": 1234,
+      "bones": 7,
+      "clips": {
+        "Idle": {
+          "action": "MON_27_Butterfly__Idle",
+          "frames": [
+            1,
+            48
+          ],
+          "seconds": 1.56667,
+          "loop": true
+        },
+        "Fly": {
+          "action": "MON_27_Butterfly__Fly",
+          "frames": [
+            1,
+            37
+          ],
+          "seconds": 1.2,
+          "loop": true
+        },
+        "FlyFast": {
+          "action": "MON_27_Butterfly__FlyFast",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": true
+        },
+        "LiftOff": {
+          "action": "MON_27_Butterfly__LiftOff",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false
+        },
+        "Land": {
+          "action": "MON_27_Butterfly__Land",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_27_Butterfly__TurnLeft90",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_27_Butterfly__TurnRight90",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Teardrop"
+    },
+    {
+      "id": 28,
+      "form": "Mushroom",
+      "asset": "MON_28_Mushroom",
+      "label": "독버섯 괴물",
+      "gait": "biped",
+      "epic": false,
+      "mesh": "MON_28_Mushroom",
+      "file": "Monsters/MON_28_Mushroom.glb",
+      "triangles": 1576,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_28_Mushroom__Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "seconds": 2.0,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_28_Mushroom__Walk",
+          "frames": [
+            1,
+            40
+          ],
+          "seconds": 1.3,
+          "loop": true,
+          "metersPerCycle": 0.46718
+        },
+        "Run": {
+          "action": "MON_28_Mushroom__Run",
+          "frames": [
+            1,
+            23
+          ],
+          "seconds": 0.73333,
+          "loop": true,
+          "metersPerCycle": 1.07454
+        },
+        "Jump": {
+          "action": "MON_28_Mushroom__Jump",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_28_Mushroom__TurnLeft90",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_28_Mushroom__TurnRight90",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Teardrop",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 29,
+      "form": "Flower",
+      "asset": "MON_29_GuardianFlower",
+      "label": "꽃의 수호 정령",
+      "gait": "biped",
+      "epic": true,
+      "mesh": "MON_29_GuardianFlower",
+      "file": "Monsters/MON_29_GuardianFlower.glb",
+      "triangles": 2252,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_29_GuardianFlower__Idle",
+          "frames": [
+            1,
+            67
+          ],
+          "seconds": 2.2,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_29_GuardianFlower__Walk",
+          "frames": [
+            1,
+            44
+          ],
+          "seconds": 1.43333,
+          "loop": true,
+          "metersPerCycle": 0.7426
+        },
+        "Run": {
+          "action": "MON_29_GuardianFlower__Run",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": true,
+          "metersPerCycle": 1.70802
+        },
+        "Jump": {
+          "action": "MON_29_GuardianFlower__Jump",
+          "frames": [
+            1,
+            38
+          ],
+          "seconds": 1.23333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_29_GuardianFlower__TurnLeft90",
+          "frames": [
+            1,
+            33
+          ],
+          "seconds": 1.06667,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_29_GuardianFlower__TurnRight90",
+          "frames": [
+            1,
+            33
+          ],
+          "seconds": 1.06667,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Teardrop",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 30,
+      "form": "Lizard",
+      "asset": "MON_30_Lizard",
+      "label": "늪 도마뱀",
+      "gait": "quadruped",
+      "epic": false,
+      "mesh": "MON_30_Lizard",
+      "file": "Monsters/MON_30_Lizard.glb",
+      "triangles": 2276,
+      "bones": 22,
+      "clips": {
+        "Idle": {
+          "action": "MON_30_Lizard__Idle",
+          "frames": [
+            1,
+            47
+          ],
+          "seconds": 1.53333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_30_Lizard__Walk",
+          "frames": [
+            1,
+            35
+          ],
+          "seconds": 1.13333,
+          "loop": true,
+          "metersPerCycle": 0.61676
+        },
+        "Run": {
+          "action": "MON_30_Lizard__Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true,
+          "metersPerCycle": 1.5368
+        },
+        "Jump": {
+          "action": "MON_30_Lizard__Jump",
+          "frames": [
+            1,
+            27
+          ],
+          "seconds": 0.86667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_30_Lizard__TurnLeft90",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_30_Lizard__TurnRight90",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Split",
+      "fastGait": "trot",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 31,
+      "form": "Slime",
+      "asset": "MON_31_Slime",
+      "label": "물 슬라임",
+      "gait": "slime",
+      "epic": false,
+      "mesh": "MON_31_Slime",
+      "file": "Monsters/MON_31_Slime.glb",
+      "triangles": 848,
+      "bones": 3,
+      "clips": {
+        "Idle": {
+          "action": "MON_31_Slime__Idle",
+          "frames": [
+            1,
+            52
+          ],
+          "seconds": 1.7,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_31_Slime__Walk",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": true
+        },
+        "Run": {
+          "action": "MON_31_Slime__Run",
+          "frames": [
+            1,
+            20
+          ],
+          "seconds": 0.63333,
+          "loop": true
+        },
+        "Jump": {
+          "action": "MON_31_Slime__Jump",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_31_Slime__TurnLeft90",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_31_Slime__TurnRight90",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Split",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 32,
+      "form": "Frog",
+      "asset": "MON_32_Frog",
+      "label": "거대 개구리",
+      "gait": "hopper4",
+      "epic": false,
+      "mesh": "MON_32_Frog",
+      "file": "Monsters/MON_32_Frog.glb",
+      "triangles": 1804,
+      "bones": 17,
+      "clips": {
+        "Idle": {
+          "action": "MON_32_Frog__Idle",
+          "frames": [
+            1,
+            53
+          ],
+          "seconds": 1.73333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_32_Frog__Walk",
+          "frames": [
+            1,
+            35
+          ],
+          "seconds": 1.13333,
+          "loop": true
+        },
+        "Run": {
+          "action": "MON_32_Frog__Run",
+          "frames": [
+            1,
+            23
+          ],
+          "seconds": 0.73333,
+          "loop": true
+        },
+        "Jump": {
+          "action": "MON_32_Frog__Jump",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_32_Frog__TurnLeft90",
+          "frames": [
+            1,
+            32
+          ],
+          "seconds": 1.03333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_32_Frog__TurnRight90",
+          "frames": [
+            1,
+            32
+          ],
+          "seconds": 1.03333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Split",
+      "fastGait": "gallop",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 33,
+      "form": "Seaweed",
+      "asset": "MON_33_Seaweed",
+      "label": "수초 괴물",
+      "gait": "biped",
+      "epic": false,
+      "mesh": "MON_33_Seaweed",
+      "file": "Monsters/MON_33_Seaweed.glb",
+      "triangles": 1260,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_33_Seaweed__Idle",
+          "frames": [
+            1,
+            58
+          ],
+          "seconds": 1.9,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_33_Seaweed__Walk",
+          "frames": [
+            1,
+            38
+          ],
+          "seconds": 1.23333,
+          "loop": true,
+          "metersPerCycle": 0.6016
+        },
+        "Run": {
+          "action": "MON_33_Seaweed__Run",
+          "frames": [
+            1,
+            22
+          ],
+          "seconds": 0.7,
+          "loop": true,
+          "metersPerCycle": 1.38371
+        },
+        "Jump": {
+          "action": "MON_33_Seaweed__Jump",
+          "frames": [
+            1,
+            33
+          ],
+          "seconds": 1.06667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_33_Seaweed__TurnLeft90",
+          "frames": [
+            1,
+            28
+          ],
+          "seconds": 0.9,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_33_Seaweed__TurnRight90",
+          "frames": [
+            1,
+            28
+          ],
+          "seconds": 0.9,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Split",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 34,
+      "form": "WaterGuardian",
+      "asset": "MON_34_WaterGuardian",
+      "label": "심연의 수로 수호자",
+      "gait": "biped",
+      "epic": true,
+      "mesh": "MON_34_WaterGuardian",
+      "file": "Monsters/MON_34_WaterGuardian.glb",
+      "triangles": 1724,
+      "bones": 15,
+      "clips": {
+        "Idle": {
+          "action": "MON_34_WaterGuardian__Idle",
+          "frames": [
+            1,
+            74
+          ],
+          "seconds": 2.43333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_34_WaterGuardian__Walk",
+          "frames": [
+            1,
+            49
+          ],
+          "seconds": 1.6,
+          "loop": true,
+          "metersPerCycle": 0.9165
+        },
+        "Run": {
+          "action": "MON_34_WaterGuardian__Run",
+          "frames": [
+            1,
+            28
+          ],
+          "seconds": 0.9,
+          "loop": true,
+          "metersPerCycle": 2.108
+        },
+        "Jump": {
+          "action": "MON_34_WaterGuardian__Jump",
+          "frames": [
+            1,
+            45
+          ],
+          "seconds": 1.46667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_34_WaterGuardian__TurnLeft90",
+          "frames": [
+            1,
+            36
+          ],
+          "seconds": 1.16667,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_34_WaterGuardian__TurnRight90",
+          "frames": [
+            1,
+            36
+          ],
+          "seconds": 1.16667,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Split",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 35,
+      "form": "Urchin",
+      "asset": "MON_35_Urchin",
+      "label": "가시 성게 괴물",
+      "gait": "crawler",
+      "epic": false,
+      "mesh": "MON_35_Urchin",
+      "file": "Monsters/MON_35_Urchin.glb",
+      "triangles": 2240,
+      "bones": 27,
+      "clips": {
+        "Idle": {
+          "action": "MON_35_Urchin__Idle",
+          "frames": [
+            1,
+            51
+          ],
+          "seconds": 1.66667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_35_Urchin__Walk",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": true,
+          "metersPerCycle": 0.2427
+        },
+        "Run": {
+          "action": "MON_35_Urchin__Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true,
+          "metersPerCycle": 0.4443
+        },
+        "Jump": {
+          "action": "MON_35_Urchin__Jump",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_35_Urchin__TurnLeft90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_35_Urchin__TurnRight90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Reef",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 36,
+      "form": "ReefCrab",
+      "asset": "MON_36_ReefCrab",
+      "label": "암초 게",
+      "gait": "crawler",
+      "epic": false,
+      "mesh": "MON_36_ReefCrab",
+      "file": "Monsters/MON_36_ReefCrab.glb",
+      "triangles": 1996,
+      "bones": 27,
+      "clips": {
+        "Idle": {
+          "action": "MON_36_ReefCrab__Idle",
+          "frames": [
+            1,
+            51
+          ],
+          "seconds": 1.66667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_36_ReefCrab__Walk",
+          "frames": [
+            1,
+            34
+          ],
+          "seconds": 1.1,
+          "loop": true,
+          "metersPerCycle": 0.3236
+        },
+        "Run": {
+          "action": "MON_36_ReefCrab__Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true,
+          "metersPerCycle": 0.5924
+        },
+        "Jump": {
+          "action": "MON_36_ReefCrab__Jump",
+          "frames": [
+            1,
+            29
+          ],
+          "seconds": 0.93333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_36_ReefCrab__TurnLeft90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_36_ReefCrab__TurnRight90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Reef",
+      "movementAxisGLB": "+X"
+    },
+    {
+      "id": 37,
+      "form": "Snake",
+      "asset": "MON_37_Snake",
+      "label": "바다뱀",
+      "gait": "serpent",
+      "epic": false,
+      "mesh": "MON_37_Snake",
+      "file": "Monsters/MON_37_Snake.glb",
+      "triangles": 1050,
+      "bones": 11,
+      "clips": {
+        "Idle": {
+          "action": "MON_37_Snake__Idle",
+          "frames": [
+            1,
+            56
+          ],
+          "seconds": 1.83333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_37_Snake__Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "seconds": 1.2,
+          "loop": true
+        },
+        "Run": {
+          "action": "MON_37_Snake__Run",
+          "frames": [
+            1,
+            21
+          ],
+          "seconds": 0.66667,
+          "loop": true
+        },
+        "Jump": {
+          "action": "MON_37_Snake__Jump",
+          "frames": [
+            1,
+            32
+          ],
+          "seconds": 1.03333,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_37_Snake__TurnLeft90",
+          "frames": [
+            1,
+            28
+          ],
+          "seconds": 0.9,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_37_Snake__TurnRight90",
+          "frames": [
+            1,
+            28
+          ],
+          "seconds": 0.9,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Reef",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 38,
+      "form": "Harpy",
+      "asset": "MON_38_Harpy",
+      "label": "해안 하피",
+      "gait": "biped_winged",
+      "epic": false,
+      "mesh": "MON_38_Harpy",
+      "file": "Monsters/MON_38_Harpy.glb",
+      "triangles": 1504,
+      "bones": 19,
+      "clips": {
+        "Idle": {
+          "action": "MON_38_Harpy__Idle",
+          "frames": [
+            1,
+            50
+          ],
+          "seconds": 1.63333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_38_Harpy__Walk",
+          "frames": [
+            1,
+            33
+          ],
+          "seconds": 1.06667,
+          "loop": true,
+          "metersPerCycle": 0.50041
+        },
+        "Run": {
+          "action": "MON_38_Harpy__Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true,
+          "metersPerCycle": 1.15097
+        },
+        "Jump": {
+          "action": "MON_38_Harpy__Jump",
+          "frames": [
+            1,
+            28
+          ],
+          "seconds": 0.9,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_38_Harpy__TurnLeft90",
+          "frames": [
+            1,
+            24
+          ],
+          "seconds": 0.76667,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_38_Harpy__TurnRight90",
+          "frames": [
+            1,
+            24
+          ],
+          "seconds": 0.76667,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Reef",
+      "movementAxisGLB": "+Z"
+    },
+    {
+      "id": 39,
+      "form": "Predator",
+      "asset": "MON_39_Predator",
+      "label": "암초의 포식자",
+      "gait": "quadruped",
+      "epic": true,
+      "mesh": "MON_39_Predator",
+      "file": "Monsters/MON_39_Predator.glb",
+      "triangles": 1798,
+      "bones": 22,
+      "clips": {
+        "Idle": {
+          "action": "MON_39_Predator__Idle",
+          "frames": [
+            1,
+            51
+          ],
+          "seconds": 1.66667,
+          "loop": true
+        },
+        "Walk": {
+          "action": "MON_39_Predator__Walk",
+          "frames": [
+            1,
+            38
+          ],
+          "seconds": 1.23333,
+          "loop": true,
+          "metersPerCycle": 0.99337
+        },
+        "Run": {
+          "action": "MON_39_Predator__Run",
+          "frames": [
+            1,
+            20
+          ],
+          "seconds": 0.63333,
+          "loop": true,
+          "metersPerCycle": 2.4752
+        },
+        "Jump": {
+          "action": "MON_39_Predator__Jump",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "MON_39_Predator__TurnLeft90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "MON_39_Predator__TurnRight90",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      },
+      "island": "Reef",
+      "fastGait": "gallop",
+      "movementAxisGLB": "+Z"
+    }
+  ],
+  "marine": [
+    {
+      "id": null,
+      "form": "Kraken",
+      "asset": "SEA_KrakenTentacle",
+      "label": "크라켄 촉수",
+      "gait": "tentacle",
+      "epic": true,
+      "mesh": "SEA_KrakenTentacle",
+      "file": "Monsters/SEA_KrakenTentacle.glb",
+      "triangles": 1668,
+      "bones": 11,
+      "clips": {
+        "Idle": {
+          "action": "SEA_KrakenTentacle__Idle",
+          "frames": [
+            1,
+            79
+          ],
+          "seconds": 2.6,
+          "loop": true
+        },
+        "Surface": {
+          "action": "SEA_KrakenTentacle__Surface",
+          "frames": [
+            1,
+            28
+          ],
+          "seconds": 0.9,
+          "loop": false
+        },
+        "Lunge": {
+          "action": "SEA_KrakenTentacle__Lunge",
+          "frames": [
+            1,
+            43
+          ],
+          "seconds": 1.4,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "SEA_KrakenTentacle__TurnLeft90",
+          "frames": [
+            1,
+            32
+          ],
+          "seconds": 1.03333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "SEA_KrakenTentacle__TurnRight90",
+          "frames": [
+            1,
+            32
+          ],
+          "seconds": 1.03333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      }
+    }
+  ]
+}

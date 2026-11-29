@@ -194,6 +194,7 @@ void MarineSystem::Begin(SeaEncounter kind, const WorldPosition& ship)
             auto* actor = Target(id);
             actor->health = 30;
             actor->cooldown = 2;
+            actor->animation.Play("Surface");
             actor->transform.position = {
                 (i % 2 ? 1 : -1) * (ShipDeck::HalfBeam() + .25f),
                 0,
@@ -436,10 +437,12 @@ bool MarineSystem::Update(
                 continue;
             }
             ++alive;
+            actor->animation.AdvanceThenIdle(dt);
             actor->cooldown -= dt;
             if (actor->cooldown <= 0)
             {
                 DamageShip(5);
+                actor->animation.Play("Lunge");
                 actor->cooldown = 2;
             }
         }

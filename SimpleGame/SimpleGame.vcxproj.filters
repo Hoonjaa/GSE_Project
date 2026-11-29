@@ -65,6 +65,12 @@
     <ClInclude Include="GeometryTypes.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="GlbAsset.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="HarborAssets.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="InventoryIcons.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -164,6 +170,9 @@
     <ClInclude Include="ShipDeck.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="SkeletalTypes.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="TownServiceActor.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -230,6 +239,12 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="GameUiTrade.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="GlbAsset.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="HarborAssets.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="InventoryEquipment.cpp">
@@ -340,6 +355,9 @@
     <ClCompile Include="ShipDeck.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="SkeletalAnimation.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
     <ClCompile Include="SimpleGame.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
@@ -395,6 +413,12 @@
     <None Include="Dependencies\GLFW\include\GLFW\glfw3native.h" />
     <None Include="Dependencies\GLFW\LICENSE.md" />
     <None Include="Dependencies\GLEW\LICENSE.txt" />
+    <None Include="Dependencies\cgltf\cgltf.h" />
+    <None Include="Dependencies\cgltf\LICENSE" />
+    <None Include="Dependencies\nlohmann\json.hpp" />
+    <None Include="Dependencies\nlohmann\LICENSE.MIT" />
+    <None Include="Assets\Models\Harbor\MeshCatalog.json" />
+    <None Include="Assets\Models\Harbor\Animation\AnimationCatalog.json" />
     <None Include="Monitor\index.html">
       <Filter>리소스 파일</Filter>
     </None>

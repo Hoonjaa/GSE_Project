@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "IslandLayout.h"
 #include "MonsterCatalog.h"
+#include "HarborAssets.h"
 #include <functional>
 
 struct MonsterContext
@@ -25,6 +26,7 @@ public:
     MonsterActor(
         const MonsterDefinition& definition,
         CachedMesh model,
+        std::shared_ptr<const HarborModel> imported,
         CachedMesh warning,
         CachedMesh epicRing,
         Vec3 spawn);
@@ -44,7 +46,9 @@ public:
     bool showStatus = true;
 
 private:
+    void Simulate(float dt, const MonsterContext& context);
     CachedMesh m_model, m_warning, m_epicRing;
+    ModelPlayback m_animation;
     Vec3 m_target = {};
     float m_cooldown = 1, m_windup = 0, m_flash = 0, m_respawn = MonsterPreviewRules::RespawnTime;
     float m_hitTime = 0;

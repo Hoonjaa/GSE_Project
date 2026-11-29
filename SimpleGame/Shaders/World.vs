@@ -6,12 +6,38 @@ layout(location = 3) in vec3 i_Offset;
 layout(location = 4) in vec2 i_Rotation;
 layout(location = 5) in vec3 i_Scale;
 layout(location = 6) in vec2 i_Animation;
+layout(location = 7) in vec4 a_Joints;
+layout(location = 8) in vec4 a_Weights;
+layout(location = 9) in float i_PaletteBase;
 uniform vec2 u_ProjectionScale;
+uniform samplerBuffer u_JointMatrices;
 out vec3 v_Color;
+
+vec3 jointPosition(int joint, vec3 position)
+{
+    int base = (int(i_PaletteBase) + joint) * 4;
+    mat4 jointMatrix = mat4(
+        texelFetch(u_JointMatrices, base),
+        texelFetch(u_JointMatrices, base + 1),
+        texelFetch(u_JointMatrices, base + 2),
+        texelFetch(u_JointMatrices, base + 3));
+    return (jointMatrix * vec4(position, 1.0)).xyz;
+}
 
 void main()
 {
     vec3 local = a_Position;
+    if (i_PaletteBase >= 0.0 && dot(a_Weights, vec4(1.0)) > 0.0)
+    {
+        local = vec3(0.0);
+        for (int i = 0; i < 4; ++i)
+        {
+            if (a_Weights[i] > 0.0)
+            {
+                local += jointPosition(int(a_Joints[i]), a_Position) * a_Weights[i];
+            }
+        }
+    }
     vec3 color = a_Color;
     int mode = int(i_Animation.x + 0.5);
     if (mode == 1)

@@ -138,6 +138,7 @@ void MonsterContext::Step(Vec3& position, Vec3 target, float distance, const std
 MonsterActor::MonsterActor(
     const MonsterDefinition& def,
     CachedMesh model,
+    std::shared_ptr<const HarborModel> imported,
     CachedMesh warning,
     CachedMesh epicRing,
     Vec3 spawn)
@@ -145,6 +146,7 @@ MonsterActor::MonsterActor(
       health(def.epic ? MonsterPreviewRules::EpicHealth : MonsterPreviewRules::NormalHealth), maximum(health),
       m_model(std::move(model)), m_warning(std::move(warning)), m_epicRing(std::move(epicRing))
 {
+    m_animation.SetModel(std::move(imported));
     transform.position = spawn;
     enabled = false;
 }
@@ -169,6 +171,20 @@ bool MonsterActor::TakeDamage(int damage)
 }
 
 void MonsterActor::Tick(float dt, const MonsterContext& context)
+{
+    const auto before = transform.position;
+    const bool alive = health > 0;
+    Simulate(dt, context);
+    const float moved = Distance(before, transform.position);
+    const bool moving = alive && health > 0 && moved > .001f;
+    if (m_animation && moving && m_returning)
+    {
+        transform.rotation = std::atan2(transform.position.x - before.x, before.z - transform.position.z);
+    }
+    m_animation.Move(dt, moving, moving && !m_returning && context.active, dt > 0 ? moved / dt : 0);
+}
+
+void MonsterActor::Simulate(float dt, const MonsterContext& context)
 {
     m_flash = (std::max)(0.f, m_flash - dt);
     m_hitTime = (std::max)(0.f, m_hitTime - dt);
@@ -256,7 +272,14 @@ void MonsterActor::Render(Renderer& r, const ActorTransform& world) const
     {
         return;
     }
-    r.Submit(m_model, world.position, world.rotation, {1, 1, 1}, MeshAnimation::HitFlash, m_flash / .15f);
+    if (m_animation)
+    {
+        m_animation.Render(r, world.position, world.rotation, m_flash / .15f);
+    }
+    else
+    {
+        r.Submit(m_model, world.position, world.rotation, {1, 1, 1}, MeshAnimation::HitFlash, m_flash / .15f);
+    }
     if (definition.epic)
     {
         r.Submit(m_epicRing, world.position, 0, {1.4f, 1, 1.4f}, MeshAnimation::None, 0);

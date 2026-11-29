@@ -414,6 +414,22 @@ Renderer::Renderer(int w, int h) : m_width(w), m_height(h)
     m_worldHdr = glGetUniformLocation(m_worldProgram, "u_HdrScene");
     m_worldIntensity = glGetUniformLocation(m_worldProgram, "u_SceneIntensity");
     m_worldLight = glGetUniformLocation(m_worldProgram, "u_SceneLight");
+    glUseProgram(m_worldProgram);
+    glUniform1i(glGetUniformLocation(m_worldProgram, "u_JointMatrices"), 3);
+    GLint maxTexels = 0;
+    glGetIntegerv(GL_MAX_TEXTURE_BUFFER_SIZE, &maxTexels);
+    glGenTextures(1, &m_skinTexture);
+    glGenBuffers(1, &m_skinBuffer);
+    if (m_skinTexture && m_skinBuffer)
+    {
+        m_jointCapacity = static_cast<size_t>(maxTexels) / 4;
+        glBindBuffer(GL_TEXTURE_BUFFER, m_skinBuffer);
+        glBufferData(GL_TEXTURE_BUFFER, sizeof(JointMatrix), nullptr, GL_STREAM_DRAW);
+        glActiveTexture(GL_TEXTURE3);
+        glBindTexture(GL_TEXTURE_BUFFER, m_skinTexture);
+        glTexBuffer(GL_TEXTURE_BUFFER, GL_RGBA32F, m_skinBuffer);
+        glActiveTexture(GL_TEXTURE0);
+    }
     glGenVertexArrays(1, &m_vao);
     glGenBuffers(1, &m_vbo);
     glGenBuffers(1, &m_instanceVbo);
@@ -481,12 +497,15 @@ Renderer::~Renderer()
     for (const auto& entry : m_meshCache)
     {
         glDeleteBuffers(1, &entry.second.vbo);
+        glDeleteBuffers(1, &entry.second.skinVbo);
         glDeleteVertexArrays(1, &entry.second.vao);
     }
     if (m_worldProgram)
     {
         glDeleteProgram(m_worldProgram);
     }
+    glDeleteTextures(1, &m_skinTexture);
+    glDeleteBuffers(1, &m_skinBuffer);
     if (m_instanceVbo)
     {
         glDeleteBuffers(1, &m_instanceVbo);
@@ -555,6 +574,7 @@ void Renderer::Begin(float zoom)
             Diagnostics::Get().Event(
                 "gpu_cache_evict id=" + std::to_string(it->second.id) + " asset=" + it->second.name);
             glDeleteBuffers(1, &it->second.vbo);
+            glDeleteBuffers(1, &it->second.skinVbo);
             glDeleteVertexArrays(1, &it->second.vao);
             it = m_meshCache.erase(it);
             ++m_statistics.gpuCacheEvictions;
@@ -622,7 +642,8 @@ void Renderer::Submit(
     float rotation,
     Vec3 scale,
     MeshAnimation animation,
-    float animationTime)
+    float animationTime,
+    const JointPalette* pose)
 {
     if (!mesh.m_vertices || mesh.m_vertices->empty())
     {
@@ -651,6 +672,7 @@ void Renderer::Submit(
     if (gpu.instances.empty())
     {
         gpu.pendingOwner = mesh.m_vertices;
+        gpu.pendingSkin = mesh.m_skin;
         m_pendingOrder.push_back(key);
     }
     MeshInstance instance;
@@ -658,6 +680,20 @@ void Renderer::Submit(
     instance.rotation = {std::cos(rotation), std::sin(rotation)};
     instance.scale = scale;
     instance.animation = {static_cast<float>(animation), animationTime};
+    if (mesh.m_skin && pose && !pose->empty())
+    {
+        const auto foundPose = m_paletteBases.find(pose);
+        if (foundPose != m_paletteBases.end())
+        {
+            instance.paletteBase = foundPose->second;
+        }
+        else if (pose->size() <= m_jointCapacity - m_jointUpload.size())
+        {
+            instance.paletteBase = static_cast<float>(m_jointUpload.size());
+            m_paletteBases.emplace(pose, instance.paletteBase);
+            m_jointUpload.insert(m_jointUpload.end(), pose->begin(), pose->end());
+        }
+    }
     gpu.instances.push_back(instance);
     ++m_statistics.submissions;
     if (m_overlay)
@@ -677,6 +713,16 @@ void Renderer::FlushWorld()
     glUniform1i(m_worldHdr, m_hdrScene && !m_overlay);
     glUniform1f(m_worldIntensity, m_postSettings.sceneIntensity);
     glUniform1f(m_worldLight, m_overlay ? 1.f : m_sceneLight);
+    if (!m_jointUpload.empty())
+    {
+        const auto bytes = m_jointUpload.size() * sizeof(JointMatrix);
+        glBindBuffer(GL_TEXTURE_BUFFER, m_skinBuffer);
+        glBufferData(GL_TEXTURE_BUFFER, static_cast<GLsizeiptr>(bytes), m_jointUpload.data(), GL_STREAM_DRAW);
+        glActiveTexture(GL_TEXTURE3);
+        glBindTexture(GL_TEXTURE_BUFFER, m_skinTexture);
+        glActiveTexture(GL_TEXTURE0);
+        m_statistics.streamUploadBytes += bytes;
+    }
     for (const auto& key : m_pendingOrder)
     {
         auto& gpu = m_meshCache.find(key)->second;
@@ -684,16 +730,22 @@ void Renderer::FlushWorld()
         {
             glGenVertexArrays(1, &gpu.vao);
             glGenBuffers(1, &gpu.vbo);
-            if (!gpu.vao || !gpu.vbo)
+            if (gpu.pendingSkin)
+            {
+                glGenBuffers(1, &gpu.skinVbo);
+            }
+            if (!gpu.vao || !gpu.vbo || (gpu.pendingSkin && !gpu.skinVbo))
             {
                 glDeleteVertexArrays(1, &gpu.vao);
                 glDeleteBuffers(1, &gpu.vbo);
-                gpu.vao = gpu.vbo = 0;
+                glDeleteBuffers(1, &gpu.skinVbo);
+                gpu.vao = gpu.vbo = gpu.skinVbo = 0;
                 std::cerr << "Mesh GPU allocation failed: " << gpu.name << '\n';
                 Diagnostics::Get().Event(
                     "gpu_mesh_allocation_failed id=" + std::to_string(gpu.id) + " asset=" + gpu.name);
                 gpu.instances.clear();
                 gpu.pendingOwner.reset();
+                gpu.pendingSkin.reset();
                 continue;
             }
             gpu.count = static_cast<GLsizei>(gpu.pendingOwner->size());
@@ -724,11 +776,25 @@ void Renderer::FlushWorld()
             attribute(0, 3, sizeof(Vertex), offsetof(Vertex, position), 0);
             attribute(1, 3, sizeof(Vertex), offsetof(Vertex, color), 0);
             attribute(2, 2, sizeof(Vertex), offsetof(Vertex, uv), 0);
+            if (gpu.pendingSkin)
+            {
+                glBindBuffer(GL_ARRAY_BUFFER, gpu.skinVbo);
+                const auto skinBytes = gpu.pendingSkin->size() * sizeof(SkinInfluence);
+                glBufferData(
+                    GL_ARRAY_BUFFER,
+                    static_cast<GLsizeiptr>(skinBytes),
+                    gpu.pendingSkin->data(),
+                    GL_STATIC_DRAW);
+                attribute(7, 4, sizeof(SkinInfluence), offsetof(SkinInfluence, joints), 0);
+                attribute(8, 4, sizeof(SkinInfluence), offsetof(SkinInfluence, weights), 0);
+                m_statistics.staticUploadBytes += skinBytes;
+            }
             glBindBuffer(GL_ARRAY_BUFFER, m_instanceVbo);
             attribute(3, 3, sizeof(MeshInstance), offsetof(MeshInstance, offset), 1);
             attribute(4, 2, sizeof(MeshInstance), offsetof(MeshInstance, rotation), 1);
             attribute(5, 3, sizeof(MeshInstance), offsetof(MeshInstance, scale), 1);
             attribute(6, 2, sizeof(MeshInstance), offsetof(MeshInstance, animation), 1);
+            attribute(9, 1, sizeof(MeshInstance), offsetof(MeshInstance, paletteBase), 1);
         }
         glBindVertexArray(gpu.vao);
         glBindBuffer(GL_ARRAY_BUFFER, m_instanceVbo);
@@ -743,8 +809,11 @@ void Renderer::FlushWorld()
         m_batchRecords.push_back({gpu.id, gpu.name, static_cast<size_t>(gpu.count), gpu.instances.size()});
         gpu.instances.clear();
         gpu.pendingOwner.reset();
+        gpu.pendingSkin.reset();
     }
     m_pendingOrder.clear();
+    m_jointUpload.clear();
+    m_paletteBases.clear();
 }
 
 Vec2 Renderer::Project(Vec3 p) const

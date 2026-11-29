@@ -12,4 +12,5 @@ public:
 private:
     TownServiceKind m_kind;
     CachedMesh m_zone, m_model;
+    bool m_imported = false;
 };

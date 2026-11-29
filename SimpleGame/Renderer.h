@@ -3,6 +3,7 @@
 #include "PostProcessing.h"
 #include "GeometryTypes.h"
 #include "RenderStatistics.h"
+#include "SkeletalTypes.h"
 #include <vector>
 #include <string>
 #include <memory>
@@ -21,10 +22,22 @@ public:
     {
     }
 
+    CachedMesh(Mesh vertices, std::vector<SkinInfluence> skin, std::string name)
+        : CachedMesh(std::move(vertices), std::move(name))
+    {
+        m_skin = std::make_shared<const std::vector<SkinInfluence>>(std::move(skin));
+    }
+
+    explicit operator bool() const
+    {
+        return m_vertices && !m_vertices->empty();
+    }
+
 private:
     friend class Renderer;
     friend class MeshCache;
     std::shared_ptr<const Mesh> m_vertices;
+    std::shared_ptr<const std::vector<SkinInfluence>> m_skin;
     std::string m_name;
 };
 
@@ -45,6 +58,7 @@ struct MeshInstance
     Vec2 rotation = {1, 0};
     Vec3 scale = {1, 1, 1};
     Vec2 animation = {0, 0};
+    float paletteBase = -1;
 };
 
 struct BatchRecord
@@ -105,7 +119,8 @@ public:
         float rotation,
         Vec3 scale,
         MeshAnimation animation,
-        float animationTime);
+        float animationTime,
+        const JointPalette* pose = nullptr);
     void BeginOverlay();
     void Panel(float x, float y, float width, float height, Color color);
     void DimOverlay(float opacity);
@@ -194,11 +209,12 @@ private:
 
     struct GpuMesh
     {
-        GLuint vao = 0, vbo = 0;
+        GLuint vao = 0, vbo = 0, skinVbo = 0;
         GLsizei count = 0;
         std::uint64_t id = 0;
         std::string name;
         std::shared_ptr<const Mesh> pendingOwner;
+        std::shared_ptr<const std::vector<SkinInfluence>> pendingSkin;
         std::vector<MeshInstance> instances;
     };
 
@@ -208,6 +224,10 @@ private:
     std::vector<BatchRecord> m_batchRecords;
     std::uint64_t m_nextMeshId = 1;
     GLuint m_worldProgram = 0;
+    GLuint m_skinBuffer = 0, m_skinTexture = 0;
+    size_t m_jointCapacity = 0;
+    JointPalette m_jointUpload;
+    std::map<const JointPalette*, float> m_paletteBases;
     GLint m_worldProjection = -1;
     GLint m_worldHdr = -1, m_worldIntensity = -1, m_worldLight = -1;
     float m_sceneLight = 1;

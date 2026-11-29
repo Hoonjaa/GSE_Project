@@ -17,13 +17,24 @@ MarineTargetActor::MarineTargetActor(CachedMesh mesh, MarineTarget type)
     : MeshActor(std::move(mesh), type == MarineTarget::Pirate ? "해적선" : "크라켄 촉수"), kind(type)
 {
     maximum = type == MarineTarget::Pirate ? 60.f : 30.f;
+    if (type == MarineTarget::Tentacle)
+    {
+        animation.SetModel(HarborAssets::Marine("SEA_KrakenTentacle"));
+    }
 }
 
 void MarineTargetActor::Render(Renderer& r, const ActorTransform& world) const
 {
     if (health > 0)
     {
-        MeshActor::Render(r, world);
+        if (animation)
+        {
+            animation.Render(r, world.position, world.rotation);
+        }
+        else
+        {
+            MeshActor::Render(r, world);
+        }
     }
 }
 

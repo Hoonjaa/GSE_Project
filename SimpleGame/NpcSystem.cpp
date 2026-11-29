@@ -4,6 +4,7 @@
 #include "ShipDeck.h"
 #include "Diagnostics.h"
 #include "QuestRules.h"
+#include "HarborAssets.h"
 #include <algorithm>
 #include <cmath>
 
@@ -19,6 +20,19 @@ namespace
 
         bool label = true;
         std::string status;
+        ModelPlayback animation;
+
+        void Render(Renderer& r, const ActorTransform& world) const override
+        {
+            if (animation)
+            {
+                animation.Render(r, world.position, world.rotation);
+            }
+            else
+            {
+                MeshActor::Render(r, world);
+            }
+        }
 
         void Overlay(Renderer& r, const ActorTransform& world) const override
         {
@@ -180,6 +194,7 @@ void NpcSystem::Sync()
                 }
                 resident.positions[role] = best;
                 auto& actor = m_scene.Create<QuestNpcActor>(resident.root, m_models[role], Name({key, role}));
+                actor.animation.SetModel(HarborAssets::Npc(key, role));
                 resident.actors[role] = actor.Id();
                 actor.transform.position = best;
             }
@@ -279,6 +294,13 @@ void NpcSystem::Update(
     }
     const auto* island = m_world.CurrentIsland(player);
     m_flowTime -= dt;
+    for (const auto& entry : m_residents)
+    {
+        for (auto id : entry.second.actors)
+        {
+            m_scene.Get<QuestNpcActor>(id)->animation.Advance(dt);
+        }
+    }
     const auto& companions = m_relations.Companions();
     if (island && !aboard && !companions.empty())
     {
@@ -311,7 +333,11 @@ void NpcSystem::Update(
         {
             follower.key = companions[i];
             follower.ready = false;
+            m_scene.Get<QuestNpcActor>(follower.actor)
+                ->animation.SetModel(HarborAssets::Npc(follower.key.island, follower.key.role));
         }
+        const auto previous = follower.position;
+        const bool ready = follower.ready;
         if (aboard)
         {
             const Vec3 local = {i % 2 ? .65f : -.65f, ShipDeck::Height(), -1.1f - float(i / 2) * .6f};
@@ -333,6 +359,19 @@ void NpcSystem::Update(
             MoveFollower(follower, goal, dt);
             follower.height = .55f;
         }
+        auto* actor = m_scene.Get<QuestNpcActor>(follower.actor);
+        const auto delta = follower.position.RelativeTo(previous);
+        const float distance = std::hypot(delta.x, delta.z);
+        const bool moving = ready && !aboard && distance > .001f && distance < 1;
+        if (aboard)
+        {
+            actor->transform.rotation = heading;
+        }
+        else if (moving)
+        {
+            actor->transform.rotation = std::atan2(delta.x, -delta.z);
+        }
+        actor->animation.Move(dt, moving, false, dt > 0 ? distance / dt : 0);
     }
 }
 

@@ -1,6 +1,6 @@
 # 코드 구조와 파일별 역할
 
-기준일은 2026-11-21이다. 자체 소스 **59개**, 헤더 **49개**, 셰이더 7개이며 Dependencies와 빌드 산출물은 제외했다. 별도 회귀 검사 소스는 Tests/GameplayRegression.cpp다.
+기준일은 2026-11-29이다. 자체 소스 **62개**, 헤더 **52개**, 셰이더 7개이며 Dependencies와 빌드 산출물은 제외했다. 별도 회귀 검사 소스는 Tests/GameplayRegression.cpp다.
 
 ## 전체 연결
 
@@ -78,6 +78,8 @@ T 전환 때 GameState와 PlayerCombat::ProgressState, PlayerControlState 및 �
 | [GameUiPlayerHud.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/GameUiPlayerHud.cpp) | 적재창 표시, 선박 체력·갑판 활동·해상 사건 안내. |
 | [GameUiServices.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/GameUiServices.cpp) | 상점/조선소 메뉴, 선박 구매·정박 확인. 산호 단축키도 일반 아이템 API 사용. |
 | [GameUiTrade.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/GameUiTrade.cpp) | 상점 구매/판매 입력·표시. 가격은 TradeRules, 소유 상태는 PlayerEconomy, 관계는 NpcState. |
+| [GlbAsset.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/GlbAsset.cpp) · [GlbAsset.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/GlbAsset.h) | GLB의 장면, 메시, 버텍스 컬러, 본과 애니메이션 채널을 읽고 파츠를 조합한다. |
+| [HarborAssets.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/HarborAssets.cpp) · [HarborAssets.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/HarborAssets.h) | 카탈로그의 메시 이름, NPC 조합과 몬스터 ID를 GLB에 연결한다. 모델 캐시와 액터별 재생 상태를 관리한다. |
 | [InventoryEquipment.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/InventoryEquipment.cpp) | 아이템 한 개 구매/판매, 장비 교환·해제, 공격/방어/최대 체력 합산. |
 | [InventoryIcons.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/InventoryIcons.cpp) · [InventoryIcons.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/InventoryIcons.h) | 인벤토리 아이콘 9종의 CPU 단위 메시 생성/보관. 데이터 카탈로그 헤더와 분리. |
 | [IslandLayout.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/IslandLayout.cpp) · [IslandLayout.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/IslandLayout.h) | 섬 형태 생성, 해안선·마을·건물·길·부두의 공통 격자와 경로장/지형 메시. |
@@ -134,6 +136,7 @@ T 전환 때 GameState와 PlayerCombat::ProgressState, PlayerControlState 및 �
 | [NpcData.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/NpcData.h) | NPC 식별자·명명된 역할 상수·의뢰 상태·관계/기억 레코드. |
 | [RenderStatistics.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/RenderStatistics.h) | 실제 glDraw 호출을 계수하는 프레임 통계 구조. |
 | [UiLayout.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/UiLayout.h) · [UiLayout.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/UiLayout.cpp) | 화면 크기 스케일, 패널 9분할, 공통 버튼과 글자. 화면 그리기와 클릭 처리가 같은 레이아웃을 사용한다. |
+| [SkeletalAnimation.cpp](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/SkeletalAnimation.cpp) · [SkeletalTypes.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/SkeletalTypes.h) | 30fps 자세 표본, 로컬 본 변환의 보간과 전역 관절 행렬 계산, 렌더러에 전달할 본 가중치 형식. |
 | [targetver.h](C:/Users/Leejaehoon/Documents/GitHub/GSE/BaseProject_SE/SimpleGame/targetver.h) | Windows SDK 대상 설정. |
 
 ## 수정 목적별 첫 파일

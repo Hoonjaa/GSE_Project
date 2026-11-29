@@ -2,6 +2,7 @@
 #include "World.h"
 #include "WorldActors.h"
 #include "MeshCache.h"
+#include "HarborAssets.h"
 #include "MapState.h"
 #include "TownServiceActor.h"
 #include "Diagnostics.h"
@@ -52,74 +53,91 @@ World::World(SceneGraph& scene)
     m_visitHistory = MapState::VisitedIslands();
     Diagnostics::Get().Event("map_visit_history_loaded islands=" + std::to_string(m_visitHistory.size()));
     m_islands[{0, 0}] = {m_start, m_visitHistory.count({0, 0}) != 0, false};
-    m_house = MeshCache::LoadOrCreate(
-        "map_house_v1",
-        []
-        {
-            Mesh m;
-            Geometry::Box(m, {-1.4f, 0, -1.2f}, {2.8f, 2.2f, 2.4f}, {.94f, .85f, .63f});
-            Geometry::Quad(
-                m,
-                {-1.5f, 2.2f, -1.3f},
-                {1.5f, 2.2f, -1.3f},
-                {1.5f, 3.1f, 0},
-                {-1.5f, 3.1f, 0},
-                {.83f, .36f, .23f});
-            Geometry::Quad(
-                m,
-                {-1.5f, 3.1f, 0},
-                {1.5f, 3.1f, 0},
-                {1.5f, 2.2f, 1.3f},
-                {-1.5f, 2.2f, 1.3f},
-                {.69f, .29f, .19f});
-            Geometry::Triangle(
-                m,
-                {1.5f, 2.2f, -1.3f},
-                {1.5f, 2.2f, 1.3f},
-                {1.5f, 3.1f, 0},
-                {.9f, .76f, .51f});
-            Geometry::Triangle(
-                m,
-                {-1.5f, 2.2f, -1.3f},
-                {-1.5f, 2.2f, 1.3f},
-                {-1.5f, 3.1f, 0},
-                {.75f, .65f, .47f});
-            Geometry::Box(m, {-.9f, .75f, 1.2f}, {.55f, .65f, .03f}, {.10f, .31f, .36f});
-            Geometry::Box(m, {.55f, 0, 1.2f}, {.6f, 1.3f, .03f}, {.35f, .21f, .13f});
-            return m;
-        });
-    m_palm = MeshCache::LoadOrCreate(
-        "map_palm_v1",
-        []
-        {
-            Mesh m;
-            Geometry::Box(m, {-.13f, 0, -.13f}, {.26f, 3, .26f}, {.54f, .37f, .20f});
-            for (int n = 0; n < 6; ++n)
+    m_house = HarborAssets::Static("ENV_Bldg_HarborHouse");
+    if (m_house)
+    {
+        m_houseScale = {.78f, .85f, .76f};
+    }
+    else
+    {
+        m_house = MeshCache::LoadOrCreate(
+            "map_house_v1",
+            []
             {
-                const float a = n * Pi / 3, dx = std::cos(a), dz = std::sin(a);
+                Mesh m;
+                Geometry::Box(m, {-1.4f, 0, -1.2f}, {2.8f, 2.2f, 2.4f}, {.94f, .85f, .63f});
+                Geometry::Quad(
+                    m,
+                    {-1.5f, 2.2f, -1.3f},
+                    {1.5f, 2.2f, -1.3f},
+                    {1.5f, 3.1f, 0},
+                    {-1.5f, 3.1f, 0},
+                    {.83f, .36f, .23f});
+                Geometry::Quad(
+                    m,
+                    {-1.5f, 3.1f, 0},
+                    {1.5f, 3.1f, 0},
+                    {1.5f, 2.2f, 1.3f},
+                    {-1.5f, 2.2f, 1.3f},
+                    {.69f, .29f, .19f});
                 Geometry::Triangle(
                     m,
-                    {0, 3.3f, 0},
-                    {dx * .8f - dz * .35f, 3.1f, dz * .8f + dx * .35f},
-                    {dx * 1.8f, 2.6f, dz * 1.8f},
-                    {.18f, .52f, .28f});
+                    {1.5f, 2.2f, -1.3f},
+                    {1.5f, 2.2f, 1.3f},
+                    {1.5f, 3.1f, 0},
+                    {.9f, .76f, .51f});
                 Geometry::Triangle(
                     m,
-                    {0, 3.3f, 0},
-                    {dx * 1.8f, 2.6f, dz * 1.8f},
-                    {dx * .8f + dz * .35f, 3.1f, dz * .8f - dx * .35f},
-                    {.29f, .64f, .31f});
-            }
-            return m;
-        });
-    m_pier = MeshCache::LoadOrCreate(
-        "map_pier_v1",
-        []
-        {
-            Mesh m;
-            Geometry::Box(m, {0, .37f, -.75f}, {1, .18f, 1.5f}, {.59f, .39f, .22f});
-            return m;
-        });
+                    {-1.5f, 2.2f, -1.3f},
+                    {-1.5f, 2.2f, 1.3f},
+                    {-1.5f, 3.1f, 0},
+                    {.75f, .65f, .47f});
+                Geometry::Box(m, {-.9f, .75f, 1.2f}, {.55f, .65f, .03f}, {.10f, .31f, .36f});
+                Geometry::Box(m, {.55f, 0, 1.2f}, {.6f, 1.3f, .03f}, {.35f, .21f, .13f});
+                return m;
+            });
+    }
+    m_palm = HarborAssets::Static("ENV_Flora_FanPalm");
+    if (!m_palm)
+    {
+        m_palm = MeshCache::LoadOrCreate(
+            "map_palm_v1",
+            []
+            {
+                Mesh m;
+                Geometry::Box(m, {-.13f, 0, -.13f}, {.26f, 3, .26f}, {.54f, .37f, .20f});
+                for (int n = 0; n < 6; ++n)
+                {
+                    const float a = n * Pi / 3, dx = std::cos(a), dz = std::sin(a);
+                    Geometry::Triangle(
+                        m,
+                        {0, 3.3f, 0},
+                        {dx * .8f - dz * .35f, 3.1f, dz * .8f + dx * .35f},
+                        {dx * 1.8f, 2.6f, dz * 1.8f},
+                        {.18f, .52f, .28f});
+                    Geometry::Triangle(
+                        m,
+                        {0, 3.3f, 0},
+                        {dx * 1.8f, 2.6f, dz * 1.8f},
+                        {dx * .8f + dz * .35f, 3.1f, dz * .8f - dx * .35f},
+                        {.29f, .64f, .31f});
+                }
+                return m;
+            });
+    }
+    m_pier = HarborAssets::Static("ENV_Prop_Dock");
+    m_importedPier = bool(m_pier);
+    if (!m_pier)
+    {
+        m_pier = MeshCache::LoadOrCreate(
+            "map_pier_v1",
+            []
+            {
+                Mesh m;
+                Geometry::Box(m, {0, .37f, -.75f}, {1, .18f, 1.5f}, {.59f, .39f, .22f});
+                return m;
+            });
+    }
     Diagnostics::Get().Event("map_generator=v1 island_width=max_shoreline_span gap=shore_to_shore_min_300 "
                              "sector_chunks=16 engine_chunk_m=32 queue_chunks_per_update=1");
 }
@@ -354,7 +372,7 @@ void World::PlaceProps(IslandChunk& chunk, const WorldPosition& origin)
         const auto q = relative(p);
         if (InChunk(q))
         {
-            auto& actor = m_scene.Create<MeshActor>(chunk.actor, m_house, "항구 건물");
+            auto& actor = m_scene.Create<ScaledMeshActor>(chunk.actor, m_house, m_houseScale, "항구 건물");
             actor.transform.position = q;
         }
     }
@@ -375,6 +393,14 @@ void World::PlaceProps(IslandChunk& chunk, const WorldPosition& origin)
         actor.transform.position = {pier.x, 0, pier.z};
         const auto direction = layout.PierDirection();
         actor.transform.rotation = std::atan2(direction.z, direction.x);
+        if (m_importedPier)
+        {
+            // The GLB is centered along +Z. Keep the existing pier's span, width and deck height.
+            const float half = layout.PierLength() * .5f;
+            actor.transform.position = {pier.x + direction.x * half, 0, pier.z + direction.z * half};
+            actor.transform.rotation -= Pi * .5f;
+            actor.scale = {1.5f / 2.22f, .55f / .797f, layout.PierLength() / 4.405f};
+        }
     }
     for (int i = 0; i < IslandLayout::Size * IslandLayout::Size; ++i)
     {

@@ -183,6 +183,8 @@
     <ClInclude Include="GameState.h" />
     <ClInclude Include="GameUi.h" />
     <ClInclude Include="GeometryTypes.h" />
+    <ClInclude Include="GlbAsset.h" />
+    <ClInclude Include="HarborAssets.h" />
     <ClInclude Include="InventoryIcons.h" />
     <ClInclude Include="IslandKey.h" />
     <ClInclude Include="IslandLayout.h" />
@@ -216,6 +218,7 @@
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="SceneGraph.h" />
     <ClInclude Include="ShipDeck.h" />
+    <ClInclude Include="SkeletalTypes.h" />
     <ClInclude Include="TownServiceActor.h" />
     <ClInclude Include="TradeRules.h" />
     <ClInclude Include="UiLayout.h" />
@@ -240,6 +243,8 @@
     <ClCompile Include="GameUiPlayerHud.cpp" />
     <ClCompile Include="GameUiServices.cpp" />
     <ClCompile Include="GameUiTrade.cpp" />
+    <ClCompile Include="GlbAsset.cpp" />
+    <ClCompile Include="HarborAssets.cpp" />
     <ClCompile Include="InventoryEquipment.cpp" />
     <ClCompile Include="InventoryIcons.cpp" />
     <ClCompile Include="IslandLayout.cpp" />
@@ -276,6 +281,7 @@
     <ClCompile Include="RendererIcon.cpp" />
     <ClCompile Include="SceneGraph.cpp" />
     <ClCompile Include="ShipDeck.cpp" />
+    <ClCompile Include="SkeletalAnimation.cpp" />
     <ClCompile Include="SimpleGame.cpp" />
     <ClCompile Include="TownServiceActor.cpp" />
     <ClCompile Include="TradeRules.cpp" />
@@ -296,6 +302,12 @@
     <None Include="Dependencies\GLFW\include\GLFW\glfw3native.h" />
     <None Include="Dependencies\GLFW\LICENSE.md" />
     <None Include="Dependencies\GLEW\LICENSE.txt" />
+    <None Include="Dependencies\cgltf\cgltf.h" />
+    <None Include="Dependencies\cgltf\LICENSE" />
+    <None Include="Dependencies\nlohmann\json.hpp" />
+    <None Include="Dependencies\nlohmann\LICENSE.MIT" />
+    <None Include="Assets\Models\Harbor\MeshCatalog.json" />
+    <None Include="Assets\Models\Harbor\Animation\AnimationCatalog.json" />
     <None Include="Assets\UI\teal-brass\panel.png" />
     <None Include="Assets\UI\teal-brass\compass.png" />
     <None Include="Assets\UI\teal-brass\skin.json" />
@@ -351,6 +363,13 @@
     </ItemGroup>
     <MakeDir Directories="$(TargetDir)Assets\UI\teal-brass" />
     <Copy SourceFiles="@(GameUiAsset)" DestinationFolder="$(TargetDir)Assets\UI\teal-brass" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyHarborRuntimeAssets" AfterTargets="Build">
+    <ItemGroup>
+      <HarborRuntimeAsset Include="$(MSBuildProjectDirectory)\Assets\Models\Harbor\**\*.glb" />
+      <HarborRuntimeAsset Include="$(MSBuildProjectDirectory)\Assets\Models\Harbor\**\*.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(HarborRuntimeAsset)" DestinationFiles="@(HarborRuntimeAsset->'$(TargetDir)Assets\Models\Harbor\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

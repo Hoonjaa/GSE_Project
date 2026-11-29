@@ -108,6 +108,8 @@ private:
     std::shared_ptr<IslandLayout> m_start;
     IslandTerrainAdapter m_startTerrain;
     CachedMesh m_house, m_palm, m_pier;
+    Vec3 m_houseScale{1, 1, 1};
+    bool m_importedPier = false;
     std::map<Key, IslandChunk> m_chunks;
     std::map<IslandKey, ResidentIsland> m_islands;
     std::set<IslandKey> m_visitHistory;

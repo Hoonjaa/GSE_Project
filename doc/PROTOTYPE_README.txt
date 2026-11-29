@@ -53,6 +53,26 @@ GLFW의 공식 배포 페이지는 https://www.glfw.org/download.html 이다. GL
 빌드에서 플랫폼별 glfw3.dll과 glew32.dll, 셰이더, UI 에셋과 모니터 페이지를 실행 파일 옆에 자동으로 복사한다.
 다른 출력 경로를 지정해도 같은 복사 설정이 적용된다.
 
+Blender 모델 가져오기
+---------------------
+런타임 에셋은 SimpleGame/Assets/Models/Harbor 아래에 둔다.
+Blender 원본의 편집·내보내기 규칙은 Harbor/README.md와 Harbor/Animation/README.md에 있다.
+빌드는 GLB와 JSON을 하위 폴더 구조대로 실행 파일 옆 Assets/Models/Harbor에 복사한다.
+
+1. Blender에서 미터 단위의 glTF 2.0 GLB를 내보낸다. Y가 위쪽이고 +Z가 정면이 되도록 맞춘다.
+2. 삼각형 메시의 이름과 노드 이름을 카탈로그의 mesh 값과 맞춘다. 색은 COLOR_0에 담는다.
+3. 정적 모델의 file 경로는 MeshCatalog.json을 기준으로 적는다. 모델을 배치할 곳에서는 등록한 메시 ID를 사용한다.
+4. 스켈레탈 모델의 file 경로는 AnimationCatalog.json을 기준으로 적는다.
+   NPC 조합은 MeshCatalog.json의 슬롯 인덱스와 프리셋을, 육상 몬스터는 AnimationCatalog.json의 정수 ID를 사용한다.
+5. 애니메이션은 클립 이름, seconds, loop를 등록한다. 이동 클립은 metersPerCycle로 걸음 속도와 재생 속도를 맞출 수 있다.
+
+GLB 하나에는 공용 스켈레톤 한 개와 버텍스당 최대 네 본 가중치를 지원한다.
+본의 위치·회전·스케일 채널과 STEP, LINEAR, CUBICSPLINE을 읽고 30fps로 자세를 표본화한다.
+현재 색 렌더링 범위는 불투명 재질과 버텍스 컬러다. 텍스처 등 새 렌더링 기능이 필요한 에셋은 형식 확장이 필요하다.
+NPC와 몬스터 배치는 카탈로그를 사용한다. 의뢰 NPC에 전용 프리셋이 없으면 시작 섬의 같은 역할 프리셋을 사용한다.
+애니메이션 NPC 파일을 불러오지 못하면 정적 GLB 파츠를 조합한다. 그 파일까지 없으면 기존 모델을 사용한다.
+임포트 결과는 Logs의 asset_loaded 또는 asset_fallback 이벤트에서 확인할 수 있다. 에셋을 고친 뒤 다시 빌드하고 재실행한다.
+
 예상 첫 화면
 ------------
 청록색 바다, 주황색 지붕과 등대가 있는 작은 항구, 야자수와 나무 부두,

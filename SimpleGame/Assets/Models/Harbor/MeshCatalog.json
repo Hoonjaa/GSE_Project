@@ -1,0 +1,465 @@
+{
+  "version": 1,
+  "units": "meter",
+  "axes": {
+    "blend": {
+      "up": "+Z",
+      "front": "-Y"
+    },
+    "glb": {
+      "up": "+Y",
+      "front": "+Z"
+    }
+  },
+  "origins": {
+    "npc": "Shared center at sole height. Every part uses an identity transform.",
+    "environment": "Ground reference at object center.",
+    "ship": "Shared reference at waterline. Use the hull and one sail set."
+  },
+  "npc": {
+    "slots": {
+      "head": [
+        {
+          "mesh": "NPC_Head_00_Male",
+          "label": "남성형 얼굴 · 모래빛 피부",
+          "file": "GLB/NPC_Head_00_Male.glb",
+          "triangles": 760,
+          "index": 0
+        },
+        {
+          "mesh": "NPC_Head_01_Female",
+          "label": "여성형 얼굴 · 구릿빛 피부",
+          "file": "GLB/NPC_Head_01_Female.glb",
+          "triangles": 760,
+          "index": 1
+        }
+      ],
+      "hair": [
+        {
+          "mesh": "NPC_Hair_00_ShortSweep",
+          "label": "짧은 가르마",
+          "file": "GLB/NPC_Hair_00_ShortSweep.glb",
+          "triangles": 410,
+          "index": 0
+        },
+        {
+          "mesh": "NPC_Hair_01_LongWave",
+          "label": "긴 웨이브",
+          "file": "GLB/NPC_Hair_01_LongWave.glb",
+          "triangles": 490,
+          "index": 1
+        },
+        {
+          "mesh": "NPC_Hair_02_ShortCurls",
+          "label": "짧은 곱슬",
+          "file": "GLB/NPC_Hair_02_ShortCurls.glb",
+          "triangles": 602,
+          "index": 2
+        },
+        {
+          "mesh": "NPC_Hair_03_LongBraid",
+          "label": "긴 땋은 머리",
+          "file": "GLB/NPC_Hair_03_LongBraid.glb",
+          "triangles": 638,
+          "index": 3
+        }
+      ],
+      "upper": [
+        {
+          "mesh": "NPC_Upper_00_Sailor",
+          "label": "선원 조끼",
+          "file": "GLB/NPC_Upper_00_Sailor.glb",
+          "triangles": 500,
+          "index": 0
+        },
+        {
+          "mesh": "NPC_Upper_01_Collector",
+          "label": "수집가 케이프",
+          "file": "GLB/NPC_Upper_01_Collector.glb",
+          "triangles": 548,
+          "index": 1
+        },
+        {
+          "mesh": "NPC_Upper_02_Merchant",
+          "label": "상인 코트",
+          "file": "GLB/NPC_Upper_02_Merchant.glb",
+          "triangles": 648,
+          "index": 2
+        },
+        {
+          "mesh": "NPC_Upper_03_Armor",
+          "label": "경비병 갑옷",
+          "file": "GLB/NPC_Upper_03_Armor.glb",
+          "triangles": 736,
+          "index": 3
+        },
+        {
+          "mesh": "NPC_Upper_04_Archer",
+          "label": "사냥꾼 궁수 튜닉",
+          "file": "GLB/NPC_Upper_04_Archer.glb",
+          "triangles": 536,
+          "index": 4
+        }
+      ],
+      "lower": [
+        {
+          "mesh": "NPC_Lower_00_WorkTrousers",
+          "label": "작업 바지",
+          "file": "GLB/NPC_Lower_00_WorkTrousers.glb",
+          "triangles": 188,
+          "index": 0
+        },
+        {
+          "mesh": "NPC_Lower_01_Breeches",
+          "label": "항구 반바지",
+          "file": "GLB/NPC_Lower_01_Breeches.glb",
+          "triangles": 244,
+          "index": 1
+        },
+        {
+          "mesh": "NPC_Lower_02_GuardLeggings",
+          "label": "경비병 레깅스",
+          "file": "GLB/NPC_Lower_02_GuardLeggings.glb",
+          "triangles": 284,
+          "index": 2
+        },
+        {
+          "mesh": "NPC_Lower_03_TrailTrousers",
+          "label": "사냥 바지",
+          "file": "GLB/NPC_Lower_03_TrailTrousers.glb",
+          "triangles": 308,
+          "index": 3
+        }
+      ],
+      "boots": [
+        {
+          "mesh": "NPC_Boots_00_DeckBoots",
+          "label": "낮은 선원 장화",
+          "file": "GLB/NPC_Boots_00_DeckBoots.glb",
+          "triangles": 384,
+          "index": 0
+        },
+        {
+          "mesh": "NPC_Boots_01_TallBoots",
+          "label": "높은 가죽 장화",
+          "file": "GLB/NPC_Boots_01_TallBoots.glb",
+          "triangles": 504,
+          "index": 1
+        },
+        {
+          "mesh": "NPC_Boots_02_GuardBoots",
+          "label": "경비병 장화",
+          "file": "GLB/NPC_Boots_02_GuardBoots.glb",
+          "triangles": 480,
+          "index": 2
+        }
+      ],
+      "hands": [
+        {
+          "mesh": "NPC_Hands_00_Sand",
+          "label": "모래빛 손",
+          "file": "GLB/NPC_Hands_00_Sand.glb",
+          "triangles": 152,
+          "index": 0
+        },
+        {
+          "mesh": "NPC_Hands_01_Copper",
+          "label": "구릿빛 손",
+          "file": "GLB/NPC_Hands_01_Copper.glb",
+          "triangles": 152,
+          "index": 1
+        }
+      ],
+      "accessory": [
+        {
+          "index": 0,
+          "mesh": null,
+          "label": "장식 없음",
+          "file": null,
+          "triangles": 0
+        },
+        {
+          "mesh": "NPC_Accessory_01_HarborHat",
+          "label": "항구 상인의 챙모자",
+          "file": "GLB/NPC_Accessory_01_HarborHat.glb",
+          "triangles": 202,
+          "index": 1
+        },
+        {
+          "mesh": "NPC_Accessory_02_FieldSatchel",
+          "label": "수집용 어깨 가방",
+          "file": "GLB/NPC_Accessory_02_FieldSatchel.glb",
+          "triangles": 276,
+          "index": 2
+        },
+        {
+          "mesh": "NPC_Accessory_03_BowQuiver",
+          "label": "사냥꾼의 활과 화살통",
+          "file": "GLB/NPC_Accessory_03_BowQuiver.glb",
+          "triangles": 312,
+          "index": 3
+        },
+        {
+          "mesh": "NPC_Accessory_04_GuardCap",
+          "label": "항구 경비 모자",
+          "file": "GLB/NPC_Accessory_04_GuardCap.glb",
+          "triangles": 208,
+          "index": 4
+        }
+      ]
+    },
+    "presets": [
+      {
+        "id": "StartIsland_Hunter",
+        "label": "사냥꾼",
+        "npcKey": {
+          "island": {
+            "x": 0,
+            "z": 0
+          },
+          "role": 0
+        },
+        "parts": {
+          "head": 0,
+          "hair": 2,
+          "upper": 4,
+          "lower": 3,
+          "boots": 1,
+          "hands": 0,
+          "accessory": 3
+        }
+      },
+      {
+        "id": "StartIsland_Collector",
+        "label": "수집가",
+        "npcKey": {
+          "island": {
+            "x": 0,
+            "z": 0
+          },
+          "role": 1
+        },
+        "parts": {
+          "head": 1,
+          "hair": 1,
+          "upper": 1,
+          "lower": 1,
+          "boots": 0,
+          "hands": 1,
+          "accessory": 2
+        }
+      },
+      {
+        "id": "StartIsland_Merchant",
+        "label": "상인",
+        "npcKey": {
+          "island": {
+            "x": 0,
+            "z": 0
+          },
+          "role": 2
+        },
+        "parts": {
+          "head": 0,
+          "hair": 0,
+          "upper": 2,
+          "lower": 0,
+          "boots": 1,
+          "hands": 0,
+          "accessory": 1
+        }
+      },
+      {
+        "id": "Sample_DockGuard",
+        "label": "부두 경비병",
+        "parts": {
+          "head": 1,
+          "hair": 0,
+          "upper": 3,
+          "lower": 2,
+          "boots": 2,
+          "hands": 1,
+          "accessory": 4
+        }
+      },
+      {
+        "id": "Sample_Deckhand",
+        "label": "선원",
+        "parts": {
+          "head": 1,
+          "hair": 3,
+          "upper": 0,
+          "lower": 1,
+          "boots": 0,
+          "hands": 1,
+          "accessory": 0
+        }
+      },
+      {
+        "id": "Sample_IslandArcher",
+        "label": "섬 궁수",
+        "parts": {
+          "head": 1,
+          "hair": 3,
+          "upper": 4,
+          "lower": 0,
+          "boots": 1,
+          "hands": 1,
+          "accessory": 3
+        }
+      },
+      {
+        "id": "Sample_TravelingCollector",
+        "label": "여행 수집가",
+        "parts": {
+          "head": 0,
+          "hair": 2,
+          "upper": 1,
+          "lower": 3,
+          "boots": 0,
+          "hands": 0,
+          "accessory": 2
+        }
+      },
+      {
+        "id": "Sample_VisitingTrader",
+        "label": "방문 상인",
+        "parts": {
+          "head": 1,
+          "hair": 1,
+          "upper": 2,
+          "lower": 1,
+          "boots": 0,
+          "hands": 1,
+          "accessory": 1
+        }
+      }
+    ]
+  },
+  "environment": [
+    {
+      "mesh": "ENV_Bldg_HarborHouse",
+      "label": "회벽과 테라코타 지붕의 항구 주택",
+      "file": "GLB/ENV_Bldg_HarborHouse.glb",
+      "triangles": 4268
+    },
+    {
+      "mesh": "ENV_Bldg_TradingPost",
+      "label": "청록 줄무늬 차양과 과일 매대가 있는 상점",
+      "file": "GLB/ENV_Bldg_TradingPost.glb",
+      "triangles": 4996
+    },
+    {
+      "mesh": "ENV_Bldg_Shipwright",
+      "label": "목조 골조와 작업대가 있는 조선소",
+      "file": "GLB/ENV_Bldg_Shipwright.glb",
+      "triangles": 3860
+    },
+    {
+      "mesh": "ENV_Bldg_HarborLight",
+      "label": "붉은 띠와 청록 지붕의 항구 등대",
+      "file": "GLB/ENV_Bldg_HarborLight.glb",
+      "triangles": 1292
+    },
+    {
+      "mesh": "ENV_Prop_Dock",
+      "label": "목재 부두 반복 구간",
+      "file": "GLB/ENV_Prop_Dock.glb",
+      "triangles": 1212
+    },
+    {
+      "mesh": "ENV_Prop_CargoCrate",
+      "label": "대각 보강목이 있는 화물 상자",
+      "file": "GLB/ENV_Prop_CargoCrate.glb",
+      "triangles": 744
+    },
+    {
+      "mesh": "ENV_Prop_Barrel",
+      "label": "쇠띠와 나무 뚜껑이 있는 배럴",
+      "file": "GLB/ENV_Prop_Barrel.glb",
+      "triangles": 220
+    },
+    {
+      "mesh": "ENV_Prop_QuayLantern",
+      "label": "황동빛 부두 랜턴",
+      "file": "GLB/ENV_Prop_QuayLantern.glb",
+      "triangles": 288
+    },
+    {
+      "mesh": "ENV_Flora_QuayGrass",
+      "label": "해안 초지의 풀 포기",
+      "file": "GLB/ENV_Flora_QuayGrass.glb",
+      "triangles": 72
+    },
+    {
+      "mesh": "ENV_Flora_DuneGrass",
+      "label": "모래밭의 긴 이삭풀",
+      "file": "GLB/ENV_Flora_DuneGrass.glb",
+      "triangles": 176
+    },
+    {
+      "mesh": "ENV_Flora_CoastalFern",
+      "label": "섬 가장자리의 해안 고사리",
+      "file": "GLB/ENV_Flora_CoastalFern.glb",
+      "triangles": 704
+    },
+    {
+      "mesh": "ENV_Flora_FanPalm",
+      "label": "긴 줄기와 펼쳐진 잎을 가진 해안 야자수",
+      "file": "GLB/ENV_Flora_FanPalm.glb",
+      "triangles": 2498
+    },
+    {
+      "mesh": "ENV_Flora_BroadleafTree",
+      "label": "섬 활엽수",
+      "file": "GLB/ENV_Flora_BroadleafTree.glb",
+      "triangles": 492
+    },
+    {
+      "mesh": "ENV_Rock_ShoreBoulder",
+      "label": "회갈색 해안 바위",
+      "file": "GLB/ENV_Rock_ShoreBoulder.glb",
+      "triangles": 52
+    },
+    {
+      "mesh": "ENV_Rock_Basalt",
+      "label": "짙은 현무암",
+      "file": "GLB/ENV_Rock_Basalt.glb",
+      "triangles": 52
+    },
+    {
+      "mesh": "ENV_Rock_ReefShelf",
+      "label": "낮게 드러난 암초",
+      "file": "GLB/ENV_Rock_ReefShelf.glb",
+      "triangles": 52
+    },
+    {
+      "mesh": "ENV_Flora_ReefCoral",
+      "label": "얕은 암초 해역의 산호 가지",
+      "file": "GLB/ENV_Flora_ReefCoral.glb",
+      "triangles": 272
+    }
+  ],
+  "ship": {
+    "hull": {
+      "mesh": "SHP_8m_CoastalSloop_Hull",
+      "label": "8m 해안 돛단배의 선체, 돛대, 갑판",
+      "file": "GLB/SHP_8m_CoastalSloop_Hull.glb",
+      "triangles": 3384
+    },
+    "sails": [
+      {
+        "mesh": "SHP_8m_CoastalSloop_SailsTrade",
+        "label": "나침반 문장의 아이보리·적갈 돛 세트",
+        "file": "GLB/SHP_8m_CoastalSloop_SailsTrade.glb",
+        "triangles": 1651
+      },
+      {
+        "mesh": "SHP_8m_CoastalSloop_SailsNight",
+        "label": "나침반 문장의 남색 돛 세트",
+        "file": "GLB/SHP_8m_CoastalSloop_SailsNight.glb",
+        "triangles": 1651
+      }
+    ]
+  }
+}

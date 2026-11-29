@@ -1,6 +1,7 @@
 #pragma once
 #include "Actor.h"
 #include "WorldPosition.h"
+#include "HarborAssets.h"
 #include <vector>
 
 enum class MarineTarget
@@ -20,6 +21,7 @@ public:
     float lootTime = -1;
     bool chasing = false;
     MarineTarget kind;
+    ModelPlayback animation;
 };
 
 class BoardingPirateActor : public MeshActor
