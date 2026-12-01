@@ -35,8 +35,22 @@ namespace
             return std::hypot(p.x - x, p.z - z) <= margin;
         };
         const bool mast = overlaps(-.085f * s, .085f * s, -.025f * s, .145f * s);
-        const bool cabin = overlaps(-.46f * s, .46f * s, .775f * s, 1.425f * s);
-        return mast || cabin;
+        if (mast)
+        {
+            return true;
+        }
+
+        const auto& ship = HarborAssets::PlayerShip();
+        if (!ship.ship)
+        {
+            return overlaps(-.46f * s, .46f * s, .775f * s, 1.425f * s);
+        }
+
+        const auto overlapsPart = [&](const std::array<Vec2, 2>& bounds)
+        {
+            return overlaps(bounds[0].x, bounds[1].x, bounds[0].y, bounds[1].y);
+        };
+        return overlapsPart(ship.cabinBounds) || overlapsPart(ship.helmBaseBounds);
     }
 }
 
@@ -57,12 +71,24 @@ float ShipDeck::HalfBeam()
 
 Vec3 ShipDeck::Helm()
 {
-    return {0, Height(), 1.25f};
+    const auto& ship = HarborAssets::PlayerShip();
+    return ship.ship ? ship.helm : Vec3{0, Height(), 1.25f};
 }
 
 Vec3 ShipDeck::HelmStand()
 {
-    return {0, Height(), .75f};
+    const auto& ship = HarborAssets::PlayerShip();
+    return ship.ship ? ship.helmStand : Vec3{0, Height(), .75f};
+}
+
+Vec3 ShipDeck::Companion(unsigned index)
+{
+    const auto& ship = HarborAssets::PlayerShip();
+    if (ship.ship && index < ship.companions.size())
+    {
+        return ship.companions[index];
+    }
+    return {index % 2 ? .65f : -.65f, Height(), -1.1f - float(index / 2) * .6f};
 }
 
 bool ShipDeck::Walkable(Vec3 p)

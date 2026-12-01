@@ -606,5 +606,291 @@
         }
       }
     ]
+  },
+  "playerShip": {
+    "id": "SHP_Player_StarterSloop",
+    "label": "플레이어 8m 소형 돛단배",
+    "file": "Ships/SHP_Player_StarterSloop.glb",
+    "blend": "Harbor_PlayerShip.blend",
+    "designHullLengthM": 8.0,
+    "designBeamM": 3.532468,
+    "deckHeightM": 1.246753,
+    "origin": "Waterline at vessel center",
+    "deckReferenceGameXZ": [
+      [
+        0.0,
+        -4.0
+      ],
+      [
+        1.766234,
+        -1.506494
+      ],
+      [
+        1.766234,
+        3.064935
+      ],
+      [
+        0.0,
+        4.0
+      ],
+      [
+        -1.766234,
+        3.064935
+      ],
+      [
+        -1.766234,
+        -1.506494
+      ]
+    ],
+    "meshes": [
+      {
+        "mesh": "SHP_Player_Hull",
+        "triangles": 3212
+      },
+      {
+        "mesh": "SHP_Player_Deck",
+        "triangles": 1124
+      },
+      {
+        "mesh": "SHP_Player_Cabin",
+        "triangles": 2620
+      },
+      {
+        "mesh": "SHP_Player_DeckFittings",
+        "triangles": 2140
+      },
+      {
+        "mesh": "SHP_Player_HelmStand",
+        "triangles": 164
+      },
+      {
+        "mesh": "SHP_Player_HelmWheel",
+        "triangles": 1290
+      },
+      {
+        "mesh": "SHP_Player_Spars",
+        "triangles": 356
+      },
+      {
+        "mesh": "SHP_Player_StandingRigging",
+        "triangles": 224
+      },
+      {
+        "mesh": "SHP_Player_MainSail",
+        "triangles": 2804
+      },
+      {
+        "mesh": "SHP_Player_Jib",
+        "triangles": 665
+      },
+      {
+        "mesh": "SHP_Player_Pennant",
+        "triangles": 17
+      }
+    ],
+    "helmWheel": {
+      "node": "SHP_Player_HelmWheel",
+      "axisBlender": "+Y",
+      "axisGLB": "-Z",
+      "pivotGLB": [
+        0,
+        2.041753,
+        -1.243
+      ]
+    },
+    "markers": [
+      {
+        "node": "MRK_PlayerShip_Helm",
+        "blender": [
+          0,
+          1.25,
+          1.246753
+        ],
+        "glb": [
+          0,
+          1.246753,
+          -1.25
+        ],
+        "game": [
+          0,
+          1.246753,
+          1.25
+        ]
+      },
+      {
+        "node": "MRK_PlayerShip_HelmStand",
+        "blender": [
+          0,
+          0.75,
+          1.246753
+        ],
+        "glb": [
+          0,
+          1.246753,
+          -0.75
+        ],
+        "game": [
+          0,
+          1.246753,
+          0.75
+        ]
+      },
+      {
+        "node": "MRK_PlayerShip_Mast",
+        "blender": [
+          0,
+          0.124675,
+          1.246753
+        ],
+        "glb": [
+          0,
+          1.246753,
+          -0.124675
+        ],
+        "game": [
+          0,
+          1.246753,
+          0.124675
+        ]
+      },
+      {
+        "node": "MRK_PlayerShip_Cabin",
+        "blender": [
+          0,
+          2.235,
+          1.246753
+        ],
+        "glb": [
+          0,
+          1.246753,
+          -2.235
+        ],
+        "game": [
+          0,
+          1.246753,
+          2.235
+        ]
+      },
+      {
+        "node": "MRK_PlayerShip_Boarding_PosX",
+        "blender": [
+          1.49,
+          -0.78,
+          1.246753
+        ],
+        "glb": [
+          1.49,
+          1.246753,
+          0.78
+        ],
+        "game": [
+          -1.49,
+          1.246753,
+          -0.78
+        ]
+      },
+      {
+        "node": "MRK_PlayerShip_Boarding_NegX",
+        "blender": [
+          -1.49,
+          -0.78,
+          1.246753
+        ],
+        "glb": [
+          -1.49,
+          1.246753,
+          0.78
+        ],
+        "game": [
+          1.49,
+          1.246753,
+          -0.78
+        ]
+      },
+      {
+        "node": "MRK_PlayerShip_Fishing_PosX",
+        "blender": [
+          1.42,
+          0.73,
+          1.246753
+        ],
+        "glb": [
+          1.42,
+          1.246753,
+          -0.73
+        ],
+        "game": [
+          -1.42,
+          1.246753,
+          0.73
+        ]
+      },
+      {
+        "node": "MRK_PlayerShip_Fishing_NegX",
+        "blender": [
+          -1.42,
+          0.73,
+          1.246753
+        ],
+        "glb": [
+          -1.42,
+          1.246753,
+          -0.73
+        ],
+        "game": [
+          1.42,
+          1.246753,
+          0.73
+        ]
+      },
+      {
+        "node": "MRK_PlayerShip_Companion_A",
+        "blender": [
+          -0.69,
+          -2.07,
+          1.246753
+        ],
+        "glb": [
+          -0.69,
+          1.246753,
+          2.07
+        ],
+        "game": [
+          0.69,
+          1.246753,
+          -2.07
+        ]
+      },
+      {
+        "node": "MRK_PlayerShip_Companion_B",
+        "blender": [
+          0.69,
+          -2.07,
+          1.246753
+        ],
+        "glb": [
+          0.69,
+          1.246753,
+          2.07
+        ],
+        "game": [
+          -0.69,
+          1.246753,
+          -2.07
+        ]
+      }
+    ],
+    "meshBoundsGLB": {
+      "min": [
+        -1.82093,
+        -0.69234,
+        -4.12
+      ],
+      "max": [
+        1.82093,
+        6.498,
+        4.65201
+      ]
+    }
   }
 }

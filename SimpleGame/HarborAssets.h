@@ -54,6 +54,14 @@ private:
 
 namespace HarborAssets
 {
+    struct PlayerShipAsset
+    {
+        CachedMesh ship;
+        Vec3 helm{}, helmStand{};
+        std::array<Vec3, 2> companions{};
+        std::array<Vec2, 2> cabinBounds{}, helmBaseBounds{};
+    };
+
     struct PirateShipAsset
     {
         CachedMesh ship, chest;
@@ -73,6 +81,7 @@ namespace HarborAssets
     std::shared_ptr<const HarborModel> Monster(unsigned id);
     std::shared_ptr<const HarborModel> Marine(const std::string& id);
     std::shared_ptr<const HarborModel> Player();
+    const PlayerShipAsset& PlayerShip();
     std::shared_ptr<const HarborModel> PirateCrew(unsigned index);
     const PirateShipAsset& PirateShip();
     std::shared_ptr<const IslandAsset> Island(unsigned id);

@@ -1,4 +1,11 @@
-# 해적선과 섬 지형
+# 선박과 섬 지형
+
+## 플레이어 첫 배
+
+- `Harbor_PlayerShip.blend`에는 편집용 메시, 항해 미리보기, 갑판 확인 장면이 있습니다. `Ships/SHP_Player_StarterSloop.glb`에는 청록 선체와 아이보리 돛을 갖춘 8m 플레이어 소형 돛단배가 들어 있습니다.
+- 선체, 갑판, 선실, 갑판 부속, 타륜 받침과 타륜, 돛대, 밧줄, 주돛, 앞돛, 깃발을 11개 메시로 나눴습니다. 타륜 `SHP_Player_HelmWheel`에는 회전축 중심 피벗이 있습니다.
+- 선박 원점은 선체 중심 수면입니다. 갑판 높이는 기존 `ShipDeck` 규격인 약 1.247m입니다. 타륜과 조종 자리, 승하선, 낚시, 동료 배치 기준점은 GLB 노드이며 `SeafaringCatalog.json`의 `playerShip`에 좌표가 들어 있습니다. 갑판 확인 장면에서 녹색은 승하선, 파란색은 낚시, 황동색은 조종 자리입니다.
+- [항해 미리보기](Preview/Player_StarterSloop.png)와 [갑판 미리보기](Preview/Player_StarterSloop_Deck.png)를 볼 수 있습니다.
 
 ## 해적 조우
 

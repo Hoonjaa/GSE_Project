@@ -340,11 +340,11 @@ void NpcSystem::Update(
         const bool ready = follower.ready;
         if (aboard)
         {
-            const Vec3 local = {i % 2 ? .65f : -.65f, ShipDeck::Height(), -1.1f - float(i / 2) * .6f};
+            const auto local = ShipDeck::Companion(i);
             follower.position = ship;
             const auto d = ShipDeck::ToWorld(local, heading);
             follower.position.Move(d.x, d.z);
-            follower.height = ShipDeck::Height() + .03f;
+            follower.height = local.y + .03f;
             follower.ready = true;
         }
         else

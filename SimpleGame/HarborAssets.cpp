@@ -148,6 +148,54 @@ namespace
         return {-position.x, position.y, -position.z};
     }
 
+    CachedMesh ShipMesh(const Glb::Asset& source, const Json& meshes, const char* key)
+    {
+        Mesh ship;
+        for (const auto& name : MeshNames(meshes))
+        {
+            for (auto vertex : source.parts.at(name).vertices)
+            {
+                vertex.position = FaceGameForward(vertex.position);
+                ship.push_back(vertex);
+            }
+        }
+        if (ship.empty())
+        {
+            throw std::runtime_error("missing ship geometry");
+        }
+        return CachedMesh(std::move(ship), key);
+    }
+
+    std::array<Vec2, 2> DeckBounds(const Mesh& part, float deckHeight)
+    {
+        // Use the lower footprint of the fittings at deck level.
+        const float top = deckHeight + .2f;
+        const auto base = std::find_if(
+            part.begin(),
+            part.end(),
+            [top](const Vertex& vertex)
+            {
+                return vertex.position.y <= top;
+            });
+        if (base == part.end())
+        {
+            throw std::runtime_error("missing deck obstacle geometry");
+        }
+        const auto start = FaceGameForward(base->position);
+        Vec2 low = {start.x, start.z}, high = low;
+        for (auto vertex = base; vertex != part.end(); ++vertex)
+        {
+            if (vertex->position.y > top)
+            {
+                continue;
+            }
+            const auto p = FaceGameForward(vertex->position);
+            low = {(std::min)(low.x, p.x), (std::min)(low.y, p.z)};
+            high = {(std::max)(high.x, p.x), (std::max)(high.y, p.z)};
+        }
+        return {{low, high}};
+    }
+
     std::vector<Vec2> DeckHull(const Mesh& deck)
     {
         std::vector<Vec2> points;
@@ -468,6 +516,41 @@ std::shared_ptr<const HarborModel> HarborAssets::PirateCrew(unsigned index)
         });
 }
 
+const HarborAssets::PlayerShipAsset& HarborAssets::PlayerShip()
+{
+    static const PlayerShipAsset data = []
+    {
+        try
+        {
+            auto& assets = Assets();
+            const auto& entry = assets.seafaring.at("playerShip");
+            const auto source = assets.Read(entry, L"Seafaring\\");
+            const auto marker = [&](const char* name)
+            {
+                return FaceGameForward(source->markers.at(name));
+            };
+
+            PlayerShipAsset result;
+            result.helm = marker("MRK_PlayerShip_Helm");
+            result.helmStand = marker("MRK_PlayerShip_HelmStand");
+            result.companions = {{marker("MRK_PlayerShip_Companion_A"), marker("MRK_PlayerShip_Companion_B")}};
+            const float deckHeight = result.helmStand.y;
+            result.cabinBounds = DeckBounds(source->parts.at("SHP_Player_Cabin").vertices, deckHeight);
+            result.helmBaseBounds = DeckBounds(source->parts.at("SHP_Player_HelmStand").vertices, deckHeight);
+            result.ship = ShipMesh(*source, entry.at("meshes"), "glb_player_starter_sloop");
+            Diagnostics::Get().Event("asset_loaded id=glb_player_starter_sloop");
+            return result;
+        }
+        catch (const std::exception& error)
+        {
+            Diagnostics::Get().Event(
+                std::string("asset_fallback id=glb_player_starter_sloop reason=") + error.what());
+            return PlayerShipAsset{};
+        }
+    }();
+    return data;
+}
+
 const HarborAssets::PirateShipAsset& HarborAssets::PirateShip()
 {
     static const PirateShipAsset data = []
@@ -479,21 +562,12 @@ const HarborAssets::PirateShipAsset& HarborAssets::PirateShip()
             const auto& pirate = assets.seafaring.at("pirates");
             const auto& entry = pirate.at("ship");
             const auto source = assets.Read(entry, L"Seafaring\\");
-            Mesh hull;
-            for (const auto& name : MeshNames(entry.at("meshes")))
-            {
-                for (auto vertex : source->parts.at(name).vertices)
-                {
-                    vertex.position = FaceGameForward(vertex.position);
-                    hull.push_back(vertex);
-                }
-            }
             result.loot = FaceGameForward(source->markers.at("MRK_Pirate_LootChest"));
             result.crew = {
                 {FaceGameForward(source->markers.at("MRK_Pirate_Crew_PosX")),
                  FaceGameForward(source->markers.at("MRK_Pirate_Crew_NegX"))}};
             result.deckHull = DeckHull(source->parts.at("SHP_Pirate_Deck").vertices);
-            result.ship = CachedMesh(std::move(hull), "glb_pirate_cutter");
+            result.ship = ShipMesh(*source, entry.at("meshes"), "glb_pirate_cutter");
             const auto& chest = pirate.at("props").at("PRP_Pirate_LootChest");
             const auto prop = assets.Read(chest, L"Seafaring\\");
             result.chest = prop->Combine({chest.at("mesh").get<std::string>()}, "glb_pirate_chest");

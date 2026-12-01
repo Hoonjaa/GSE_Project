@@ -117,9 +117,8 @@ private:
     int m_viewWidth = 1280, m_viewHeight = 800;
     WorldPosition m_camera;
     ActorId m_actorsRoot = NoActor, m_playerActor = NoActor, m_shipActor = NoActor;
-    ActorId m_playerBody = NoActor, m_shipBody = NoActor, m_shadow = NoActor, m_wake = NoActor,
-            m_harbor = NoActor;
-    ActorId m_playerMarker = NoActor, m_wheel = NoActor, m_deckSlash = NoActor, m_fishingRod = NoActor;
+    ActorId m_playerBody = NoActor, m_shadow = NoActor, m_wake = NoActor, m_harbor = NoActor;
+    ActorId m_playerMarker = NoActor, m_deckSlash = NoActor, m_fishingRod = NoActor;
     bool m_grid = false;
     float m_zoom = 30, m_time = 0;
     double m_frameAverage = 1.0 / 60;

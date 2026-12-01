@@ -51,7 +51,7 @@ namespace
         CachedMesh m_sword, m_rod;
     };
 
-    Mesh Ship()
+    Mesh FallbackShip()
     {
         Mesh m;
         const Vec3 top[] = {
@@ -96,6 +96,26 @@ namespace
         Triangle(m, {0, 5.0f, 0}, {.9f, 4.82f, 0}, {0, 4.6f, 0}, {.96f, .58f, .24f});
         Box(m, {-.46f, .6f, .65f}, {.92f, .48f, .65f}, {.21f, .40f, .43f});
         return m;
+    }
+
+    Mesh FallbackWheel()
+    {
+        Mesh mesh;
+        Box(mesh, {-.05f, 0, -.05f}, {.1f, .8f, .1f}, {.39f, .22f, .12f});
+        for (int i = 0; i < 16; ++i)
+        {
+            const float a = i * 2 * Pi / 16, b = (i + 1) * 2 * Pi / 16;
+            Quad(
+                mesh,
+                {.32f * std::cos(a), .8f + .32f * std::sin(a), 0},
+                {.32f * std::cos(b), .8f + .32f * std::sin(b), 0},
+                {.26f * std::cos(b), .8f + .26f * std::sin(b), 0},
+                {.26f * std::cos(a), .8f + .26f * std::sin(a), 0},
+                Gold);
+        }
+        Box(mesh, {-.3f, .77f, -.025f}, {.6f, .06f, .05f}, Gold);
+        Box(mesh, {-.03f, .5f, -.025f}, {.06f, .6f, .05f}, Gold);
+        return mesh;
     }
 
     Mesh Character(Color coat)
@@ -166,23 +186,26 @@ void Prototype::CreateActors()
                      Vec3{1, 1, 1},
                      "항적")
                  .Id();
-    m_shipBody = m_scene
-                     .Create<ScaledMeshActor>(
-                         m_shipActor,
-                         CachedMesh(
-                             []
-                             {
-                                 Mesh mesh = Ship();
-                                 for (auto& vertex : mesh)
-                                 {
-                                     vertex.position.z += .125f;
-                                 }
-                                 return mesh;
-                             }(),
-                             "ship_centered"),
-                         Vec3{1, 1, 1},
-                         "선체")
-                     .Id();
+    const auto& ship = HarborAssets::PlayerShip();
+    if (ship.ship)
+    {
+        m_scene.Create<MeshActor>(m_shipActor, ship.ship, "8m 소형 돛단배 모델");
+    }
+    else
+    {
+        auto mesh = FallbackShip();
+        for (auto& vertex : mesh)
+        {
+            vertex.position.z += .125f;
+        }
+
+        const float scale = ShipDeck::Scale();
+        m_scene.Create<ScaledMeshActor>(
+            m_shipActor, CachedMesh(std::move(mesh), "ship_centered"), Vec3{scale, scale, scale}, "선체");
+
+        const auto wheel = MeshCache::LoadOrCreate("ship_wheel_v1", FallbackWheel);
+        m_scene.Create<MeshActor>(m_shipActor, wheel, "타륜").transform.position = ShipDeck::Helm();
+    }
 
     m_playerActor = m_scene.Create<WorldActor>(m_actorsRoot, "플레이어").Id();
     Disc(marker, {0, 0, 0}, .23f, Gold, 24);
@@ -221,29 +244,6 @@ void Prototype::CreateActors()
         m_scene.Create<MeshActor>(m_playerBody, CachedMesh(std::move(sword), "equipped_sword"), "장착 무기");
     }
 
-    const auto wheel = MeshCache::LoadOrCreate(
-        "ship_wheel_v1",
-        []
-        {
-            Mesh mesh;
-            Box(mesh, {-.05f, 0, -.05f}, {.1f, .8f, .1f}, {.39f, .22f, .12f});
-            for (int i = 0; i < 16; ++i)
-            {
-                const float a = i * 2 * Pi / 16, b = (i + 1) * 2 * Pi / 16;
-                Quad(
-                    mesh,
-                    {.32f * std::cos(a), .8f + .32f * std::sin(a), 0},
-                    {.32f * std::cos(b), .8f + .32f * std::sin(b), 0},
-                    {.26f * std::cos(b), .8f + .26f * std::sin(b), 0},
-                    {.26f * std::cos(a), .8f + .26f * std::sin(a), 0},
-                    Gold);
-            }
-            Box(mesh, {-.3f, .77f, -.025f}, {.6f, .06f, .05f}, Gold);
-            Box(mesh, {-.03f, .5f, -.025f}, {.06f, .6f, .05f}, Gold);
-            return mesh;
-        });
-    m_wheel = m_scene.Create<MeshActor>(m_shipActor, wheel, "타륜").Id();
-    m_scene.Find(m_wheel)->transform.position = ShipDeck::Helm();
     const auto slash = MeshCache::LoadOrCreate(
         "deck_slash_v1",
         []
@@ -307,8 +307,7 @@ void Prototype::PrepareActors()
     ship.transform.rotation = m_player.ShipHeading();
     ship.visible = m_state.economy.HasShip() && m_world.IsActive(ship.location);
     ship.enabled = ship.visible;
-    const float shipScale = EconomyRules::SailboatLength / 3.85f;
-    m_scene.Get<ScaledMeshActor>(m_shipBody)->scale = {shipScale, shipScale, shipScale};
+    const float shipScale = ShipDeck::Scale();
     m_scene.Get<ScaledMeshActor>(m_wake)->scale = {shipScale, 1, shipScale};
     m_scene.Get<ScaledMeshActor>(m_shadow)->scale = {
         EconomyRules::SailboatLength * (1.7f / 3.85f) / 3,

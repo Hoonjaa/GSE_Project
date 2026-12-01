@@ -17,6 +17,7 @@ namespace ShipDeck
     float HalfBeam();
     Vec3 Helm();
     Vec3 HelmStand();
+    Vec3 Companion(unsigned index);
     bool Walkable(Vec3 point);
     bool NearEdge(Vec3 point);
     bool ClearAttack(Vec3 from, Vec3 to);
