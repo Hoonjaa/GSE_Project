@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "IslandLayout.h"
+#include "HarborAssets.h"
+#include "Diagnostics.h"
 #include <algorithm>
 #include <cmath>
 #include <queue>
@@ -12,10 +14,160 @@ namespace
             MapCatalog::MinimumIslandGap,
         "Sector spacing must preserve the minimum shoreline gap.");
     constexpr float Pi = 3.14159265359f;
+    constexpr float LandLevel = .55f;
+    constexpr int Side = IslandLayout::Size;
+
+    struct SurfaceSample
+    {
+        bool present = false;
+        float height = 0;
+        Color color{};
+    };
+
+    struct IslandTemplate
+    {
+        std::array<SurfaceSample, Side * Side> land{}, shoals{};
+        float cell = 1;
+        Vec3 harbor{};
+    };
 
     float Cross(Vec2 a, Vec2 b, Vec2 c)
     {
         return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    }
+
+    void SampleSurface(const Mesh& mesh, float cell, std::array<SurfaceSample, Side * Side>& surface)
+    {
+        const float origin = -Side * cell * .5f;
+        const auto grid = [&](float position)
+        {
+            return (std::max)(0, (std::min)(Side - 1, int(std::floor((position - origin) / cell))));
+        };
+        for (size_t i = 0; i + 2 < mesh.size(); i += 3)
+        {
+            const auto& a = mesh[i];
+            const auto& b = mesh[i + 1];
+            const auto& c = mesh[i + 2];
+            const Vec2 A{a.position.x, a.position.z}, B{b.position.x, b.position.z},
+                C{c.position.x, c.position.z};
+            const float area = Cross(A, B, C);
+            if (std::abs(area) < 1e-6f)
+            {
+                continue;
+            }
+            const int left = grid((std::min)({A.x, B.x, C.x})), right = grid((std::max)({A.x, B.x, C.x}));
+            const int top = grid((std::min)({A.y, B.y, C.y})), bottom = grid((std::max)({A.y, B.y, C.y}));
+            for (int z = top; z <= bottom; ++z)
+            {
+                for (int x = left; x <= right; ++x)
+                {
+                    const Vec2 p{origin + (x + .5f) * cell, origin + (z + .5f) * cell};
+                    const float u = Cross(p, B, C) / area, v = Cross(A, p, C) / area, w = 1 - u - v;
+                    if (u < -1e-5f || v < -1e-5f || w < -1e-5f)
+                    {
+                        continue;
+                    }
+                    auto& sample = surface[z * Side + x];
+                    const float height = u * a.position.y + v * b.position.y + w * c.position.y;
+                    if (!sample.present || sample.height < height)
+                    {
+                        sample.present = true;
+                        sample.height = height;
+                        sample.color = {
+                            u * a.color.r + v * b.color.r + w * c.color.r,
+                            u * a.color.g + v * b.color.g + w * c.color.g,
+                            u * a.color.b + v * b.color.b + w * c.color.b};
+                    }
+                }
+            }
+        }
+    }
+
+    const IslandTemplate* ImportedIsland(IslandShape shape)
+    {
+        static std::map<IslandShape, std::unique_ptr<IslandTemplate>> templates;
+        auto inserted = templates.emplace(shape, nullptr);
+        if (inserted.second)
+        {
+            const auto model = HarborAssets::Island(static_cast<unsigned>(shape));
+            if (model)
+            {
+                float extent = 0;
+                for (const auto* mesh : {&model->land, &model->shoals})
+                {
+                    for (const auto& v : *mesh)
+                    {
+                        extent = (std::max)({extent, std::abs(v.position.x), std::abs(v.position.z)});
+                    }
+                }
+                if (extent > 0)
+                {
+                    auto result = std::make_unique<IslandTemplate>();
+                    result->cell = extent * 2.05f / Side;
+                    result->harbor = model->harbor;
+                    SampleSurface(model->land, result->cell, result->land);
+                    SampleSurface(model->shoals, result->cell, result->shoals);
+                    inserted.first->second = std::move(result);
+                }
+            }
+        }
+        return inserted.first->second.get();
+    }
+
+    void ClipTriangle(Mesh& mesh, Vec3 a, Vec3 b, Vec3 c, float size, Color color)
+    {
+        std::array<Vec3, 8> points{{a, b, c}}, next{};
+        size_t count = 3;
+        for (int edge = 0; edge < 4 && count; ++edge)
+        {
+            const auto coordinate = [edge](Vec3 p)
+            {
+                return edge < 2 ? p.x : p.z;
+            };
+            const float bound = edge % 2 ? size : 0.f;
+            const auto inside = [&](Vec3 p)
+            {
+                return edge % 2 ? coordinate(p) <= bound : coordinate(p) >= bound;
+            };
+            size_t used = 0;
+            Vec3 prev = points[count - 1];
+            for (size_t i = 0; i < count; ++i)
+            {
+                const auto p = points[i];
+                const bool prevInside = inside(prev), currentInside = inside(p);
+                if (prevInside != currentInside)
+                {
+                    const float t = (bound - coordinate(prev)) / (coordinate(p) - coordinate(prev));
+                    if (t > 0 && t < 1)
+                    {
+                        Vec3 cut{
+                            prev.x + (p.x - prev.x) * t,
+                            prev.y + (p.y - prev.y) * t,
+                            prev.z + (p.z - prev.z) * t};
+                        if (edge < 2)
+                        {
+                            cut.x = bound;
+                        }
+                        else
+                        {
+                            cut.z = bound;
+                        }
+                        next[used++] = cut;
+                    }
+                }
+                if (currentInside)
+                {
+                    next[used++] = p;
+                }
+                prev = p;
+            }
+            points = next;
+            count = used;
+        }
+        for (size_t i = 1; i + 1 < count; ++i)
+        {
+            Geometry::Triangle(mesh, points[0], points[i], points[i + 1], color);
+        }
     }
 
     float Width(std::vector<Vec2> points)
@@ -151,12 +303,25 @@ IslandDescriptor IslandGeneration::Describe(IslandKey key)
     return d;
 }
 
-IslandLayout::IslandLayout(IslandDescriptor descriptor)
+IslandLayout::IslandLayout(IslandDescriptor descriptor) : IslandLayout(descriptor, true)
+{
+}
+
+IslandLayout::IslandLayout(IslandDescriptor descriptor, bool useImportedTerrain)
     : m_info(descriptor), m_land(Size * Size, 0), m_village(Size * Size, 0), m_blocked(Size * Size, 0)
 {
     std::vector<Vec2> corners;
     const unsigned rotation =
         m_info.starter ? 0 : static_cast<unsigned>(IslandGeneration::Mix(m_info.seed + 4) % 4);
+    const auto* imported = useImportedTerrain ? ImportedIsland(m_info.shape) : nullptr;
+    std::vector<float> modelHeights;
+    if (imported)
+    {
+        modelHeights.resize(Side * Side);
+        m_landColors.resize(Side * Side);
+        m_shoalColors.resize(Side * Side);
+        m_shoals.resize(Side * Side);
+    }
     const float phase = static_cast<float>(IslandGeneration::Mix(m_info.seed + 5) % 6283) / 1000.f;
     for (int z = 0; z < Size; ++z)
     {
@@ -169,7 +334,28 @@ IslandLayout::IslandLayout(IslandDescriptor descriptor)
                 X = -Z;
                 Z = previous;
             }
-            if (!Shape(m_info.shape, X, Z, phase))
+            if (imported)
+            {
+                int sourceX = x, sourceZ = z;
+                for (unsigned r = 0; r < rotation; ++r)
+                {
+                    const int previous = sourceX;
+                    sourceX = Side - 1 - sourceZ;
+                    sourceZ = previous;
+                }
+                const int source = sourceZ * Side + sourceX, target = z * Side + x;
+                const auto& land = imported->land[source];
+                const auto& shoal = imported->shoals[source];
+                m_shoals[target] = shoal.present;
+                m_shoalColors[target] = shoal.color;
+                if (!land.present)
+                {
+                    continue;
+                }
+                m_landColors[target] = land.color;
+                modelHeights[target] = (std::max)(0.f, land.height);
+            }
+            else if (!Shape(m_info.shape, X, Z, phase))
             {
                 continue;
             }
@@ -185,6 +371,11 @@ IslandLayout::IslandLayout(IslandDescriptor descriptor)
     }
     if (!m_landCells)
     {
+        if (imported)
+        {
+            *this = IslandLayout(descriptor, false);
+            return;
+        }
         throw std::runtime_error("Island generator produced empty land.");
     }
     if (m_info.width < MapCatalog::MinimumIslandSize || m_info.width > MapCatalog::MaximumIslandSize)
@@ -193,6 +384,19 @@ IslandLayout::IslandLayout(IslandDescriptor descriptor)
     }
     // Maximal distance between hull vertices, including shoreline tile corners.
     m_cellSize = m_info.width / Width(std::move(corners));
+    Vec3 harbor{};
+    if (imported)
+    {
+        harbor = imported->harbor;
+        for (unsigned r = 0; r < rotation; ++r)
+        {
+            const float previous = harbor.x;
+            harbor.x = harbor.z;
+            harbor.z = -previous;
+        }
+        harbor.x *= m_cellSize / imported->cell;
+        harbor.z *= m_cellSize / imported->cell;
+    }
 
     // This is the conservative radius used by sector spacing, not the island size metric.
     for (int i = 0; i < Size * Size; ++i)
@@ -267,7 +471,8 @@ IslandLayout::IslandLayout(IslandDescriptor descriptor)
             {
                 continue;
             }
-            const float score = p.x - std::abs(p.z) * .7f;
+            const float score =
+                imported ? -std::hypot(p.x - harbor.x, p.z - harbor.z) : p.x - std::abs(p.z) * .7f;
             if (score > best)
             {
                 best = score;
@@ -276,13 +481,22 @@ IslandLayout::IslandLayout(IslandDescriptor descriptor)
             }
         }
     }
+    if (imported && best == -1e9f)
+    {
+        Diagnostics::Get().Event(
+            "island_layout_fallback reason=harbor_access shape=" +
+            std::to_string(static_cast<int>(m_info.shape)));
+        *this = IslandLayout(descriptor, false);
+        return;
+    }
     m_pierStart = Center(shore);
     // Connected town flood: its actual land-cell area is never above 20%.
     std::queue<int> village;
     village.push(shore);
     m_village[shore] = 1;
     m_villageCells = 1;
-    const size_t cap = m_landCells / 5; // Integer form of the confirmed 20% cap.
+    // On fragmented islands, keep an exploration area on the connected harbor island.
+    const size_t cap = imported ? (std::min)(m_landCells / 5, largest.size() * 3 / 5) : m_landCells / 5;
     while (!village.empty() && m_villageCells < cap)
     {
         const int cell = village.front();
@@ -297,6 +511,32 @@ IslandLayout::IslandLayout(IslandDescriptor descriptor)
             m_village[z * Size + x] = 1;
             ++m_villageCells;
             village.push(z * Size + x);
+        }
+    }
+    if (imported)
+    {
+        m_groundCorners.assign((Side + 1) * (Side + 1), LandLevel);
+        for (int z = 1; z < Side; ++z)
+        {
+            for (int x = 1; x < Side; ++x)
+            {
+                const int neighbors[]{
+                    z * Side + x,
+                    (z - 1) * Side + x,
+                    z * Side + x - 1,
+                    (z - 1) * Side + x - 1};
+                float sum = 0;
+                bool interior = true;
+                for (int i : neighbors)
+                {
+                    interior &= m_land[i] != 0 && m_village[i] == 0;
+                    sum += modelHeights[i];
+                }
+                if (interior)
+                {
+                    m_groundCorners[z * (Side + 1) + x] += .25f * sum * m_cellSize / imported->cell;
+                }
+            }
         }
     }
     Vec3 mean = {};
@@ -355,6 +595,14 @@ IslandLayout::IslandLayout(IslandDescriptor descriptor)
     }
     if (sites.size() < 2)
     {
+        if (imported)
+        {
+            Diagnostics::Get().Event(
+                "island_layout_fallback reason=service_plots shape=" +
+                std::to_string(static_cast<int>(m_info.shape)));
+            *this = IslandLayout(descriptor, false);
+            return;
+        }
         throw std::runtime_error("Village cannot fit two service plots.");
     }
     m_shipyard = sites.front();
@@ -446,7 +694,9 @@ int IslandLayout::Index(float x, float z) const
 
 Vec3 IslandLayout::Center(int i) const
 {
-    return {Origin() + (i % Size + .5f) * m_cellSize, .55f, Origin() + (i / Size + .5f) * m_cellSize};
+    const float x = Origin() + (i % Size + .5f) * m_cellSize;
+    const float z = Origin() + (i / Size + .5f) * m_cellSize;
+    return {x, GroundHeight(x, z), z};
 }
 
 bool IslandLayout::CellLand(int x, int z) const
@@ -463,6 +713,24 @@ bool IslandLayout::Land(float x, float z) const
 {
     const int i = Index(x, z);
     return i >= 0 && m_land[i] != 0;
+}
+
+float IslandLayout::GroundHeight(float x, float z) const
+{
+    if (m_groundCorners.empty())
+    {
+        return LandLevel;
+    }
+    const int index = Index(x, z);
+    if (index < 0 || !m_land[index])
+    {
+        return LandLevel;
+    }
+    const int col = index % Side, row = index / Side, corner = row * (Side + 1) + col;
+    const auto& h = m_groundCorners;
+    const float a = h[corner], b = h[corner + 1], c = h[corner + Side + 2], d = h[corner + Side + 1];
+    const float u = (x - Origin()) / m_cellSize - col, v = (z - Origin()) / m_cellSize - row;
+    return u >= v ? a + (b - a) * u + (c - b) * v : a + (c - d) * u + (d - a) * v;
 }
 
 bool IslandLayout::Village(float x, float z) const
@@ -569,7 +837,9 @@ void IslandLayout::AppendTerrain(Mesh& mesh, Vec3 offset, float chunkSize) const
     {
         for (int x = 0; x < Size; ++x)
         {
-            if (!CellLand(x, z))
+            const bool land = CellLand(x, z);
+            const int cell = z * Size + x;
+            if (!land && (m_shoals.empty() || !m_shoals[cell]))
             {
                 continue;
             }
@@ -580,14 +850,51 @@ void IslandLayout::AppendTerrain(Mesh& mesh, Vec3 offset, float chunkSize) const
             {
                 continue;
             }
+            if (!land)
+            {
+                constexpr float waterTint = -.02f;
+                Quad(
+                    mesh,
+                    {l, waterTint, t},
+                    {r, waterTint, t},
+                    {r, waterTint, b},
+                    {l, waterTint, b},
+                    m_shoalColors[cell]);
+                continue;
+            }
             const bool coast =
                 !CellLand(x - 1, z) || !CellLand(x + 1, z) || !CellLand(x, z - 1) || !CellLand(x, z + 1);
             const float variation = (IslandGeneration::Mix(m_info.seed ^ (z * Size + x)) % 9) * .004f;
-            const Color color =
-                m_village[z * Size + x]
-                    ? Color{.84f, .75f, .52f}
-                    : (coast ? Color{.89f, .80f, .57f} : Color{.43f + variation, .64f + variation, .30f});
-            Quad(mesh, {l, .55f, t}, {r, .55f, t}, {r, .55f, b}, {l, .55f, b}, color);
+            Color color = coast ? Color{.89f, .80f, .57f} : Color{.43f + variation, .64f + variation, .30f};
+            if (m_village[cell])
+            {
+                color = {.84f, .75f, .52f};
+            }
+            else if (!m_landColors.empty())
+            {
+                color = m_landColors[cell];
+            }
+            if (m_groundCorners.empty())
+            {
+                Quad(mesh, {l, LandLevel, t}, {r, LandLevel, t}, {r, LandLevel, b}, {l, LandLevel, b}, color);
+            }
+            else
+            {
+                const int corner = z * (Side + 1) + x;
+                const auto& h = m_groundCorners;
+                const Vec3 a{X, h[corner], Z}, B{X + m_cellSize, h[corner + 1], Z};
+                const Vec3 c{X + m_cellSize, h[corner + Side + 2], Z + m_cellSize};
+                const Vec3 d{X, h[corner + Side + 1], Z + m_cellSize};
+                if (X >= 0 && Z >= 0 && X + m_cellSize <= chunkSize && Z + m_cellSize <= chunkSize)
+                {
+                    Quad(mesh, a, B, c, d, color);
+                }
+                else
+                {
+                    ClipTriangle(mesh, a, B, c, chunkSize, color);
+                    ClipTriangle(mesh, a, c, d, chunkSize, color);
+                }
+            }
             if (!CellLand(x - 1, z) && X >= 0 && X < chunkSize)
             {
                 Quad(mesh, {X, 0, t}, {X, .55f, t}, {X, .55f, b}, {X, 0, b}, {.77f, .69f, .47f});

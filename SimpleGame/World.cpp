@@ -544,6 +544,17 @@ const IslandLayout* World::CurrentIsland(const WorldPosition& p) const
     return chunk->island->Land(q.x, q.z) || chunk->island->Dock(q.x, q.z) ? chunk->island.get() : nullptr;
 }
 
+float World::GroundHeight(const WorldPosition& position) const
+{
+    const auto* island = CurrentIsland(position);
+    if (!island)
+    {
+        return .55f;
+    }
+    const auto local = position.RelativeTo(island->Info().center);
+    return island->GroundHeight(local.x, local.z);
+}
+
 void World::Visit(const WorldPosition& p)
 {
     const auto* layout = CurrentIsland(p);

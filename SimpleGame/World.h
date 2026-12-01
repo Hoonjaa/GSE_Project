@@ -62,6 +62,7 @@ public:
     }
 
     const IslandLayout* CurrentIsland(const WorldPosition& position) const;
+    float GroundHeight(const WorldPosition& position) const;
     WorldPosition StartSpawn() const;
     WorldPosition StartShip(float length = 8) const;
     WorldPosition ShipyardMooring(IslandKey key, float length) const;

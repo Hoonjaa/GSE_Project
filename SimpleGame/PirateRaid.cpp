@@ -7,11 +7,9 @@
 
 namespace
 {
-    constexpr Vec3 Chest = {.65f, PirateDeck::Height + .02f, .4f};
-
     Vec3 Start(int index)
     {
-        return {index % 2 ? .65f : -.65f, PirateDeck::Height, -1.1f};
+        return HarborAssets::PirateShip().crew[index % 2];
     }
 
     WorldPosition Offset(WorldPosition p, Vec3 local, float heading)
@@ -87,11 +85,11 @@ PirateRaid::PirateRaid(
     {
         m_ships[i].actor = ships[i];
         m_ships[i].chest = m_scene.Create<MeshActor>(ships[i], chest, "해적선 약탈 상자").Id();
-        m_scene.Find(m_ships[i].chest)->transform.position = Chest;
+        m_scene.Find(m_ships[i].chest)->transform.position = HarborAssets::PirateShip().loot;
     }
-    for (auto& crew : m_crew)
+    for (unsigned i = 0; i < m_crew.size(); ++i)
     {
-        crew.actor = m_scene.Create<BoardingPirateActor>(root, body, sword).Id();
+        m_crew[i].actor = m_scene.Create<BoardingPirateActor>(root, body, sword, i % 2).Id();
     }
     auto warmup = ShipDeck::HelmStand();
     ShipDeck::Chase(warmup, warmup, 0);
@@ -128,6 +126,7 @@ void PirateRaid::Reset()
         m_crew[i].actor = actor;
         Pirate(i)->health = 30;
         Pirate(i)->swing = 0;
+        Pirate(i)->animation.Play("Idle");
         Pirate(i)->visible = false;
     }
 }
@@ -162,6 +161,7 @@ void PirateRaid::Attach(int i, const WorldPosition& ownShip, float heading)
         auto& crew = m_crew[n];
         crew.stage = 1;
         crew.crossing = -(n % 2) * .4f;
+        Pirate(n)->animation.Play("Jump");
         const auto p = Offset(Ship(i)->location, Start(n), Ship(i)->transform.rotation);
         crew.local = ShipDeck::ClosestBoardingPoint(ShipDeck::ToLocal(p.RelativeTo(ownShip), heading));
     }
@@ -228,6 +228,10 @@ void PirateRaid::Update(float dt, float heading, const RaidPlayer& player)
         auto& vessel = m_ships[i];
         if (!vessel.attached || vessel.finished)
         {
+            for (int n = i * 2; !vessel.finished && n < i * 2 + 2; ++n)
+            {
+                Pirate(n)->animation.Advance(dt);
+            }
             continue;
         }
         // The pirate vessel keeps its world pose at contact; only boarded crew follow our deck.
@@ -262,6 +266,10 @@ void PirateRaid::Update(float dt, float heading, const RaidPlayer& player)
             actor->swing = (std::max)(0.f, actor->swing - dt);
             if (crew.stage == 1)
             {
+                if (crew.crossing >= 0)
+                {
+                    actor->animation.Advance(dt);
+                }
                 crew.crossing += dt / 1.2f;
                 if (crew.crossing >= 1)
                 {
@@ -272,15 +280,22 @@ void PirateRaid::Update(float dt, float heading, const RaidPlayer& player)
             }
             if (crew.stage != 2 || !player.ownDeck)
             {
+                if (crew.stage == 2)
+                {
+                    actor->animation.Move(dt, false);
+                }
                 continue;
             }
             const float dx = player.deck.x - crew.local.x, dz = player.deck.z - crew.local.z;
             actor->transform.rotation = heading + std::atan2(dx, -dz);
             const float distance = std::hypot(dx, dz);
+            const auto before = crew.local;
             if (distance > .8f)
             {
                 ShipDeck::Chase(crew.local, player.deck, dt * 2.6f);
             }
+            const float moved = std::hypot(crew.local.x - before.x, crew.local.z - before.z);
+            actor->animation.Move(dt, moved > .001f, false, dt > 0 ? moved / dt : 0);
             crew.cooldown -= dt;
             if (distance <= 1.05f && ShipDeck::ClearAttack(crew.local, player.deck) && crew.cooldown <= 0)
             {
@@ -342,15 +357,21 @@ void PirateRaid::Prepare(const WorldPosition& camera, const WorldPosition& ownSh
         const auto& crew = m_crew[i];
         const auto* ship = Ship(i / 2);
         auto* actor = Pirate(i);
-        float height = PirateDeck::Height;
-        auto position = Offset(ship->location, Start(i), ship->transform.rotation);
+        const auto start = Start(i);
+        float height = start.y;
+        auto position = Offset(ship->location, start, ship->transform.rotation);
         if (crew.stage == 1)
         {
             const float t = (std::max)(0.f, (std::min)(1.f, crew.crossing));
             const auto destination = Offset(ownShip, crew.local, heading);
             const auto d = destination.RelativeTo(position);
             position.Move(d.x * t, d.z * t);
-            height += (ShipDeck::Height() - PirateDeck::Height) * t + std::sin(t * 3.14159265f) * .6f;
+            height += (ShipDeck::Height() - start.y) * t;
+            // Imported crew use their authored airborne pose during the transfer.
+            if (!actor->animation)
+            {
+                height += std::sin(t * 3.14159265f) * .6f;
+            }
         }
         else if (crew.stage == 2)
         {
@@ -413,7 +434,8 @@ bool PirateRaid::Loot(int i, Vec3 local)
         return false;
     }
     auto& ship = m_ships[i];
-    if (ship.looted || std::hypot(local.x - Chest.x, local.z - Chest.z) > 1.2f)
+    const auto chest = HarborAssets::PirateShip().loot;
+    if (ship.looted || std::hypot(local.x - chest.x, local.z - chest.z) > 1.2f)
     {
         return false;
     }

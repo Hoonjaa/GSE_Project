@@ -58,6 +58,7 @@ public:
 
 private:
     void CreateActors();
+    void UpdatePlayerModel(float dt, float speed);
     void PrepareActors();
     void CreateMapSystems();
     int LoadRadius(float zoom) const;

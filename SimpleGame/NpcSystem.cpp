@@ -357,7 +357,7 @@ void NpcSystem::Update(
                 goal = player;
             }
             MoveFollower(follower, goal, dt);
-            follower.height = .55f;
+            follower.height = m_world.GroundHeight(follower.position);
         }
         auto* actor = m_scene.Get<QuestNpcActor>(follower.actor);
         const auto delta = follower.position.RelativeTo(previous);

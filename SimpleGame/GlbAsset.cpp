@@ -11,6 +11,7 @@
 #endif
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <fstream>
 #include <stdexcept>
 
@@ -214,7 +215,10 @@ namespace
         tracks.push_back(std::move(track));
     }
 
-    std::shared_ptr<Glb::Rig> ReadRig(const cgltf_data& data, const cgltf_skin& skin)
+    std::shared_ptr<Glb::Rig> ReadRig(
+        const cgltf_data& data,
+        const cgltf_skin& skin,
+        std::map<std::string, size_t>& sockets)
     {
         Require(skin.joints_count > 0 && skin.joints_count <= MaxJoints, "joint count limit");
         auto rig = std::make_shared<Glb::Rig>();
@@ -257,6 +261,18 @@ namespace
             }
             rig->inverseBind.push_back(inverse);
         }
+        for (size_t i = 0; i < data.nodes_count; ++i)
+        {
+            const char* name = data.nodes[i].name;
+            if (!name || std::strncmp(name, "Socket_", 7) != 0)
+            {
+                continue;
+            }
+            Require(rig->joints.size() < MaxJoints, "socket palette limit");
+            Require(sockets.emplace(name, rig->joints.size()).second, "duplicate socket");
+            rig->joints.push_back(i);
+            rig->inverseBind.push_back({{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}});
+        }
         for (size_t i = 0; i < data.animations_count; ++i)
         {
             const auto& animation = data.animations[i];
@@ -274,6 +290,13 @@ namespace
 
     void ReadNode(Glb::Asset& asset, const cgltf_node& node, const cgltf_skin*& skin)
     {
+        if (node.name && !node.mesh &&
+            (std::strncmp(node.name, "MRK_", 4) == 0 || std::strstr(node.name, "_Marker")))
+        {
+            float matrix[16];
+            cgltf_node_transform_world(&node, matrix);
+            asset.markers.emplace(node.name, Vec3{matrix[12], matrix[13], matrix[14]});
+        }
         if (node.mesh)
         {
             const char* name = node.name ? node.name : node.mesh->name;
@@ -334,9 +357,18 @@ std::shared_ptr<const Glb::Asset> Glb::Load(const std::wstring& path)
     Require(!asset->parts.empty(), "GLB has no named meshes");
     if (skin)
     {
-        asset->rig = ReadRig(*data, *skin);
+        asset->rig = ReadRig(*data, *skin, asset->sockets);
     }
     return asset;
+}
+
+CachedMesh Glb::Attach(Mesh vertices, const std::string& key, size_t joint)
+{
+    SkinInfluence influence{};
+    influence.joints[0] = static_cast<float>(joint);
+    influence.weights[0] = 1;
+    std::vector<SkinInfluence> skin(vertices.size(), influence);
+    return CachedMesh(std::move(vertices), std::move(skin), key);
 }
 
 CachedMesh Glb::Asset::Combine(const std::vector<std::string>& names, const std::string& key) const

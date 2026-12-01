@@ -216,7 +216,9 @@ void Prototype::MouseAttack(int x, int y, const Renderer& renderer)
     {
         return;
     }
-    const auto hit = renderer.ScreenGround(x, y, Aboard() ? m_player.CurrentDeckHeight() + .5f : .55f);
+    const float ground =
+        Aboard() ? m_player.CurrentDeckHeight() + .5f : m_world.GroundHeight(Player().location);
+    const auto hit = renderer.ScreenGround(x, y, ground);
     const auto relative = Player().location.RelativeTo(m_camera);
     const Vec3 aim = {hit.x - relative.x, 0, hit.z - relative.z};
     if (m_player.Attack(aim))
@@ -259,7 +261,13 @@ void Prototype::Update(double dt, int width, int height)
         {
             return m_world.IsActive(point);
         });
+    const auto beforeMovement = Player().location;
     m_player.UpdateMovement(frameDt, overview || m_ui.PlayerPanelOpen());
+    if (!overview)
+    {
+        const auto move = Player().location.RelativeTo(beforeMovement);
+        UpdatePlayerModel(frameDt, frameDt > 0 ? std::hypot(move.x, move.z) / frameDt : 0);
+    }
     const auto* island = m_world.CurrentIsland(Player().location);
     const auto local = island ? Player().location.RelativeTo(island->Info().center) : Vec3{};
     const bool village = island && island->Village(local.x, local.z);
@@ -325,7 +333,7 @@ void Prototype::Render(Renderer& r)
     r.SetPostProcessing(m_ui.PostSettings());
     r.Begin(m_zoom);
     m_world.Prepare(m_camera, m_time, m_grid);
-    m_combat.Prepare(m_camera);
+    m_combat.Prepare(m_camera, m_world);
     m_scene.Render(r);
     r.BeginOverlay();
     m_scene.Overlay(r);

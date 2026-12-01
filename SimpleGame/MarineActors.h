@@ -27,10 +27,11 @@ public:
 class BoardingPirateActor : public MeshActor
 {
 public:
-    BoardingPirateActor(CachedMesh body, CachedMesh sword);
+    BoardingPirateActor(CachedMesh body, CachedMesh sword, unsigned variant);
     void Render(Renderer& renderer, const ActorTransform& world) const override;
     void Overlay(Renderer& renderer, const ActorTransform& world) const override;
     float health = 30, swing = 0;
+    ModelPlayback animation;
 
 private:
     CachedMesh m_sword;

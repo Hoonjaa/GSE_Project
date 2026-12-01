@@ -472,7 +472,7 @@ bool PlayerController::Attack(Vec3 aim)
         }
         return false;
     }
-    if (!m_combat.Attack(Player().location, aim))
+    if (!m_combat.Attack(Player().location, aim, m_world.GroundHeight(Player().location)))
     {
         return false;
     }

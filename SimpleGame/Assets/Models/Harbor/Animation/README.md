@@ -4,12 +4,17 @@ NPC 파츠 24개에 공용 2족 스켈레톤을 적용했습니다. 기존 게�
 
 [동작 미리보기](Preview/Locomotion.gif)에서 사냥꾼, 숲 늑대, 거대 개구리의 걷기·달리기·점프·좌우 전환을 비교할 수 있습니다. [몬스터 갤러리](Preview/Monster_Gallery.png)는 40종을 ID순으로 보여 줍니다.
 
+멧돼지 `MON_00_Boar`의 앞다리 관절 높이를 약 0.66m에서 0.52m로 낮췄습니다. 짧아진 다리에 맞춰 보폭과 발 디딤을 다시 잡았습니다. [변경 전후와 늑대 비교](Preview/Boar_Comparison.png)에서 실루엣을 볼 수 있습니다.
+
+플레이어 `PLR_HarborExplorer`는 남색 항해 재킷, 챙모자와 지도 가방을 갖춘 시작섬 탐험가입니다. 약 1.67m 높이의 3등신 모델이며, 모자와 가방을 각각 선택할 수 있도록 8개 메시로 구성했습니다. 손과 등에 장비를 붙일 소켓 3개가 있습니다. [앞·옆·뒤 미리보기](Preview/Player_Turnaround.png)를 볼 수 있습니다.
+
 ## 원본과 내보내기 파일
 
 | 파일 | 내용 |
 |---|---|
 | `Harbor_NPC_Rig.blend` | `01 NPC Modular Rig`에서 파츠 표시를 바꿀 수 있습니다. `02 NPC Playback`에서 다섯 조합으로 걷기를 재생할 수 있습니다. |
 | `Harbor_Monsters.blend` | `01 Monster Rig Sources`에서 종별 리그를 편집할 수 있습니다. `02 Monster Gallery`는 ID순으로 40종을 모아 보며, `03 Creature Playback`과 `04 Kraken Playback`은 재생용 장면입니다. |
+| `Harbor_Player_Rig.blend`, `PLR_HarborExplorer.glb` | 플레이어 원본과 내보내기 파일입니다. 기존 2족 리그의 대기·걷기·달리기·점프·좌우 90° 전환을 사용합니다. |
 | `NPC_Parts_Animated.glb` | 한 스켈레톤에 기존 인덱스와 이름을 유지한 파츠 24개가 묶여 있습니다. 불러온 뒤 `../MeshCatalog.json`의 프리셋에 따라 슬롯마다 한 메시를 표시합니다. 빈 장식 슬롯은 인덱스 0입니다. |
 | `Monsters/` | 육상 40종과 크라켄 촉수의 스킨·클립이 포함된 개별 GLB입니다. 크라켄 장면은 동일 촉수의 인스턴스 4개를 씁니다. |
 | `AnimationCatalog.json` | 몬스터 ID, 섬 형태, 체형, 모델 경로, 클립 이름, 프레임 범위, 초 단위 길이, 루프 여부를 제공합니다. |

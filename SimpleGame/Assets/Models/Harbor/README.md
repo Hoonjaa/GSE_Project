@@ -23,3 +23,5 @@ NPC는 약 3등신이며 `head`(얼굴), `hair`(머리), `upper`(상의), `lower
 - 모델의 단위는 미터입니다. Blender 원본은 위쪽 `+Z`와 정면 `-Y`, GLB는 위쪽 `+Y`와 정면 `+Z`를 기준으로 합니다.
 
 NPC 인덱스는 모델 인수인계용 데이터입니다. 같은 파츠에 적용한 공용 리그와 몬스터 모델, 키프레임 클립은 [Animation](Animation/README.md)에 있습니다.
+
+해적선, 해적 선원과 섬 유형별 육지·여울 모델은 [Seafaring](Seafaring/README.md)에 있습니다.

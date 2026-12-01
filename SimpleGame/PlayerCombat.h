@@ -5,6 +5,8 @@
 #include <functional>
 #include <string>
 
+class World;
+
 // Player combat/progression; effects retain world coordinates until render preparation.
 class PlayerCombat
 {
@@ -24,9 +26,9 @@ public:
     PlayerCombat& operator=(const PlayerCombat&) = delete;
     void BeginFrame(float dt, const WorldPosition& player, bool village);
     bool EndFrame();
-    void Prepare(const WorldPosition& camera);
+    void Prepare(const WorldPosition& camera, const World& world);
     void SetActiveRegion(const std::function<bool(const WorldPosition&)>& isActive);
-    bool Attack(const WorldPosition& player, Vec3 aim);
+    bool Attack(const WorldPosition& player, Vec3 aim, float groundHeight);
     void RewardMonster(bool epic);
     void Upgrade();
     void EquipmentChanged();

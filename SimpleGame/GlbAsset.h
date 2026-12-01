@@ -75,9 +75,12 @@ namespace Glb
     struct Asset
     {
         std::map<std::string, Part> parts;
+        std::map<std::string, size_t> sockets;
+        std::map<std::string, Vec3> markers;
         std::shared_ptr<Rig> rig;
         CachedMesh Combine(const std::vector<std::string>& names, const std::string& key) const;
     };
 
+    CachedMesh Attach(Mesh vertices, const std::string& key, size_t joint);
     std::shared_ptr<const Asset> Load(const std::wstring& path);
 }

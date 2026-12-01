@@ -79,6 +79,7 @@ namespace
         std::wstring root = Diagnostics::ExecutableDirectory() + L"Assets\\Models\\Harbor\\";
         Json meshes = ReadCatalog(root + L"MeshCatalog.json", "MeshCatalog");
         Json animations = ReadCatalog(root + L"Animation\\AnimationCatalog.json", "AnimationCatalog");
+        Json seafaring = ReadCatalog(root + L"Seafaring\\SeafaringCatalog.json", "SeafaringCatalog");
         std::shared_ptr<const Glb::Asset> npcParts;
         bool triedNpcParts = false;
         std::map<std::string, std::shared_ptr<const HarborModel>> models;
@@ -107,10 +108,10 @@ namespace
             return entry.first->second;
         }
 
-        std::shared_ptr<const Glb::Asset> Read(const Json& entry, bool animated) const
+        std::shared_ptr<const Glb::Asset> Read(const Json& entry, const wchar_t* folder) const
         {
             const auto path = RelativePath(entry.at("file").get<std::string>());
-            return Glb::Load(root + (animated ? L"Animation\\" : L"") + path);
+            return Glb::Load(root + folder + path);
         }
     };
 
@@ -130,6 +131,76 @@ namespace
             }
         }
         throw std::runtime_error(std::string("no catalog entry for ") + wanted.dump());
+    }
+
+    std::vector<std::string> MeshNames(const Json& list)
+    {
+        std::vector<std::string> names;
+        for (const auto& row : list)
+        {
+            names.push_back(row.at("mesh").get<std::string>());
+        }
+        return names;
+    }
+
+    Vec3 FaceGameForward(Vec3 position)
+    {
+        return {-position.x, position.y, -position.z};
+    }
+
+    std::vector<Vec2> DeckHull(const Mesh& deck)
+    {
+        std::vector<Vec2> points;
+        for (const auto& vertex : deck)
+        {
+            const auto p = FaceGameForward(vertex.position);
+            points.push_back({p.x, p.z});
+        }
+        std::sort(
+            points.begin(),
+            points.end(),
+            [](Vec2 a, Vec2 b)
+            {
+                return a.x < b.x || (a.x == b.x && a.y < b.y);
+            });
+        points.erase(
+            std::unique(
+                points.begin(),
+                points.end(),
+                [](Vec2 a, Vec2 b)
+                {
+                    return a.x == b.x && a.y == b.y;
+                }),
+            points.end());
+        if (points.size() < 3)
+        {
+            return {};
+        }
+        std::vector<Vec2> hull;
+        const auto add = [&](Vec2 p, size_t minimum)
+        {
+            while (hull.size() >= minimum)
+            {
+                const auto a = hull[hull.size() - 2], b = hull.back();
+                if ((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x) > 1e-6f)
+                {
+                    break;
+                }
+                hull.pop_back();
+            }
+            hull.push_back(p);
+        };
+        for (const auto p : points)
+        {
+            add(p, 2);
+        }
+        const auto upper = hull.size() + 1;
+        for (auto it = points.rbegin() + 1; it != points.rend(); ++it)
+        {
+            add(*it, upper);
+        }
+        hull.pop_back();
+        return hull.size() >= 3 ? hull : std::vector<Vec2>{};
     }
 
     const Json& StaticEntry(const Json& catalog, const std::string& id)
@@ -179,6 +250,11 @@ namespace
         HarborModel model;
         model.mesh = asset.Combine(parts, key);
         model.rig = asset.rig;
+        const auto grip = asset.sockets.find(entry.value("equipmentSocket", std::string("Socket_Grip_R")));
+        if (grip != asset.sockets.end())
+        {
+            model.grip = grip->second;
+        }
         // Gameplay actors face -Z at heading zero. The authored models face +Z.
         model.headingOffset = Pi;
         model.movementHeadingOffset = entry.value("movementAxisGLB", std::string{}) == "+X" ? -Pi * .5f : Pi;
@@ -219,7 +295,7 @@ namespace
             [&]
             {
                 const auto& entry = Named(assets.animations.at(section), field, wanted);
-                const auto asset = assets.Read(entry, true);
+                const auto asset = assets.Read(entry, L"Animation\\");
                 return Animated(*asset, entry, {entry.at("mesh").get<std::string>()}, key);
             });
     }
@@ -233,7 +309,7 @@ CachedMesh HarborAssets::Static(const std::string& id)
         [&]
         {
             const auto& entry = StaticEntry(assets.meshes, id);
-            const auto asset = assets.Read(entry, false);
+            const auto asset = assets.Read(entry, L"");
             HarborModel result;
             result.mesh = asset->Combine({id}, "glb_" + id);
             return result;
@@ -298,7 +374,7 @@ std::shared_ptr<const HarborModel> HarborAssets::Npc(IslandKey island, unsigned 
                 if (!assets.triedNpcParts)
                 {
                     assets.triedNpcParts = true;
-                    assets.npcParts = assets.Read(entry, true);
+                    assets.npcParts = assets.Read(entry, L"Animation\\");
                 }
                 if (!assets.npcParts)
                 {
@@ -317,7 +393,7 @@ std::shared_ptr<const HarborModel> HarborAssets::Npc(IslandKey island, unsigned 
                 Glb::Asset combined;
                 for (const auto& name : names)
                 {
-                    const auto part = assets.Read(StaticEntry(assets.meshes, name), false);
+                    const auto part = assets.Read(StaticEntry(assets.meshes, name), L"");
                     combined.parts.emplace(name, part->parts.at(name));
                 }
                 HarborModel model;
@@ -341,6 +417,141 @@ std::shared_ptr<const HarborModel> HarborAssets::Monster(unsigned id)
 std::shared_ptr<const HarborModel> HarborAssets::Marine(const std::string& id)
 {
     return Creature("glb_marine_" + id, "marine", "asset", id);
+}
+
+std::shared_ptr<const HarborModel> HarborAssets::Player()
+{
+    auto& assets = Assets();
+    return assets.Load(
+        "glb_player",
+        [&]
+        {
+            const auto& entry = assets.animations.at("player");
+            const auto source = assets.Read(entry, L"Animation\\");
+            return Animated(*source, entry, MeshNames(entry.at("meshes")), "glb_player");
+        });
+}
+
+std::shared_ptr<const HarborModel> HarborAssets::PirateCrew(unsigned index)
+{
+    auto& assets = Assets();
+    const auto key = "glb_pirate_crew_" + std::to_string(index);
+    return assets.Load(
+        key,
+        [&]
+        {
+            const auto& pirate = assets.seafaring.at("pirates");
+            const auto& entry = pirate.at("crew");
+            static const auto source = assets.Read(entry, L"Seafaring\\");
+            const auto& preset = entry.at("presets").at(index);
+            std::vector<std::string> names;
+            for (const auto& name : preset.at("parts"))
+            {
+                names.push_back(name.get<std::string>());
+            }
+            auto model = Animated(*source, entry, names, key);
+            try
+            {
+                const auto& gear = pirate.at("props").at("GEAR_Pirate_Cutlass");
+                static const auto sword = assets.Read(gear, L"Seafaring\\");
+                static const auto equipped = model.HandItem(
+                    sword->parts.at(gear.at("mesh").get<std::string>()).vertices,
+                    "glb_pirate_cutlass");
+                model.equipment = equipped;
+            }
+            catch (const std::exception& error)
+            {
+                Diagnostics::Get().Event(
+                    std::string("asset_fallback id=pirate_cutlass reason=") + error.what());
+            }
+            return model;
+        });
+}
+
+const HarborAssets::PirateShipAsset& HarborAssets::PirateShip()
+{
+    static const PirateShipAsset data = []
+    {
+        PirateShipAsset result;
+        auto& assets = Assets();
+        try
+        {
+            const auto& pirate = assets.seafaring.at("pirates");
+            const auto& entry = pirate.at("ship");
+            const auto source = assets.Read(entry, L"Seafaring\\");
+            Mesh hull;
+            for (const auto& name : MeshNames(entry.at("meshes")))
+            {
+                for (auto vertex : source->parts.at(name).vertices)
+                {
+                    vertex.position = FaceGameForward(vertex.position);
+                    hull.push_back(vertex);
+                }
+            }
+            result.loot = FaceGameForward(source->markers.at("MRK_Pirate_LootChest"));
+            result.crew = {
+                {FaceGameForward(source->markers.at("MRK_Pirate_Crew_PosX")),
+                 FaceGameForward(source->markers.at("MRK_Pirate_Crew_NegX"))}};
+            result.deckHull = DeckHull(source->parts.at("SHP_Pirate_Deck").vertices);
+            result.ship = CachedMesh(std::move(hull), "glb_pirate_cutter");
+            const auto& chest = pirate.at("props").at("PRP_Pirate_LootChest");
+            const auto prop = assets.Read(chest, L"Seafaring\\");
+            result.chest = prop->Combine({chest.at("mesh").get<std::string>()}, "glb_pirate_chest");
+            Diagnostics::Get().Event("asset_loaded id=glb_pirate_cutter");
+        }
+        catch (const std::exception& error)
+        {
+            Diagnostics::Get().Event(
+                std::string("asset_fallback id=glb_pirate_cutter reason=") + error.what());
+        }
+        return result;
+    }();
+    return data;
+}
+
+std::shared_ptr<const HarborAssets::IslandAsset> HarborAssets::Island(unsigned id)
+{
+    static std::map<unsigned, std::shared_ptr<const IslandAsset>> cache;
+    const auto cached = cache.emplace(id, nullptr);
+    if (cached.second)
+    {
+        try
+        {
+            auto& assets = Assets();
+            const auto& entry = Named(assets.seafaring.at("islands").at("shapes"), "id", id);
+            const auto source = assets.Read(entry, L"Seafaring\\");
+            auto island = std::make_shared<IslandAsset>();
+            for (const auto& name : MeshNames(entry.at("meshes")))
+            {
+                if (name.find("_Terrain") != std::string::npos)
+                {
+                    island->land = source->parts.at(name).vertices;
+                }
+                else if (name.find("_Shoals") != std::string::npos)
+                {
+                    island->shoals = source->parts.at(name).vertices;
+                }
+            }
+            island->harbor = source->markers.at(entry.at("harborMarker").at("node").get<std::string>());
+            if (island->land.empty())
+            {
+                throw std::runtime_error("missing island terrain");
+            }
+            cached.first->second = std::move(island);
+            Diagnostics::Get().Event("asset_loaded id=glb_island_" + std::to_string(id));
+        }
+        catch (const std::exception& error)
+        {
+            Diagnostics::Get().Event(
+                "asset_fallback id=glb_island_" + std::to_string(id) + " reason=" + error.what());
+        }
+    }
+    return cached.first->second;
+}
+
+CachedMesh HarborModel::HandItem(Mesh vertices, const std::string& key) const
+{
+    return grip == static_cast<size_t>(-1) ? CachedMesh{} : Glb::Attach(std::move(vertices), key, grip);
 }
 
 const HarborModel::Clip* HarborModel::FindClip(const std::string& name) const
@@ -437,7 +648,12 @@ void ModelPlayback::AdvanceThenIdle(float dt)
     }
 }
 
-void ModelPlayback::Render(Renderer& renderer, Vec3 position, float rotation, float hitFlash) const
+void ModelPlayback::Render(
+    Renderer& renderer,
+    Vec3 position,
+    float rotation,
+    float hitFlash,
+    const CachedMesh* held) const
 {
     if (m_model)
     {
@@ -455,5 +671,17 @@ void ModelPlayback::Render(Renderer& renderer, Vec3 position, float rotation, fl
             MeshAnimation::HitFlash,
             hitFlash,
             pose);
+        const auto& item = held ? *held : m_model->equipment;
+        if (item)
+        {
+            renderer.Submit(
+                item,
+                position,
+                rotation + headingOffset,
+                {1, 1, 1},
+                MeshAnimation::HitFlash,
+                hitFlash,
+                pose);
+        }
     }
 }

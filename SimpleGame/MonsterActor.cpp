@@ -258,6 +258,7 @@ void MonsterActor::Simulate(float dt, const MonsterContext& context)
     if (Distance(context.player, transform.position) < (definition.epic ? 4.2f : 1.8f) && m_cooldown <= 0)
     {
         m_target = context.player;
+        m_target.y = context.layout.GroundHeight(m_target.x, m_target.z);
         m_windup = definition.epic ? .95f : .65f;
     }
     else if (Distance(context.player, transform.position) > 1.1f)
@@ -288,7 +289,7 @@ void MonsterActor::Render(Renderer& r, const ActorTransform& world) const
     {
         const Vec3 target = {
             world.position.x + m_target.x - transform.position.x,
-            world.position.y,
+            world.position.y + m_target.y - transform.position.y,
             world.position.z + m_target.z - transform.position.z};
         const float radius = definition.epic ? 3.6f : 1.35f;
         r.Submit(m_warning, target, 0, {radius, 1, radius}, MeshAnimation::None, 0);

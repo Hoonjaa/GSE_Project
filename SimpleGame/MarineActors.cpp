@@ -71,16 +71,24 @@ void MarineTargetActor::Overlay(Renderer& r, const ActorTransform& world) const
         1.2f);
 }
 
-BoardingPirateActor::BoardingPirateActor(CachedMesh body, CachedMesh sword)
+BoardingPirateActor::BoardingPirateActor(CachedMesh body, CachedMesh sword, unsigned variant)
     : MeshActor(std::move(body), "빨간 두건 해적"), m_sword(std::move(sword))
 {
+    animation.SetModel(HarborAssets::PirateCrew(variant));
     enabled = visible = false;
 }
 
 void BoardingPirateActor::Render(Renderer& r, const ActorTransform& world) const
 {
-    MeshActor::Render(r, world);
-    r.Submit(m_sword, world.position, world.rotation + std::sin(swing * 12) * .8f);
+    if (animation)
+    {
+        animation.Render(r, world.position, world.rotation);
+    }
+    else
+    {
+        MeshActor::Render(r, world);
+        r.Submit(m_sword, world.position, world.rotation + std::sin(swing * 12) * .8f);
+    }
 }
 
 void BoardingPirateActor::Overlay(Renderer& r, const ActorTransform& world) const

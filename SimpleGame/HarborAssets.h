@@ -12,13 +12,16 @@ struct HarborModel
     };
 
     CachedMesh mesh;
+    CachedMesh equipment;
     std::shared_ptr<const Glb::Rig> rig;
     std::map<std::string, Clip> clips;
     float headingOffset = 0;
     float movementHeadingOffset = 0;
+    size_t grip = static_cast<size_t>(-1);
 
     const Clip* FindClip(const std::string& name) const;
     const Clip* Locomotion(bool moving, bool fast) const;
+    CachedMesh HandItem(Mesh vertices, const std::string& key) const;
 };
 
 class ModelPlayback
@@ -29,7 +32,12 @@ public:
     void Play(const std::string& clip);
     void Advance(float dt);
     void AdvanceThenIdle(float dt);
-    void Render(Renderer& renderer, Vec3 position, float rotation, float hitFlash = 0) const;
+    void Render(
+        Renderer& renderer,
+        Vec3 position,
+        float rotation,
+        float hitFlash = 0,
+        const CachedMesh* held = nullptr) const;
 
     explicit operator bool() const
     {
@@ -46,8 +54,26 @@ private:
 
 namespace HarborAssets
 {
+    struct PirateShipAsset
+    {
+        CachedMesh ship, chest;
+        std::vector<Vec2> deckHull;
+        Vec3 loot{.65f, 1.07f, .4f};
+        std::array<Vec3, 2> crew{{{-.65f, 1.05f, -1.1f}, {.65f, 1.05f, -1.1f}}};
+    };
+
+    struct IslandAsset
+    {
+        Mesh land, shoals;
+        Vec3 harbor{};
+    };
+
     CachedMesh Static(const std::string& id);
     std::shared_ptr<const HarborModel> Npc(IslandKey island, unsigned role);
     std::shared_ptr<const HarborModel> Monster(unsigned id);
     std::shared_ptr<const HarborModel> Marine(const std::string& id);
+    std::shared_ptr<const HarborModel> Player();
+    std::shared_ptr<const HarborModel> PirateCrew(unsigned index);
+    const PirateShipAsset& PirateShip();
+    std::shared_ptr<const IslandAsset> Island(unsigned id);
 }

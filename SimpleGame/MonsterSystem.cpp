@@ -393,6 +393,8 @@ void MonsterSystem::Prepare(const WorldPosition& camera, bool showStatus)
         {
             auto* actor = m_scene.Get<MonsterActor>(id);
             actor->showStatus = showStatus;
+            auto& p = actor->transform.position;
+            p.y = group.layout->GroundHeight(p.x, p.z);
             actor->visible =
                 actor->health > 0 && m_world.IsActive(Position(group, actor->transform.position));
         }
@@ -401,6 +403,8 @@ void MonsterSystem::Prepare(const WorldPosition& camera, bool showStatus)
             auto* drop = m_scene.Get<MonsterItemDrop>(id);
             if (drop)
             {
+                auto& p = drop->transform.position;
+                p.y = group.layout->GroundHeight(p.x, p.z);
                 drop->visible = m_world.IsActive(Position(group, drop->transform.position));
             }
         }

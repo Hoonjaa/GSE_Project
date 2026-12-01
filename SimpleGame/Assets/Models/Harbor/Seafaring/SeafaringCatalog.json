@@ -1,0 +1,610 @@
+{
+  "version": 1,
+  "units": "meter",
+  "axes": {
+    "blender": {
+      "up": "+Z",
+      "front": "-Y"
+    },
+    "glb": {
+      "up": "+Y",
+      "front": "+Z"
+    }
+  },
+  "pirates": {
+    "blend": "Harbor_Pirates.blend",
+    "ship": {
+      "file": "Pirates/SHP_Pirate_Cutter.glb",
+      "hullLengthM": 7.5,
+      "beamM": 2.95,
+      "walkableDeckHeightM": 1.05,
+      "meshes": [
+        {
+          "mesh": "SHP_Pirate_Hull",
+          "triangles": 2836
+        },
+        {
+          "mesh": "SHP_Pirate_Deck",
+          "triangles": 744
+        },
+        {
+          "mesh": "SHP_Pirate_Cabin",
+          "triangles": 3328
+        },
+        {
+          "mesh": "SHP_Pirate_Rails",
+          "triangles": 1516
+        },
+        {
+          "mesh": "SHP_Pirate_Spars",
+          "triangles": 372
+        },
+        {
+          "mesh": "SHP_Pirate_Rigging",
+          "triangles": 324
+        },
+        {
+          "mesh": "SHP_Pirate_Sails",
+          "triangles": 2588
+        },
+        {
+          "mesh": "SHP_Pirate_Pennants",
+          "triangles": 10
+        }
+      ],
+      "markers": [
+        {
+          "node": "MRK_Pirate_Boarding_PosX",
+          "blender": [
+            1.25,
+            -1.12,
+            1.05
+          ],
+          "glb": [
+            1.25,
+            1.05,
+            1.12
+          ]
+        },
+        {
+          "node": "MRK_Pirate_Boarding_NegX",
+          "blender": [
+            -1.25,
+            -1.12,
+            1.05
+          ],
+          "glb": [
+            -1.25,
+            1.05,
+            1.12
+          ]
+        },
+        {
+          "node": "MRK_Pirate_Deck_Center",
+          "blender": [
+            0,
+            0,
+            1.05
+          ],
+          "glb": [
+            0,
+            1.05,
+            0
+          ]
+        },
+        {
+          "node": "MRK_Pirate_Crew_NegX",
+          "blender": [
+            -0.65,
+            -1.1,
+            1.05
+          ],
+          "glb": [
+            -0.65,
+            1.05,
+            1.1
+          ]
+        },
+        {
+          "node": "MRK_Pirate_Crew_PosX",
+          "blender": [
+            0.65,
+            -1.1,
+            1.05
+          ],
+          "glb": [
+            0.65,
+            1.05,
+            1.1
+          ]
+        },
+        {
+          "node": "MRK_Pirate_LootChest",
+          "blender": [
+            0.65,
+            0.4,
+            1.07
+          ],
+          "glb": [
+            0.65,
+            1.07,
+            -0.4
+          ]
+        }
+      ],
+      "hullBeamWithTrimM": 3.022
+    },
+    "crew": {
+      "file": "Pirates/PIR_Crew_Animated.glb",
+      "rig": "PIR_Common_Rig",
+      "equipmentSocket": "Socket_Grip_R",
+      "parts": [
+        {
+          "mesh": "PIR_Shared_DeckBoots",
+          "triangles": 504,
+          "slot": "boots",
+          "index": 0
+        },
+        {
+          "mesh": "PIR_Boarder_Head",
+          "triangles": 760,
+          "slot": "head",
+          "index": 0
+        },
+        {
+          "mesh": "PIR_Boarder_Hands",
+          "triangles": 152,
+          "slot": "hands",
+          "index": 0
+        },
+        {
+          "mesh": "PIR_Boarder_Lower",
+          "triangles": 284,
+          "slot": "lower",
+          "index": 0
+        },
+        {
+          "mesh": "PIR_Boarder_Bandana",
+          "triangles": 284,
+          "slot": "bandana",
+          "index": 0
+        },
+        {
+          "mesh": "PIR_Boarder_FaceDetail",
+          "triangles": 308,
+          "slot": "faceDetail",
+          "index": 0
+        },
+        {
+          "mesh": "PIR_Boarder_Coat",
+          "triangles": 680,
+          "slot": "upper",
+          "index": 0
+        },
+        {
+          "mesh": "PIR_Lookout_Head",
+          "triangles": 760,
+          "slot": "head",
+          "index": 1
+        },
+        {
+          "mesh": "PIR_Lookout_Hands",
+          "triangles": 152,
+          "slot": "hands",
+          "index": 1
+        },
+        {
+          "mesh": "PIR_Lookout_Lower",
+          "triangles": 244,
+          "slot": "lower",
+          "index": 1
+        },
+        {
+          "mesh": "PIR_Lookout_Bandana",
+          "triangles": 284,
+          "slot": "bandana",
+          "index": 1
+        },
+        {
+          "mesh": "PIR_Lookout_FaceDetail",
+          "triangles": 604,
+          "slot": "faceDetail",
+          "index": 1
+        },
+        {
+          "mesh": "PIR_Lookout_Coat",
+          "triangles": 676,
+          "slot": "upper",
+          "index": 1
+        }
+      ],
+      "presets": [
+        {
+          "id": "Boarder",
+          "label": "갈고리 선원",
+          "parts": {
+            "boots": "PIR_Shared_DeckBoots",
+            "head": "PIR_Boarder_Head",
+            "hands": "PIR_Boarder_Hands",
+            "lower": "PIR_Boarder_Lower",
+            "bandana": "PIR_Boarder_Bandana",
+            "faceDetail": "PIR_Boarder_FaceDetail",
+            "upper": "PIR_Boarder_Coat"
+          },
+          "partIndices": {
+            "boots": 0,
+            "head": 0,
+            "hands": 0,
+            "lower": 0,
+            "bandana": 0,
+            "faceDetail": 0,
+            "upper": 0
+          }
+        },
+        {
+          "id": "Lookout",
+          "label": "돛대 감시병",
+          "parts": {
+            "boots": "PIR_Shared_DeckBoots",
+            "head": "PIR_Lookout_Head",
+            "hands": "PIR_Lookout_Hands",
+            "lower": "PIR_Lookout_Lower",
+            "bandana": "PIR_Lookout_Bandana",
+            "faceDetail": "PIR_Lookout_FaceDetail",
+            "upper": "PIR_Lookout_Coat"
+          },
+          "partIndices": {
+            "boots": 0,
+            "head": 1,
+            "hands": 1,
+            "lower": 1,
+            "bandana": 1,
+            "faceDetail": 1,
+            "upper": 1
+          }
+        }
+      ],
+      "clips": {
+        "Idle": {
+          "action": "PIR_Common__Idle",
+          "frames": [
+            1,
+            53
+          ],
+          "seconds": 1.73333,
+          "loop": true
+        },
+        "Walk": {
+          "action": "PIR_Common__Walk",
+          "frames": [
+            1,
+            35
+          ],
+          "seconds": 1.13333,
+          "loop": true,
+          "metersPerCycle": 0.38965
+        },
+        "Run": {
+          "action": "PIR_Common__Run",
+          "frames": [
+            1,
+            20
+          ],
+          "seconds": 0.63333,
+          "loop": true,
+          "metersPerCycle": 0.89621
+        },
+        "Jump": {
+          "action": "PIR_Common__Jump",
+          "frames": [
+            1,
+            30
+          ],
+          "seconds": 0.96667,
+          "loop": false
+        },
+        "TurnLeft90": {
+          "action": "PIR_Common__TurnLeft90",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false,
+          "headingDegrees": 90
+        },
+        "TurnRight90": {
+          "action": "PIR_Common__TurnRight90",
+          "frames": [
+            1,
+            26
+          ],
+          "seconds": 0.83333,
+          "loop": false,
+          "headingDegrees": -90
+        }
+      }
+    },
+    "props": {
+      "PRP_Pirate_LootChest": {
+        "mesh": "PRP_Pirate_LootChest",
+        "triangles": 736,
+        "file": "Pirates/PRP_Pirate_LootChest.glb"
+      },
+      "GEAR_Pirate_Cutlass": {
+        "mesh": "GEAR_Pirate_Cutlass",
+        "triangles": 372,
+        "file": "Pirates/GEAR_Pirate_Cutlass.glb"
+      }
+    }
+  },
+  "islands": {
+    "blend": "Harbor_Islands.blend",
+    "shapes": [
+      {
+        "id": 0,
+        "shape": "Round",
+        "label": "원형",
+        "file": "Islands/ISL_00_Round.glb",
+        "shoreWidthM": 80.0,
+        "dryComponents": 1,
+        "maxElevationM": 11.616,
+        "meshes": [
+          {
+            "mesh": "ISL_00_Round_Terrain",
+            "triangles": 2484
+          },
+          {
+            "mesh": "ISL_00_Round_Shoals",
+            "triangles": 1427
+          }
+        ],
+        "harborMarker": {
+          "node": "ISL_00_Round_Harbor_Marker",
+          "blender": [
+            -0.6995,
+            -28.2612,
+            1.28
+          ],
+          "glb": [
+            -0.6995,
+            1.28,
+            28.2612
+          ],
+          "yawBlenderDegrees": 0.0
+        }
+      },
+      {
+        "id": 1,
+        "shape": "Crescent",
+        "label": "초승달형",
+        "file": "Islands/ISL_01_Crescent.glb",
+        "shoreWidthM": 66.0,
+        "dryComponents": 1,
+        "maxElevationM": 6.846,
+        "meshes": [
+          {
+            "mesh": "ISL_01_Crescent_Terrain",
+            "triangles": 1835
+          },
+          {
+            "mesh": "ISL_01_Crescent_Shoals",
+            "triangles": 1945
+          }
+        ],
+        "harborMarker": {
+          "node": "ISL_01_Crescent_Harbor_Marker",
+          "blender": [
+            -13.3283,
+            -5.6723,
+            0.8631
+          ],
+          "glb": [
+            -13.3283,
+            0.8631,
+            5.6723
+          ],
+          "yawBlenderDegrees": 90.53
+        }
+      },
+      {
+        "id": 2,
+        "shape": "UShape",
+        "label": "U자형",
+        "file": "Islands/ISL_02_UShape.glb",
+        "shoreWidthM": 72.0,
+        "dryComponents": 1,
+        "maxElevationM": 7.834,
+        "meshes": [
+          {
+            "mesh": "ISL_02_UShape_Terrain",
+            "triangles": 2136
+          },
+          {
+            "mesh": "ISL_02_UShape_Shoals",
+            "triangles": 1958
+          }
+        ],
+        "harborMarker": {
+          "node": "ISL_02_UShape_Harbor_Marker",
+          "blender": [
+            -24.8079,
+            -8.362,
+            0.9083
+          ],
+          "glb": [
+            -24.8079,
+            0.9083,
+            8.362
+          ],
+          "yawBlenderDegrees": 89.95
+        }
+      },
+      {
+        "id": 3,
+        "shape": "Dumbbell",
+        "label": "아령형",
+        "file": "Islands/ISL_03_Dumbbell.glb",
+        "shoreWidthM": 64.0,
+        "dryComponents": 1,
+        "maxElevationM": 6.449,
+        "meshes": [
+          {
+            "mesh": "ISL_03_Dumbbell_Terrain",
+            "triangles": 1539
+          },
+          {
+            "mesh": "ISL_03_Dumbbell_Shoals",
+            "triangles": 1217
+          }
+        ],
+        "harborMarker": {
+          "node": "ISL_03_Dumbbell_Harbor_Marker",
+          "blender": [
+            17.4731,
+            -6.2421,
+            0.7582
+          ],
+          "glb": [
+            17.4731,
+            0.7582,
+            6.2421
+          ],
+          "yawBlenderDegrees": 0.0
+        }
+      },
+      {
+        "id": 4,
+        "shape": "Irregular",
+        "label": "불규칙형",
+        "file": "Islands/ISL_04_Irregular.glb",
+        "shoreWidthM": 69.0,
+        "dryComponents": 1,
+        "maxElevationM": 10.385,
+        "meshes": [
+          {
+            "mesh": "ISL_04_Irregular_Terrain",
+            "triangles": 2037
+          },
+          {
+            "mesh": "ISL_04_Irregular_Shoals",
+            "triangles": 1281
+          }
+        ],
+        "harborMarker": {
+          "node": "ISL_04_Irregular_Harbor_Marker",
+          "blender": [
+            -13.6072,
+            -14.6226,
+            1.104
+          ],
+          "glb": [
+            -13.6072,
+            1.104,
+            14.6226
+          ],
+          "yawBlenderDegrees": -20.05
+        }
+      },
+      {
+        "id": 5,
+        "shape": "Teardrop",
+        "label": "물방울형",
+        "file": "Islands/ISL_05_Teardrop.glb",
+        "shoreWidthM": 59.0,
+        "dryComponents": 1,
+        "maxElevationM": 5.635,
+        "meshes": [
+          {
+            "mesh": "ISL_05_Teardrop_Terrain",
+            "triangles": 1813
+          },
+          {
+            "mesh": "ISL_05_Teardrop_Shoals",
+            "triangles": 1219
+          }
+        ],
+        "harborMarker": {
+          "node": "ISL_05_Teardrop_Harbor_Marker",
+          "blender": [
+            -8.5868,
+            -16.8565,
+            0.7715
+          ],
+          "glb": [
+            -8.5868,
+            0.7715,
+            16.8565
+          ],
+          "yawBlenderDegrees": -30.94
+        }
+      },
+      {
+        "id": 6,
+        "shape": "Split",
+        "label": "분열형",
+        "file": "Islands/ISL_06_Split.glb",
+        "shoreWidthM": 66.0,
+        "dryComponents": 2,
+        "maxElevationM": 5.654,
+        "meshes": [
+          {
+            "mesh": "ISL_06_Split_Terrain",
+            "triangles": 2414
+          },
+          {
+            "mesh": "ISL_06_Split_Shoals",
+            "triangles": 1977
+          }
+        ],
+        "harborMarker": {
+          "node": "ISL_06_Split_Harbor_Marker",
+          "blender": [
+            -13.1078,
+            -9.024,
+            0.6905
+          ],
+          "glb": [
+            -13.1078,
+            0.6905,
+            9.024
+          ],
+          "yawBlenderDegrees": 90.53
+        }
+      },
+      {
+        "id": 7,
+        "shape": "Reef",
+        "label": "암초군형",
+        "file": "Islands/ISL_07_Reef.glb",
+        "shoreWidthM": 52.0,
+        "dryComponents": 7,
+        "maxElevationM": 3.852,
+        "meshes": [
+          {
+            "mesh": "ISL_07_Reef_Terrain",
+            "triangles": 1600
+          },
+          {
+            "mesh": "ISL_07_Reef_Shoals",
+            "triangles": 2381
+          }
+        ],
+        "harborMarker": {
+          "node": "ISL_07_Reef_Harbor_Marker",
+          "blender": [
+            11.6753,
+            -13.523,
+            0.488
+          ],
+          "glb": [
+            11.6753,
+            0.488,
+            13.523
+          ],
+          "yawBlenderDegrees": 1.15
+        }
+      }
+    ]
+  }
+}

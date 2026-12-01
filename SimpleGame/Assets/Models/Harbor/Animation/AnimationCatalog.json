@@ -105,7 +105,7 @@
           ],
           "seconds": 1.26667,
           "loop": true,
-          "metersPerCycle": 0.6113
+          "metersPerCycle": 0.50738
         },
         "Run": {
           "action": "MON_00_Boar__Run",
@@ -115,7 +115,7 @@
           ],
           "seconds": 0.66667,
           "loop": true,
-          "metersPerCycle": 1.5232
+          "metersPerCycle": 1.26426
         },
         "Jump": {
           "action": "MON_00_Boar__Jump",
@@ -3136,5 +3136,126 @@
         }
       }
     }
-  ]
+  ],
+  "player": {
+    "asset": "PLR_HarborExplorer",
+    "label": "항구 탐험가",
+    "file": "PLR_HarborExplorer.glb",
+    "blend": "Harbor_Player_Rig.blend",
+    "skeleton": "PLR_HarborExplorer_Rig",
+    "gait": "biped",
+    "heightMeters": 1.665,
+    "bootFootprintMeters": [
+      0.418,
+      0.275
+    ],
+    "gameplayColliderDiameterMeters": 0.4,
+    "sockets": [
+      "Socket_Grip_R",
+      "Socket_Grip_L",
+      "Socket_Back"
+    ],
+    "meshes": [
+      {
+        "mesh": "PLR_Explorer_Head",
+        "slot": "head",
+        "triangles": 760
+      },
+      {
+        "mesh": "PLR_Explorer_Hair",
+        "slot": "hair",
+        "triangles": 410
+      },
+      {
+        "mesh": "PLR_Explorer_Trousers",
+        "slot": "lower",
+        "triangles": 188
+      },
+      {
+        "mesh": "PLR_Explorer_Boots",
+        "slot": "boots",
+        "triangles": 504
+      },
+      {
+        "mesh": "PLR_Explorer_Hands",
+        "slot": "hands",
+        "triangles": 152
+      },
+      {
+        "mesh": "PLR_Explorer_Coat",
+        "slot": "upper",
+        "triangles": 1052
+      },
+      {
+        "mesh": "PLR_Explorer_Hat",
+        "slot": "hat",
+        "triangles": 652
+      },
+      {
+        "mesh": "PLR_Explorer_Backpack",
+        "slot": "backpack",
+        "triangles": 892
+      }
+    ],
+    "clips": {
+      "Idle": {
+        "action": "PLR_HarborExplorer__Idle",
+        "frames": [
+          1,
+          53
+        ],
+        "seconds": 1.73333,
+        "loop": true
+      },
+      "Walk": {
+        "action": "PLR_HarborExplorer__Walk",
+        "frames": [
+          1,
+          35
+        ],
+        "seconds": 1.13333,
+        "loop": true,
+        "metersPerCycle": 0.38965
+      },
+      "Run": {
+        "action": "PLR_HarborExplorer__Run",
+        "frames": [
+          1,
+          20
+        ],
+        "seconds": 0.63333,
+        "loop": true,
+        "metersPerCycle": 0.89621
+      },
+      "Jump": {
+        "action": "PLR_HarborExplorer__Jump",
+        "frames": [
+          1,
+          30
+        ],
+        "seconds": 0.96667,
+        "loop": false
+      },
+      "TurnLeft90": {
+        "action": "PLR_HarborExplorer__TurnLeft90",
+        "frames": [
+          1,
+          26
+        ],
+        "seconds": 0.83333,
+        "loop": false,
+        "headingDegrees": 90
+      },
+      "TurnRight90": {
+        "action": "PLR_HarborExplorer__TurnRight90",
+        "frames": [
+          1,
+          26
+        ],
+        "seconds": 0.83333,
+        "loop": false,
+        "headingDegrees": -90
+      }
+    }
+  }
 }

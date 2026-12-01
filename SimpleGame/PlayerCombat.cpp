@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "PlayerCombat.h"
+#include "World.h"
 #include <cmath>
 #include <algorithm>
 
@@ -88,7 +89,7 @@ void PlayerCombat::RewardMonster(bool epic)
     }
 }
 
-bool PlayerCombat::Attack(const WorldPosition& player, Vec3 aim)
+bool PlayerCombat::Attack(const WorldPosition& player, Vec3 aim, float groundHeight)
 {
     if (m_health <= 0 || m_cooldown > 0)
     {
@@ -100,7 +101,7 @@ bool PlayerCombat::Attack(const WorldPosition& player, Vec3 aim)
         return false;
     }
     m_slashPosition = player;
-    m_scene.Get<SlashActor>(m_slash)->Trigger({0, 0, 0}, {aim.x / length, 0, aim.z / length});
+    m_scene.Get<SlashActor>(m_slash)->Trigger({0, 0, 0}, {aim.x / length, 0, aim.z / length}, groundHeight);
     m_cooldown = .42f;
     return true;
 }
@@ -117,7 +118,7 @@ bool PlayerCombat::Attacking() const
     return slash && slash->Attacking();
 }
 
-void PlayerCombat::Prepare(const WorldPosition& camera)
+void PlayerCombat::Prepare(const WorldPosition& camera, const World& world)
 {
     auto* slash = m_scene.Get<SlashActor>(m_slash);
     const float height = slash->transform.position.y;
@@ -128,6 +129,7 @@ void PlayerCombat::Prepare(const WorldPosition& camera)
         if (auto* number = m_scene.Get<DamageNumberActor>(id))
         {
             number->transform.position = number->location.RelativeTo(camera);
+            number->transform.position.y = world.GroundHeight(number->location) - .55f;
         }
     }
 }

@@ -29,38 +29,47 @@ MarineMeshes::MarineMeshes()
             Geometry::Box(m, {.17f, .60f, -.15f}, {.25f, .12f, .08f}, {.88f, .68f, .24f});
             return m;
         });
-    chest = MeshCache::LoadOrCreate(
-        "pirate_loot_chest_v1",
-        []
-        {
-            Mesh m;
-            Geometry::Box(m, {-.3f, 0, -.22f}, {.6f, .42f, .44f}, {.52f, .30f, .12f});
-            Geometry::Box(m, {-.32f, .27f, -.24f}, {.64f, .07f, .48f}, {.94f, .72f, .24f});
-            return m;
-        });
-    pirate = MeshCache::LoadOrCreate(
-        "pirate_ship_v2_boarding",
-        []
-        {
-            Mesh m;
-            Geometry::Box(m, {-1.5f, .15f, -3.5f}, {3, .9f, 7}, {.40f, .23f, .15f});
-            Geometry::Triangle(
-                m,
-                {-1.5f, 1.05f, -3.5f},
-                {0, 1.05f, -4},
-                {1.5f, 1.05f, -3.5f},
-                {.60f, .38f, .2f});
-            Geometry::Box(m, {-1, 1.05f, 1.3f}, {2, .8f, 1.6f}, {.55f, .2f, .16f});
-            Geometry::Box(m, {-.10f, 1.05f, -.5f}, {.2f, 4.8f, .2f}, {.39f, .26f, .15f});
-            Geometry::Quad(
-                m,
-                {-2, 5.6f, -.3f},
-                {2, 5.6f, -.3f},
-                {1.7f, 2.2f, -.6f},
-                {-1.7f, 2.2f, -.6f},
-                {.73f, .23f, .18f});
-            return m;
-        });
+    const auto& shipAsset = HarborAssets::PirateShip();
+    chest = shipAsset.chest;
+    if (!chest)
+    {
+        chest = MeshCache::LoadOrCreate(
+            "pirate_loot_chest_v1",
+            []
+            {
+                Mesh m;
+                Geometry::Box(m, {-.3f, 0, -.22f}, {.6f, .42f, .44f}, {.52f, .30f, .12f});
+                Geometry::Box(m, {-.32f, .27f, -.24f}, {.64f, .07f, .48f}, {.94f, .72f, .24f});
+                return m;
+            });
+    }
+    pirate = shipAsset.ship;
+    if (!pirate)
+    {
+        pirate = MeshCache::LoadOrCreate(
+            "pirate_ship_v2_boarding",
+            []
+            {
+                Mesh m;
+                Geometry::Box(m, {-1.5f, .15f, -3.5f}, {3, .9f, 7}, {.40f, .23f, .15f});
+                Geometry::Triangle(
+                    m,
+                    {-1.5f, 1.05f, -3.5f},
+                    {0, 1.05f, -4},
+                    {1.5f, 1.05f, -3.5f},
+                    {.60f, .38f, .2f});
+                Geometry::Box(m, {-1, 1.05f, 1.3f}, {2, .8f, 1.6f}, {.55f, .2f, .16f});
+                Geometry::Box(m, {-.10f, 1.05f, -.5f}, {.2f, 4.8f, .2f}, {.39f, .26f, .15f});
+                Geometry::Quad(
+                    m,
+                    {-2, 5.6f, -.3f},
+                    {2, 5.6f, -.3f},
+                    {1.7f, 2.2f, -.6f},
+                    {-1.7f, 2.2f, -.6f},
+                    {.73f, .23f, .18f});
+                return m;
+            });
+    }
     tentacle = MeshCache::LoadOrCreate(
         "kraken_tentacle_v1",
         []

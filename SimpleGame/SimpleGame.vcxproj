@@ -308,6 +308,7 @@
     <None Include="Dependencies\nlohmann\LICENSE.MIT" />
     <None Include="Assets\Models\Harbor\MeshCatalog.json" />
     <None Include="Assets\Models\Harbor\Animation\AnimationCatalog.json" />
+    <None Include="Assets\Models\Harbor\Seafaring\SeafaringCatalog.json" />
     <None Include="Assets\UI\teal-brass\panel.png" />
     <None Include="Assets\UI\teal-brass\compass.png" />
     <None Include="Assets\UI\teal-brass\skin.json" />

@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "ShipDeck.h"
+#include "HarborAssets.h"
 #include <algorithm>
 #include <cmath>
 #include <array>
@@ -298,11 +299,14 @@ namespace
 {
     float PirateEdge(Vec3 p)
     {
-        const Vec2 hull[] = {{0, -4}, {1.5f, -3.5f}, {1.5f, 3.5f}, {-1.5f, 3.5f}, {-1.5f, -3.5f}};
+        static const std::vector<Vec2>
+            fallback{{0, -4}, {1.5f, -3.5f}, {1.5f, 3.5f}, {-1.5f, 3.5f}, {-1.5f, -3.5f}};
+        const auto& imported = HarborAssets::PirateShip().deckHull;
+        const auto& hull = imported.empty() ? fallback : imported;
         float edge = 1e9f;
-        for (int i = 0; i < 5; ++i)
+        for (size_t i = 0; i < hull.size(); ++i)
         {
-            const auto a = hull[i], b = hull[(i + 1) % 5];
+            const auto a = hull[i], b = hull[(i + 1) % hull.size()];
             edge = (std::min)(
                 edge,
                 ((b.x - a.x) * (p.z - a.y) - (b.y - a.y) * (p.x - a.x)) / std::hypot(b.x - a.x, b.y - a.y));

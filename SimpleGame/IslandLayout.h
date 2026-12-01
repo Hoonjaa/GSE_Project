@@ -52,6 +52,7 @@ public:
     bool CellLand(int x, int z) const;
     bool CellWalk(int x, int z) const;
     bool Land(float x, float z) const;
+    float GroundHeight(float x, float z) const;
     bool Walk(float x, float z, float radius = MapCatalog::PlayerRadius) const;
     bool Village(float x, float z) const;
     bool Building(float x, float z) const;
@@ -113,9 +114,13 @@ public:
     }
 
 private:
+    IslandLayout(IslandDescriptor descriptor, bool useImportedTerrain);
     bool PointWalk(float x, float z) const;
     IslandDescriptor m_info;
     std::vector<unsigned char> m_land, m_village, m_blocked;
+    std::vector<unsigned char> m_shoals;
+    std::vector<Color> m_landColors, m_shoalColors;
+    std::vector<float> m_groundCorners;
     std::vector<Vec3> m_houses;
     std::vector<int> m_spawnCells;
     float m_cellSize = 1;

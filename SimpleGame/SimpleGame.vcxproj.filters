@@ -419,6 +419,7 @@
     <None Include="Dependencies\nlohmann\LICENSE.MIT" />
     <None Include="Assets\Models\Harbor\MeshCatalog.json" />
     <None Include="Assets\Models\Harbor\Animation\AnimationCatalog.json" />
+    <None Include="Assets\Models\Harbor\Seafaring\SeafaringCatalog.json" />
     <None Include="Monitor\index.html">
       <Filter>리소스 파일</Filter>
     </None>

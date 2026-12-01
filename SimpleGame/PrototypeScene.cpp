@@ -2,6 +2,7 @@
 #include "Prototype.h"
 #include "KoreanText.h"
 #include "MeshCache.h"
+#include "HarborAssets.h"
 #include <cmath>
 #include <sstream>
 #include <iomanip>
@@ -12,6 +13,43 @@ namespace
     using namespace Geometry;
     constexpr float Pi = 3.14159265359f;
     const Color Gold = {.98f, .71f, .32f};
+
+    class PlayerVisualActor : public MeshActor
+    {
+    public:
+        PlayerVisualActor(CachedMesh fallback, std::shared_ptr<const HarborModel> model)
+            : MeshActor(std::move(fallback), "플레이어 모델")
+        {
+            if (model)
+            {
+                Mesh sword, rod;
+                Box(sword, {-.04f, .08f, -.035f}, {.08f, .76f, .07f}, {.83f, .91f, .95f});
+                Box(sword, {-.15f, .05f, -.04f}, {.30f, .08f, .08f}, Gold);
+                Box(rod, {-.014f, -.10f, -.014f}, {.028f, 2.0f, .028f}, {.57f, .37f, .18f});
+                m_sword = model->HandItem(std::move(sword), "player_hand_sword");
+                m_rod = model->HandItem(std::move(rod), "player_hand_rod");
+            }
+            animation.SetModel(std::move(model));
+        }
+
+        void Render(Renderer& renderer, const ActorTransform& world) const override
+        {
+            if (animation)
+            {
+                animation.Render(renderer, world.position, world.rotation, 0, fishing ? &m_rod : &m_sword);
+            }
+            else
+            {
+                MeshActor::Render(renderer, world);
+            }
+        }
+
+        ModelPlayback animation;
+        bool fishing = false;
+
+    private:
+        CachedMesh m_sword, m_rod;
+    };
 
     Mesh Ship()
     {
@@ -164,11 +202,12 @@ void Prototype::CreateActors()
         vertex.position.x *= playerScale;
         vertex.position.z *= playerScale;
     }
+    const auto importedPlayer = HarborAssets::Player();
     m_playerBody = m_scene
-                       .Create<MeshActor>(
+                       .Create<PlayerVisualActor>(
                            m_playerActor,
                            CachedMesh(std::move(playerModel), "player_diameter_0_4m"),
-                           "플레이어 모델")
+                           importedPlayer)
                        .Id();
     Box(sword, {.32f, .5f, -.55f}, {.12f, .12f, .9f}, {.83f, .91f, .95f});
     Box(sword, {.20f, .48f, .1f}, {.36f, .16f, .1f}, Gold);
@@ -177,7 +216,10 @@ void Prototype::CreateActors()
         vertex.position.x *= playerScale;
         vertex.position.z *= playerScale;
     }
-    m_scene.Create<MeshActor>(m_playerBody, CachedMesh(std::move(sword), "equipped_sword"), "장착 무기");
+    if (!importedPlayer)
+    {
+        m_scene.Create<MeshActor>(m_playerBody, CachedMesh(std::move(sword), "equipped_sword"), "장착 무기");
+    }
 
     const auto wheel = MeshCache::LoadOrCreate(
         "ship_wheel_v1",
@@ -230,7 +272,10 @@ void Prototype::CreateActors()
             Box(mesh, {.19f, -.95f, -2}, {.012f, 1.7f, .012f}, {.8f, .87f, .8f});
             return mesh;
         });
-    m_fishingRod = m_scene.Create<MeshActor>(m_playerBody, rod, "낚싯대").Id();
+    if (!importedPlayer)
+    {
+        m_fishingRod = m_scene.Create<MeshActor>(m_playerBody, rod, "낚싯대").Id();
+    }
 
     auto& harbor = m_scene.Create<WorldActor>(m_actorsRoot, "항구 주민 및 장식");
     m_harbor = harbor.Id();
@@ -247,6 +292,12 @@ void Prototype::CreateActors()
     {
         m_ui.RenderHud(renderer);
     };
+}
+
+void Prototype::UpdatePlayerModel(float dt, float speed)
+{
+    auto* body = m_scene.Get<PlayerVisualActor>(m_playerBody);
+    body->animation.Move(dt, speed > .05f && !Sailing(), speed > 4.6f, speed);
 }
 
 void Prototype::PrepareActors()
@@ -281,10 +332,17 @@ void Prototype::PrepareActors()
         player.transform.rotation = m_player.Heading();
     }
     player.visible = true;
-    m_scene.Find(m_playerMarker)->transform.position.y = Aboard() ? .02f : .58f;
-    m_scene.Find(m_playerBody)->transform.position.y =
-        (Aboard() ? .03f : .58f) + (m_player.Moving() ? .035f * std::abs(std::sin(m_time * 12)) : 0);
-    m_scene.Find(m_fishingRod)->visible = m_player.Fishing();
+    const float ground = Aboard() ? 0.f : m_world.GroundHeight(player.location);
+    m_scene.Find(m_playerMarker)->transform.position.y = ground + .025f;
+    auto* body = m_scene.Get<PlayerVisualActor>(m_playerBody);
+    body->transform.position.y =
+        (ground + .03f) +
+        (!body->animation && m_player.Moving() ? .035f * std::abs(std::sin(m_time * 12)) : 0);
+    body->fishing = m_player.Fishing();
+    if (auto* rod = m_scene.Find(m_fishingRod))
+    {
+        rod->visible = m_player.Fishing();
+    }
 
     auto* harbor = m_scene.Get<WorldActor>(m_harbor);
     harbor->Prepare(m_camera);
